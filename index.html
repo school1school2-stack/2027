@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تقويم 2027 الفاخر | أبو نواف</title>
+    <title>تقويم أبو نواف الدائم</title>
     <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- تحميل خطوط عربية فاخرة من Google Fonts -->
@@ -876,6 +876,138 @@
         }
         @media print {.dashboard-card,.agenda-item { break-inside:avoid; }}
 
+        .clock-format-switch { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; margin-bottom:4px; }
+        .clock-format-switch button { font-family:inherit; border:1px solid rgba(212,175,55,.4); background:transparent; color:#cbd5e1; font-size:11px; line-height:1.5; border-radius:8px; padding:4px 9px; font-weight:800; cursor:pointer; }
+        .clock-format-switch button[aria-pressed="true"] { background:#f4c764; border-color:#f4c764; color:#172038; }
+        #saudi-clock-period { font-size:.52em; margin-inline-start:4px; }
+        body.light-mode .clock-format-switch button { color:#805414; }
+        body.light-mode .clock-format-switch button[aria-pressed="true"] { color:#172038; }
+        @media(max-width:480px){ .clock-format-switch button{font-size:10px;padding:4px 6px;} }
+
+        .year-toolbar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:7px; margin:16px auto 12px; max-width:620px; }
+        .year-toolbar input[type=number] { width:106px; font-size:19px; font-weight:900; text-align:center; min-height:42px; }
+        .year-toolbar .smart-button { min-height:40px; }
+        #year-mode-status { flex:1 1 100%; text-align:center; font-size:12px; }
+        .layout-gallery { max-width:900px; margin:18px auto 0; text-align:right; }
+        .layout-gallery summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid rgba(212,175,55,.35); border-radius:14px; background:rgba(15,23,42,.65); }
+        .layout-gallery summary::-webkit-details-marker { display:none; }
+        .layout-gallery summary::after { content:'⌄'; color:#f4c764; font-size:19px; }
+        .layout-gallery[open] summary::after { content:'⌃'; }
+        .layout-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin-top:10px; }
+        .layout-option { min-width:0; text-align:right; border:1px solid rgba(148,163,184,.28); border-radius:15px; padding:9px; background:#111a2a; color:#f8fafc; cursor:pointer; font-family:inherit; }
+        .layout-option[aria-pressed="true"] { outline:2px solid #f4c764; border-color:#f4c764; box-shadow:0 0 22px rgba(212,175,55,.16); }
+        .layout-option strong { font-size:13px; display:block; margin:5px 0 1px; }
+        .layout-option small { font-size:10px; color:#b9c8db; line-height:1.45; display:block; }
+        .layout-preview { height:74px; border-radius:8px; padding:6px; display:grid; gap:4px; overflow:hidden; border:1px solid rgba(255,255,255,.12); }
+        .layout-preview i { display:block; min-width:0; min-height:0; background:#27374c; border-radius:3px; border:1px solid rgba(255,255,255,.08); }
+        .preview-royal { background:#090f1c; grid-template-columns:repeat(2,1fr); grid-template-rows:18px repeat(2,1fr); }
+        .preview-royal i:first-child { grid-column:1/-1; background:#654b22; }
+        .preview-royal i:nth-child(even) { border-top:3px solid #d4af37; }
+        .preview-atlas { background:#132b30; grid-template-columns:repeat(4,1fr); grid-template-rows:13px 1fr 1fr; }
+        .preview-atlas i:first-child { grid-column:1/-1; background:#2b7f7b; }
+        .preview-atlas i:not(:first-child) { background:repeating-linear-gradient(0deg,#31504f 0 4px,#1a3333 4px 6px); border-radius:1px; }
+        .preview-timeline { background:#181229; grid-template-columns:20px repeat(2,1fr); grid-template-rows:14px repeat(3,1fr); }
+        .preview-timeline i:first-child { grid-column:1/-1; background:#6852a0; }
+        .preview-timeline i:nth-child(2) { grid-row:span 3; background:#a78bfa; }
+        .preview-timeline i:not(:first-child):not(:nth-child(2)) { background:#3c3159; border-right:3px solid #c4b5fd; }
+        .preview-executive { background:#0d1b30; grid-template-columns:repeat(3,1fr); grid-template-rows:14px 1fr 1fr; }
+        .preview-executive i:first-child { grid-column:1/-1; background:#27638c; }
+        .preview-executive i:nth-child(2) { grid-column:span 2; background:#324b68; }
+        .preview-executive i:nth-child(3) { grid-row:span 2; background:#3b765f; }
+        .preview-executive i:nth-child(4) { grid-column:span 2; background:#294b70; }
+        .year-event-form { border:1px solid rgba(148,163,184,.25); padding:12px; border-radius:14px; margin-bottom:20px; }
+        .year-event-form summary { cursor:pointer; font-size:14px; font-weight:900; }
+        .year-event-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+        .year-event-fields label { display:block; font-size:11px; font-weight:800; margin-bottom:4px; }
+        .year-event-fields .event-title-field { grid-column:1/-1; }
+        .year-event-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+        .custom-event-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px; border-top:1px solid rgba(148,163,184,.22); padding:8px 0; font-size:12px; }
+        body.light-mode .layout-gallery summary,body.light-mode .layout-option { background:#fffdf8; color:#1e293b; }
+        body.light-mode .layout-option small { color:#475569; }
+
+        /* الأطلس: التقويم أولاً، شبكة معمارية وعناوين دفترية. */
+        body[data-layout="atlas"] { background-image:radial-gradient(circle at 15% 10%,rgba(45,212,191,.13),transparent 40%),linear-gradient(145deg,#0d2026,#081417); }
+        body[data-layout="atlas"] #page-shell { display:flex; flex-direction:column; }
+        body[data-layout="atlas"] #page-header { order:0; text-align:right; }
+        body[data-layout="atlas"] #single-month-controls { order:1; }
+        body[data-layout="atlas"] #calendar-container { order:2; margin-bottom:22px; }
+        body[data-layout="atlas"] #dashboard-section { order:3; }
+        body[data-layout="atlas"] #today-and-converter-section { order:4; }
+        body[data-layout="atlas"] #financial-summary { order:5; margin-top:0; margin-bottom:24px; }
+        body[data-layout="atlas"] #agenda-center { order:6; }
+        body[data-layout="atlas"] #my-notes-section { order:7; }
+        body[data-layout="atlas"] #page-footer { order:8; }
+        body[data-layout="atlas"] .title-3d-2027 { text-align:center; font-family:'Amiri',serif; color:#c0faf1; background:none; text-shadow:none; animation:none; letter-spacing:.04em; }
+        body[data-layout="atlas"] .luxury-card { border-radius:9px; background:linear-gradient(150deg,#173136,#0d2226); border-color:rgba(94,234,212,.32); box-shadow:0 8px 18px rgba(0,0,0,.2); }
+        body[data-layout="atlas"] #calendar-container .luxury-card { border-top:6px solid var(--accent-main); padding:14px; }
+        body[data-layout="atlas"] .day-cell { border-radius:4px; }
+        body[data-layout="atlas"] .dashboard-card,body[data-layout="atlas"] .smart-panel,body[data-layout="atlas"] .summary-table-card { border-radius:10px; background:#10292e; border-color:rgba(94,234,212,.3); }
+        body[data-layout="atlas"] #monthly-finance-bundles .month-bundle-3d,body[data-layout="atlas"] #special-events-cards .month-bundle-3d { border-radius:7px; background:#132e32; border-left:5px solid var(--accent-main); border-top-width:1px; }
+        body[data-layout="atlas"] .bundle-heading { flex-direction:column; align-items:flex-start; }
+        body[data-layout="atlas"] .bundle-countdown { border-radius:5px; }
+        @media(min-width:1300px){body[data-layout="atlas"] #calendar-container:not(.flex){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}}
+
+        /* الخط الزمني: المواعيد أولاً، مسار رأسي لكل بطاقة وتخطيط مجلة. */
+        body[data-layout="timeline"] { background-image:radial-gradient(circle at 80% 4%,rgba(167,139,250,.22),transparent 35%),linear-gradient(170deg,#160f2b,#090b16); }
+        body[data-layout="timeline"] #page-shell { display:flex; flex-direction:column; }
+        body[data-layout="timeline"] #page-header { order:0; }
+        body[data-layout="timeline"] #dashboard-section { order:1; }
+        body[data-layout="timeline"] #financial-summary { order:2; margin-top:0; margin-bottom:24px;}
+        body[data-layout="timeline"] #agenda-center { order:3; }
+        body[data-layout="timeline"] #today-and-converter-section { order:4; }
+        body[data-layout="timeline"] #my-notes-section { order:5; }
+        body[data-layout="timeline"] #single-month-controls { order:6; }
+        body[data-layout="timeline"] #calendar-container { order:7; }
+        body[data-layout="timeline"] #page-footer { order:8; }
+        body[data-layout="timeline"] .title-3d-2027 { animation:none; background:linear-gradient(175deg,#f8f4ff,#a78bfa,#6d28d9); -webkit-background-clip:text; background-clip:text; color:transparent; filter:none; text-shadow:none; }
+        body[data-layout="timeline"] .smart-panel,body[data-layout="timeline"] .summary-table-card,body[data-layout="timeline"] .dashboard-card { background:#1c1730; border-color:rgba(167,139,250,.35); border-radius:25px; }
+        body[data-layout="timeline"] #monthly-finance-bundles .month-bundle-3d,body[data-layout="timeline"] #special-events-cards .month-bundle-3d { background:linear-gradient(150deg,#251f3a,#151326); border:1px solid rgba(167,139,250,.4); border-right:5px solid var(--accent-main); border-radius:24px 8px 8px 24px; }
+        body[data-layout="timeline"] .bundle-heading { background:rgba(167,139,250,.1); margin:0 -4px 8px; padding:8px 9px; border-radius:9px; }
+        body[data-layout="timeline"] .bundle-event { position:relative; padding-right:14px; margin-right:3px; border-right:1px dashed rgba(167,139,250,.46); border-top:0; }
+        body[data-layout="timeline"] .bundle-event::before { content:''; position:absolute; right:-4px; top:22px; width:7px; height:7px; border-radius:50%; background:var(--event-accent); box-shadow:0 0 9px var(--event-accent); }
+        body[data-layout="timeline"] .bundle-event-info>.e-dot { display:none; }
+        body[data-layout="timeline"] .bundle-countdown { border-radius:100px; padding:8px 4px; }
+        body[data-layout="timeline"] .agenda-item { border-radius:4px 20px 20px 4px; }
+        body[data-layout="timeline"] #calendar-container .luxury-card { border-radius:30px 12px; }
+        @media(max-width:480px){body[data-layout="timeline"] .bundle-event{padding-right:8px;margin-right:2px;}body[data-layout="timeline"] .bundle-heading{padding:5px;}}
+
+        /* المركز التنفيذي: لوحة قيادة وشريط بحث مقسومان، بطاقات أفقية مكثفة. */
+        body[data-layout="executive"] { background-image:radial-gradient(circle at 5% 5%,rgba(56,189,248,.14),transparent 45%),linear-gradient(160deg,#101d33,#080e1d); }
+        body[data-layout="executive"] #page-shell { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; align-items:start; }
+        body[data-layout="executive"] #page-shell > * { grid-column:1/-1; margin-top:0; margin-bottom:0; }
+        body[data-layout="executive"] #page-header { order:0; padding:22px; background:linear-gradient(120deg,#152f4d,#172038); border-radius:23px; border:1px solid rgba(56,189,248,.25); }
+        body[data-layout="executive"] #dashboard-section { order:1; }
+        body[data-layout="executive"] #agenda-center { order:2; }
+        body[data-layout="executive"] #my-notes-section { order:3; }
+        body[data-layout="executive"] #today-and-converter-section { order:4; }
+        body[data-layout="executive"] #financial-summary { order:5; }
+        body[data-layout="executive"] #single-month-controls { order:6; }
+        body[data-layout="executive"] #calendar-container { order:7; }
+        body[data-layout="executive"] #page-footer { order:8; }
+        body[data-layout="executive"] .title-3d-2027 { font-size:clamp(58px,10vw,100px); animation:none; color:#c7eaff; background:none; text-shadow:none; filter:none; }
+        body[data-layout="executive"] .dashboard-grid { margin-top:0; margin-bottom:12px; }
+        body[data-layout="executive"] .smart-panel,body[data-layout="executive"] .dashboard-card,body[data-layout="executive"] .summary-table-card { background:#15253a; border-color:rgba(56,189,248,.28); border-radius:17px; }
+        body[data-layout="executive"] #monthly-finance-bundles .month-bundle-3d,body[data-layout="executive"] #special-events-cards .month-bundle-3d { border-radius:14px; background:#14243a; }
+        body[data-layout="executive"] #calendar-container .luxury-card { border-radius:16px; background:#122238; }
+        body[data-layout="executive"] .bundle-heading { border-bottom:1px solid rgba(56,189,248,.25); }
+        @media(min-width:1050px){body[data-layout="executive"] #agenda-center{grid-column:span 7;}body[data-layout="executive"] #my-notes-section{grid-column:span 5;}body[data-layout="executive"] #notes-list{grid-template-columns:minmax(0,1fr);}}
+        @media(max-width:600px){body[data-layout="executive"] #page-shell{gap:12px;}body[data-layout="executive"] #page-header{padding:12px;} body[data-layout="executive"] #financial-summary{margin-inline:0;}}
+        /* الوضع النهاري مستقل عن التصميم المختار */
+        body.light-mode[data-layout="atlas"] { background-image:linear-gradient(145deg,#f2faf7,#e2f1e8); }
+        body.light-mode[data-layout="timeline"] { background-image:linear-gradient(145deg,#f9f5ff,#eee7ff); }
+        body.light-mode[data-layout="executive"] { background-image:linear-gradient(145deg,#f3f9ff,#e5eeff); }
+        body.light-mode[data-layout="atlas"] .title-3d-2027{color:#116359;}
+        body.light-mode[data-layout="timeline"] .title-3d-2027{background:linear-gradient(150deg,#4c1d95,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;}
+        body.light-mode[data-layout="executive"] .title-3d-2027{color:#195a89;}
+        body.light-mode[data-layout="atlas"] .luxury-card,body.light-mode[data-layout="atlas"] .smart-panel,body.light-mode[data-layout="atlas"] .dashboard-card,body.light-mode[data-layout="atlas"] .summary-table-card,
+        body.light-mode[data-layout="atlas"] #monthly-finance-bundles .month-bundle-3d,body.light-mode[data-layout="atlas"] #special-events-cards .month-bundle-3d{background:#f9fffc;}
+        body.light-mode[data-layout="timeline"] .luxury-card,body.light-mode[data-layout="timeline"] .smart-panel,body.light-mode[data-layout="timeline"] .dashboard-card,body.light-mode[data-layout="timeline"] .summary-table-card,
+        body.light-mode[data-layout="timeline"] #monthly-finance-bundles .month-bundle-3d,body.light-mode[data-layout="timeline"] #special-events-cards .month-bundle-3d{background:#fdfaff;}
+        body.light-mode[data-layout="executive"] #page-header,body.light-mode[data-layout="executive"] #calendar-container .luxury-card,body.light-mode[data-layout="executive"] .smart-panel,body.light-mode[data-layout="executive"] .dashboard-card,body.light-mode[data-layout="executive"] .summary-table-card,
+        body.light-mode[data-layout="executive"] #monthly-finance-bundles .month-bundle-3d,body.light-mode[data-layout="executive"] #special-events-cards .month-bundle-3d{background:#f7fbff;}
+        @media(max-width:600px){.layout-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.layout-preview{height:65px;}}
+        @media print{body[data-layout] #page-shell{display:block;}body[data-layout] #page-shell>*{margin-bottom:12px;}}
+
     </style>
 </head>
 <body class="relative antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -885,10 +1017,10 @@
     <div class="geometric-overlay"></div>
 
     <!-- المحتوى الرئيسي -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div id="page-shell" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
         <!-- الترويسة الفاخرة مع 2027 وحقوق أبو نواف تحتها مباشرة -->
-        <header class="text-center mb-10 sm:mb-14 relative">
+        <header id="page-header" class="text-center mb-10 sm:mb-14 relative">
             <!-- زخرفة علوية SVG -->
             <div class="flex justify-center mb-3 opacity-80">
                 <svg class="w-40 h-6 text-amber-400" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -910,14 +1042,21 @@
                 </svg>
             </div>
             <p class="subtitle-top text-amber-300/80 tracking-[0.25em] text-xs sm:text-sm font-semibold uppercase mb-1">
-                التقويم الميلادي السنوي الفاخر
+                التقويم الدائم | أبو نواف
             </p>
 
             <!-- رقم السنة 2027 -->
-            <h1 class="text-7xl sm:text-8xl md:text-9xl font-black tracking-tight title-3d-2027 leading-none">
+            <h1 id="display-year" class="text-7xl sm:text-8xl md:text-9xl font-black tracking-tight title-3d-2027 leading-none">
                 2027
             </h1>
 
+            <div class="year-toolbar no-print" aria-label="اختيار السنة">
+                <button type="button" class="smart-button" onclick="changeCalendarYear(-1)" aria-label="السنة السابقة">‹ السابق</button>
+                <input id="year-picker" type="number" inputmode="numeric" min="1900" max="9998" step="1" aria-label="السنة" class="smart-input" onchange="selectCalendarYear(this.value)" onkeydown="if(event.key==='Enter')selectCalendarYear(this.value)">
+                <button type="button" class="smart-button" onclick="changeCalendarYear(1)" aria-label="السنة التالية">التالي ›</button>
+                <button type="button" class="smart-button smart-primary" onclick="followCurrentYear()">↻ تلقائي</button>
+                <div id="year-mode-status" class="smart-sub"></div>
+            </div>
             <!-- تاريخ اليوم (اليوم - هجري أم القرى - ميلادي) بخط صغير ينبض ويختفي ويظهر مع العام -->
             <p id="header-today-date" class="header-today-pulse mt-2 text-xs sm:text-sm font-bold tracking-wide text-amber-200/90">
                 --
@@ -933,6 +1072,27 @@
             </div>
 
             <div class="gold-divider max-w-md mx-auto mt-6"></div>
+            <details class="layout-gallery no-print">
+                <summary><strong class="card-title-text">معرض التصاميم الحصرية</strong><span id="active-layout-name" class="smart-sub">الديوان الملكي</span></summary>
+                <div class="layout-gallery-grid">
+                    <button type="button" class="layout-option" data-layout-choice="royal" aria-pressed="true" onclick="setCalendarLayout('royal')">
+                        <div class="layout-preview preview-royal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                        <strong>الديوان الملكي</strong><small>بطاقات ذهبية فخمة</small>
+                    </button>
+                    <button type="button" class="layout-option" data-layout-choice="atlas" aria-pressed="false" onclick="setCalendarLayout('atlas')">
+                        <div class="layout-preview preview-atlas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <strong>الأطلس السنوي</strong><small>شبكة الأشهر في المقدمة</small>
+                    </button>
+                    <button type="button" class="layout-option" data-layout-choice="timeline" aria-pressed="false" onclick="setCalendarLayout('timeline')">
+                        <div class="layout-preview preview-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <strong>الخط الزمني</strong><small>مسارات المواعيد والعدادات</small>
+                    </button>
+                    <button type="button" class="layout-option" data-layout-choice="executive" aria-pressed="false" onclick="setCalendarLayout('executive')">
+                        <div class="layout-preview preview-executive" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        <strong>المركز التنفيذي</strong><small>لوحة بحث ومهام متجاورة</small>
+                    </button>
+                </div>
+            </details>
             <section id="next-event-panel" class="smart-panel upcoming-panel">
                 <div class="smart-kicker">المناسبة القادمة</div>
                 <div id="next-event-content"><p class="smart-sub">جارٍ تحديد أقرب موعد...</p></div>
@@ -981,16 +1141,20 @@
             </div>
         </header>
 
-        <section aria-label="لوحة القيادة السنوية" class="mb-8">
+        <section id="dashboard-section" aria-label="لوحة القيادة السنوية" class="mb-8">
             <div class="dashboard-grid">
                 <article class="dashboard-card">
                     <h2 class="dashboard-label">الوقت الآن في السعودية</h2>
-                    <div id="saudi-live-clock" class="dashboard-clock">--:--:--</div>
+                    <div class="clock-format-switch no-print" role="group" aria-label="نظام عرض الساعة">
+                        <button id="clock-format-12" type="button" aria-pressed="false" onclick="setClockFormat('12')">12 ساعة</button>
+                        <button id="clock-format-24" type="button" aria-pressed="true" onclick="setClockFormat('24')">24 ساعة</button>
+                    </div>
+                    <div class="dashboard-clock"><span id="saudi-live-clock">--:--:--</span><span id="saudi-clock-period" dir="rtl"></span></div>
                     <p id="saudi-live-date" class="smart-sub">—</p>
                 </article>
                 <article class="dashboard-card">
-                    <div class="dashboard-figures"><h2 class="dashboard-label">نبض عام 2027</h2><span id="year-percent" class="dashboard-number">0%</span></div>
-                    <progress id="year-progress" class="dashboard-progress" max="100" value="0" aria-label="تقدم عام 2027"></progress>
+                    <div class="dashboard-figures"><h2 id="dashboard-year-label" class="dashboard-label">نبض العام</h2><span id="year-percent" class="dashboard-number">0%</span></div>
+                    <progress id="year-progress" class="dashboard-progress" max="100" value="0" aria-label="تقدم العام"></progress>
                     <div id="year-progress-detail" class="smart-sub">—</div>
                     <div id="year-progress-extra" class="smart-sub"></div>
                 </article>
@@ -1077,8 +1241,8 @@
                     <button onclick="showConvertedInTodayCard()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 transition">
                         عرض تفاصيله في بطاقة اليوم
                     </button>
-                    <button onclick="setConverterTo2027Start()" class="ctrl-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">
-                        بداية 2027
+                    <button onclick="setConverterToYearStart()" class="ctrl-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">
+                        <span id="converter-year-start-label">بداية العام</span>
                     </button>
                 </div>
             </div>
@@ -1102,14 +1266,14 @@
             <div class="notes-heading">
                 <div><h2 class="card-title-text text-xl sm:text-2xl font-black">قائمة ملاحظاتي ومهامي</h2><p id="notes-count" class="smart-sub">0 مهمة</p></div>
                 <div class="notes-actions no-print">
-                    <button type="button" class="smart-button" onclick="exportNotesBackup()">نسخ احتياطي JSON</button>
+                    <button type="button" class="smart-button" onclick="exportNotesBackup()">نسخ بيانات السنة JSON</button>
                     <button type="button" class="smart-button" onclick="document.getElementById('notes-import-file').click()">استعادة من JSON</button>
                     <input type="file" id="notes-import-file" accept=".json,application/json" hidden onchange="importNotesBackup(this)">
                 </div>
             </div>
             <div class="note-add no-print mt-3">
                 <label for="new-note-date" class="smart-sub">تاريخ المهمة</label>
-                <input type="date" id="new-note-date" min="2027-01-01" max="2027-12-31" class="smart-input">
+                <input type="date" id="new-note-date" class="smart-input">
                 <button type="button" onclick="openNewNote()" class="smart-button smart-primary">+ إضافة / تعديل مهمة</button>
             </div>
             <div class="task-status">
@@ -1157,7 +1321,7 @@
         <section id="financial-summary" class="mt-14 summary-table-card rounded-3xl p-5 sm:p-8 backdrop-blur-md">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                 <div>
-                    <span class="subtitle-top text-xs font-bold text-amber-300 tracking-widest block mb-1">الدليل الشامل لعام 2027</span>
+                    <span class="subtitle-top text-xs font-bold text-amber-300 tracking-widest block mb-1" id="summary-year-label">الدليل الشامل</span>
                     <h2 class="card-title-text text-2xl sm:text-3xl font-black text-white">
                         مواعيد الرواتب والدعم والإجازات والتقويم الدراسي
                     </h2>
@@ -1171,6 +1335,20 @@
                 </div>
             </div>
 
+            <details class="year-event-form">
+                <summary class="card-title-text">إدارة المواعيد السنوية والإجازات الدراسية</summary>
+                <p class="smart-sub mt-2">أضف المواعيد عند صدور الإعلان الرسمي، لتظهر في التقويم والبحث والعدادات والتصدير. تُحفظ في السنة المختارة.</p>
+                <div class="year-event-fields no-print">
+                    <div class="event-title-field"><label for="custom-event-title">عنوان المناسبة</label><input id="custom-event-title" type="text" maxlength="160" class="smart-input" placeholder="مثل: بداية الفصل الدراسي الأول"></div>
+                    <div><label for="custom-event-start">البداية</label><input id="custom-event-start" type="date" class="smart-input"></div>
+                    <div><label for="custom-event-end">النهاية (اختياري)</label><input id="custom-event-end" type="date" class="smart-input"></div>
+                    <div><label for="custom-event-category">التصنيف</label><select id="custom-event-category" class="smart-input"><option value="school">التقويم الدراسي</option><option value="official">مناسبة عامة / إجازة</option></select></div>
+                </div>
+                <div class="year-event-actions no-print"><button class="smart-button smart-primary" type="button" onclick="saveCustomEvent()" id="custom-event-save">+ إضافة الموعد</button><button class="smart-button" type="button" onclick="resetCustomForm()">إلغاء التعديل</button></div>
+                <p class="smart-sub mt-2" id="custom-event-status" role="status"></p>
+                <div id="custom-event-list"></div>
+            </details>
+            <p id="annual-schedule-note" class="bundle-caption"></p>
             <!-- عرض كل 3 (حساب المواطن + الدعم السكني + الراتب) في بطاقة مستقلة بإطار ثلاثي الأبعاد لكل شهر -->
             <div id="finance-caption">
                 <h3 class="card-title-text text-xl sm:text-2xl font-black text-white">مواعيد حساب المواطن والدعم السكني والرواتب</h3>
@@ -1187,9 +1365,9 @@
         </section>
 
         <!-- تذييل الصفحة -->
-        <footer class="mt-14 pt-6 border-t border-amber-500/15 text-center">
+        <footer id="page-footer" class="mt-14 pt-6 border-t border-amber-500/15 text-center">
             <p class="footer-text text-sm text-slate-400">
-                تصميم حصري وفاخر لعام <span class="footer-highlight text-amber-300 font-bold">2027</span> &mdash; 
+                تصميم حصري وفاخر لعام <span id="footer-year" class="footer-highlight text-amber-300 font-bold"></span> &mdash; 
                 حقوق التصميم محفوظة لـ <span class="footer-highlight text-amber-300 font-bold">أبو نواف</span>
             </p>
         </footer>
@@ -1239,8 +1417,10 @@
 
         // أسماء أيام الأسبوع (تبدأ بالأحد)
         const weekDays = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
-        const YEAR = 2027;
-        const NOTES_STORAGE_KEY = 'calendar_2027_abu_nawaf_notes';
+        function automaticCalendarYear(now=Date.now()) {return Math.max(2027,new Date(now+10800000).getUTCFullYear());}
+        let YEAR = automaticCalendarYear();
+        let autoYearMode = true;
+        let NOTES_STORAGE_KEY = `calendar_${YEAR}_abu_nawaf_notes`;
 
         // دوال تحويل التاريخ إلى التقويم الهجري الرسمي (أم القرى)
         const hijriDayFormatter = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { day: 'numeric' });
@@ -1302,22 +1482,9 @@
             const m = monthIndex + 1;
             const events = financeEventsForDay(YEAR, m, day);
 
-            // الإجازات الرسمية والحكومية 2027 (المملكة العربية السعودية)
-            if (m === 2 && day === 22) events.push({ type: 'official', label: '🇸🇦 إجازة رسمية: يوم التأسيس السعودي' });
-            if (m === 3 && day >= 9 && day <= 12) events.push({ type: 'official', label: '🌙 إجازة عيد الفطر المبارك (متوقع)' });
-            if (m === 5 && day === 15) events.push({ type: 'official', label: '🕋 يوم عرفة (متوقع)' });
-            if (m === 5 && day >= 16 && day <= 18) events.push({ type: 'official', label: '🐑 إجازة عيد الأضحى المبارك (متوقع)' });
-            if (m === 9 && day === 23) events.push({ type: 'official', label: '🇸🇦 إجازة رسمية: اليوم الوطني السعودي' });
-
-            // التقويم الدراسي 1448 / 1449هـ (2027م)
-            if (m === 1 && day >= 8 && day <= 16) events.push({ type: 'school', label: '🎓 إجازة منتصف العام الدراسي' });
-            if (m === 1 && day === 17) events.push({ type: 'school', label: '📚 بداية الفصل الدراسي الثاني' });
-            if (m === 2 && day >= 19 && day <= 22) events.push({ type: 'school', label: '🎓 إجازة يوم التأسيس (المدارس)' });
-            if ((m === 2 && day >= 26) || (m === 3 && day <= 13)) events.push({ type: 'school', label: '🎓 إجازة عيد الفطر (المدارس)' });
-            if (m === 5 && day >= 7 && day <= 22) events.push({ type: 'school', label: '🎓 إجازة عيد الأضحى (المدارس)' });
-            if (m === 6 && day === 24) events.push({ type: 'school', label: '🏁 نهاية العام الدراسي وبداية الإجازة الصيفية' });
-            if (m === 8 && day === 22) events.push({ type: 'school', label: '📚 بداية العام الدراسي الجديد 1449هـ' });
-
+            const target=saudiDayStart(m,day);
+            getSummaryTableEntries().filter(e=>e.cat!=='finance' && e.target<=target && target<e.endTarget)
+                .forEach(e=>events.push({type:e.type,label:e.title,id:e.id}));
             return events;
         }
 
@@ -1333,10 +1500,12 @@
             savedNotes = {};
         }
 
-        const COMPLETION_STORAGE_KEY = 'calendar_2027_abu_nawaf_completed';
+        let COMPLETION_STORAGE_KEY = `calendar_${YEAR}_abu_nawaf_completed`;
         let completedNotes = {};
         try { completedNotes = normalizeCompletions(JSON.parse(localStorage.getItem(COMPLETION_STORAGE_KEY)||'{}'),savedNotes); } catch(e) {}
         let noteFilter='all';
+        let customEvents=[], editingCustomId=null;
+        try {customEvents=normalizeCustomEvents(JSON.parse(localStorage.getItem(customEventsKey())||'[]'));}catch(e){}
 
         // تعبئة قائمة اختيار الشهر
         function populateMonthSelector() {
@@ -1459,7 +1628,7 @@
             let footerHTML = isSingle ? `
                 <div class="card-border-b footer-text mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
                     <span>عدد الأيام: <strong style="color: var(--accent-text);">${daysInMonth}</strong> يوم</span>
-                    <span>تقويم 2027 &copy; <strong class="footer-highlight text-amber-300">أبو نواف</strong></span>
+                    <span>تقويم ${YEAR} &copy; <strong class="footer-highlight text-amber-300">أبو نواف</strong></span>
                 </div>
             ` : '';
 
@@ -1524,8 +1693,8 @@
                 eventsListEl.innerHTML = dayEvents.map(ev =>
                     `<div class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 ${badgeStyles[ev.type]}">
                         <span class="e-dot e-dot-${ev.type}" style="width:8px;height:8px;"></span>
-                        <span style="flex:1;min-width:0">${ev.label}</span>
-                        ${exportButtonForDay(YEAR,monthIndex+1,day,ev.type)}
+                        <span style="flex:1;min-width:0">${escapeHTML(ev.label)}</span>
+                        ${ev.id?icsButton(ev.id):exportButtonForDay(YEAR,monthIndex+1,day,ev.type)}
                     </div>`
                 ).join('');
                 eventsListEl.classList.remove('hidden');
@@ -1645,8 +1814,8 @@
                 html += `
                     <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 ${badgeStyles[ev.type]}">
                         <span class="e-dot e-dot-${ev.type}" style="width:9px;height:9px;flex-shrink:0;"></span>
-                        <span style="flex:1;min-width:0">${ev.label}</span>
-                        ${exportButtonForDay(y,mIdx+1,d,ev.type)}
+                        <span style="flex:1;min-width:0">${escapeHTML(ev.label)}</span>
+                        ${ev.id?icsButton(ev.id):exportButtonForDay(y,mIdx+1,d,ev.type)}
                     </div>
                 `;
             });
@@ -1709,10 +1878,10 @@
             updateTodayCard(dateObj, 'تفاصيل التاريخ المختار');
         }
 
-        function setConverterTo2027Start() {
+        function setConverterToYearStart() {
             const input = document.getElementById('converter-greg-input');
             if (!input) return;
-            input.value = '2027-01-01';
+            input.value = dateISO(YEAR,1,1);
             convertGregorianInput();
             showConvertedInTodayCard();
         }
@@ -1810,7 +1979,7 @@
             }
 
             // إضافة الإجازات الرسمية والتقويم الدراسي 2027
-            const specialEntries = [
+            const specialEntries = YEAR===2027 ? [
                 { sM: 1, sD: 8, eM: 1, eD: 16, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة منتصف العام الدراسي' },
                 { sM: 1, sD: 17, eM: 1, eD: 17, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'بداية الفصل الدراسي الثاني' },
                 { sM: 2, sD: 19, eM: 2, eD: 22, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة يوم التأسيس (المدارس)' },
@@ -1823,14 +1992,19 @@
                 { sM: 6, sD: 24, eM: 6, eD: 24, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'نهاية العام الدراسي وبداية الإجازة الصيفية' },
                 { sM: 8, sD: 22, eM: 8, eD: 22, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'بداية العام الدراسي الجديد 1449هـ' },
                 { sM: 9, sD: 23, eM: 9, eD: 23, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'اليوم الوطني السعودي' }
-            ];
+            ] : recurringSpecialEntries(YEAR);
+            specialEntries.push(...customEvents.map(e=>{
+                const a=parseCivilDate(e.start),b=parseCivilDate(e.end);
+                return {sM:a.month,sD:a.day,eM:b.month,eD:b.day,type:e.cat,cat:e.cat,catLabel:e.cat==='school'?'موعد دراسي مضاف':'مناسبة مضافة',title:e.title,id:e.id,custom:true};
+            }));
 
             specialEntries.forEach(item => {
                 const startD = new Date(YEAR, item.sM - 1, item.sD);
                 const endD = new Date(YEAR, item.eM - 1, item.eD);
                 const isRange = startD.getTime() !== endD.getTime();
                 entries.push({
-                    id: `special-${item.type}-${item.sM}-${item.sD}-${item.eM}-${item.eD}`,
+                    id: item.id || `special-${item.type}-${item.sM}-${item.sD}-${item.eM}-${item.eD}`,
+                    custom: !!item.custom,
                     sortKey: saudiDayStart(item.sM, item.sD),
                     target: saudiDayStart(item.sM, item.sD),
                     endTarget: saudiDayStart(item.eM, item.eD) + 86400000,
@@ -1884,6 +2058,7 @@
 
         function updateFinanceCountdowns() {
             const now = Date.now();
+            if(autoYearMode && !activeNoteDateKey && YEAR!==automaticCalendarYear(now)){activateCalendarYear(automaticCalendarYear(now),true);return;}
             refreshUpcomingIfNecessary(now);
             renderDashboard(now);
             document.querySelectorAll('.bundle-countdown[data-target]').forEach(el => {
@@ -1982,7 +2157,7 @@
         }
         function openNewNote() {
             const d=parseCivilDate(document.getElementById('new-note-date').value);
-            if(!d || d.y!==YEAR) {noteStatus('اختر تاريخًا صحيحًا ضمن عام 2027.',true);return;}
+            if(!d || d.y!==YEAR) {noteStatus(`اختر تاريخًا صحيحًا ضمن عام ${YEAR}.`,true);return;}
             openNoteModal(d.month-1,d.day);
         }
         function editNoteByKey(key) {
@@ -2062,17 +2237,17 @@
             setTimeout(()=>URL.revokeObjectURL(url),30000);
         }
         function exportNotesBackup() {
-            downloadLocalFile('notes-2027-backup.json',JSON.stringify({format:'abu-nawaf-calendar-notes',version:1,year:YEAR,notes:savedNotes,completed:completedNotes},null,2),'application/json;charset=utf-8');
+            downloadLocalFile(`notes-${YEAR}-backup.json`,JSON.stringify({format:'abu-nawaf-calendar-notes',version:1,year:YEAR,notes:savedNotes,completed:completedNotes,customEvents},null,2),'application/json;charset=utf-8');
             noteStatus('تم طلب تنزيل النسخة الاحتياطية.');
         }
         function decodeNotesBackup(raw) {
             const parsed=JSON.parse(raw);
             if(parsed && Object.hasOwn(parsed,'format')){
-                if(parsed.format!=='abu-nawaf-calendar-notes'||parsed.version!==1||parsed.year!==YEAR)throw new Error('هذا الملف ليس نسخة ملاحظات متوافقة لعام 2027.');
+                if(parsed.format!=='abu-nawaf-calendar-notes'||parsed.version!==1||parsed.year!==YEAR)throw new Error(`هذه النسخة تخص سنة أخرى أو تنسيقًا غير متوافق. اختر سنة النسخة أولًا (${YEAR} معروضة).`);
                 const notes=normalizeNotes(parsed.notes,true);
-                return {notes,completed:normalizeCompletions(parsed.completed,notes),hasCompletion:Object.hasOwn(parsed,'completed')};
+                return {notes,completed:normalizeCompletions(parsed.completed,notes),hasCompletion:Object.hasOwn(parsed,'completed'),customEvents:normalizeCustomEvents(parsed.customEvents||[],true)};
             }
-            return {notes:normalizeNotes(parsed,true),completed:{},hasCompletion:false};
+            return {notes:normalizeNotes(parsed,true),completed:{},hasCompletion:false,customEvents:[]};
         }
         function parseNotesBackup(raw) {return decodeNotesBackup(raw).notes;}
         async function importNotesBackup(input) {
@@ -2082,15 +2257,17 @@
                 if(file.size>2*1024*1024)throw new Error('حجم الملف أكبر من 2 ميغابايت.');
                 const backup=decodeNotesBackup(await file.text()), incoming=backup.notes;
                 const keys=Object.keys(incoming);
-                if(!keys.length){noteStatus('لا توجد ملاحظات قابلة للاستعادة في هذا الملف.');return;}
+                if(!keys.length&&!backup.customEvents.length){noteStatus('لا توجد بيانات قابلة للاستعادة في هذا الملف.');return;}
                 const conflicts=keys.filter(k=>Object.hasOwn(savedNotes,k)&&savedNotes[k]!==incoming[k]).length;
-                if(!confirm(`استعادة ${keys.length} ملاحظة ودمجها مع الحالية؟${backup.hasCompletion?' ستُحدَّث حالات الإنجاز للتواريخ المستعادة.':''}${conflicts ? ` سيتم استبدال ${conflicts} ملاحظة متعارضة بنسخة الملف.` : ''}`))return;
+                if(!confirm(`استعادة ${keys.length} ملاحظة و${backup.customEvents.length} مناسبة مضافة ودمجها مع الحالية؟${backup.hasCompletion?' ستُحدَّث حالات الإنجاز للتواريخ المستعادة.':''}${conflicts ? ` سيتم استبدال ${conflicts} ملاحظة متعارضة بنسخة الملف.` : ''}`))return;
                 if(!persistNotes({...savedNotes,...incoming}))return;
                 const completionNext={...completedNotes};
                 if(backup.hasCompletion)for(const k of keys){delete completionNext[k];if(backup.completed[k]===incoming[k])completionNext[k]=incoming[k];}
                 const restoredStatus=storeCompletions(completionNext);
-                refreshNotesAndCalendar();
-                noteStatus(restoredStatus?`تم استعادة ${keys.length} ملاحظة وحالات الإنجاز بنجاح.`:'استُعيدت الملاحظات، لكن تعذر حفظ حالات الإنجاز.',!restoredStatus);
+                const restoredEvents=backup.customEvents.length?storeCustomEvents([...customEvents.filter(e=>!backup.customEvents.some(b=>b.id===e.id)),...backup.customEvents]):true;
+                scheduleCache=null;lastDashboardDay=null;
+                refreshNotesAndCalendar();renderSummaryTable();renderCustomEventList();
+                noteStatus(restoredStatus&&restoredEvents?`تم استعادة ${keys.length} ملاحظة و${backup.customEvents.length} مناسبة بنجاح.`:'استُعيدت الملاحظات، لكن تعذر حفظ بعض البيانات الأخرى.',!restoredStatus||!restoredEvents);
             }catch(err){noteStatus('تعذرت الاستعادة: '+(err instanceof SyntaxError?'ملف JSON غير صالح.':err.message),true);}
         }
 
@@ -2114,8 +2291,8 @@
             const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
             const note=item.cat==='note', title=note?item.title.split(/\r?\n/)[0].slice(0,100):item.title;
             const description=[note?item.title:item.catLabel, item.shiftNotice||'',item.cat==='finance'?'موعد تقديري وفق قاعدة نهاية الأسبوع؛ يُراجع الإعلان الرسمي.':''].filter(Boolean).join('\n');
-            const fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abu Nawaf//Calendar 2027//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
-                `UID:${item.id}@abu-nawaf-calendar-2027`,`DTSTAMP:${stamp}`,
+            const fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abu Nawaf//Perpetual Calendar//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+                `UID:${item.id}@abu-nawaf-calendar-${new Date(item.target+10800000).getUTCFullYear()}`,`DTSTAMP:${stamp}`,
                 `DTSTART;VALUE=DATE:${saudiDateStamp(item.target)}`,`DTEND;VALUE=DATE:${saudiDateStamp(item.endTarget)}`,
                 'SUMMARY:'+icsEscape(title),'DESCRIPTION:'+icsEscape(description),'END:VEVENT','END:VCALENDAR'];
             return fields.map(icsFold).join('\r\n')+'\r\n';
@@ -2132,7 +2309,7 @@
         function exportEventICS(id) {
             const item=[...getSummaryTableEntries(),...noteEntries()].find(e=>e.id===id);
             if(!item)return;
-            downloadLocalFile(`calendar-2027-${id}.ics`,buildICS(item),'text/calendar;charset=utf-8');
+            downloadLocalFile(`calendar-${YEAR}-${id}.ics`,buildICS(item),'text/calendar;charset=utf-8');
         }
 
         // Upcoming starts today or in the future; ongoing multi-day periods already begun are not counted twice.
@@ -2148,7 +2325,7 @@
             if(!container)return;
             lastUpcomingDay=saudiTodayStart(now);
             const next=getNextEvent(now);
-            if(!next){container.innerHTML='<p class="smart-sub">لا توجد مواعيد قادمة في تقويم 2027.</p>';return;}
+            if(!next){container.innerHTML=`<p class="smart-sub">لا توجد مواعيد قادمة في تقويم ${YEAR}.</p>`;return;}
             const item=next.item;
             container.innerHTML=`<div class="upcoming-copy">
                 <div class="smart-title card-title-text">${escapeHTML(item.cat==='note' && item.title.length>140 ? item.title.slice(0,140)+'…' : item.title)}</div>
@@ -2164,6 +2341,25 @@
 
 
         const saudiClockFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+        const saudiClockFormatter12=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h12'});
+        let clockFormat='24';
+        try { if(localStorage.getItem('calendar_2027_clock_format')==='12')clockFormat='12'; }catch(e){}
+        function getSaudiClockDisplay(now,format=clockFormat) {
+            const d=new Date(now);
+            if(format!=='12')return {time:saudiClockFormatter.format(d),period:''};
+            const parts=Object.fromEntries(saudiClockFormatter12.formatToParts(d).map(p=>[p.type,p.value]));
+            return {time:[parts.hour,parts.minute,parts.second].join(':'),period:parts.dayPeriod.toUpperCase()==='AM'?'ص':'م'};
+        }
+        function updateClockFormatControls(){
+            const a=document.getElementById('clock-format-12'),b=document.getElementById('clock-format-24');
+            if(a)a.setAttribute('aria-pressed',String(clockFormat==='12'));
+            if(b)b.setAttribute('aria-pressed',String(clockFormat==='24'));
+        }
+        function setClockFormat(format){
+            clockFormat=format==='12'?'12':'24';
+            try {localStorage.setItem('calendar_2027_clock_format',clockFormat);}catch(e){}
+            updateClockFormatControls();renderDashboard();
+        }
         const saudiDateFormatter=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long',year:'numeric'});
         const saudiHijriFormatter=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'});
         let lastDashboardDay=null, agendaLimit=6;
@@ -2176,7 +2372,9 @@
         function renderDashboard(now=Date.now()) {
             const clock=document.getElementById('saudi-live-clock'); if(!clock)return;
             const d=new Date(now), st=yearStats(now);
-            clock.textContent=saudiClockFormatter.format(d);
+            const display=getSaudiClockDisplay(now);
+            clock.textContent=display.time;
+            document.getElementById('saudi-clock-period').textContent=display.period;
             document.getElementById('saudi-live-date').textContent=saudiDateFormatter.format(d)+' • '+saudiHijriFormatter.format(d);
             document.getElementById('year-percent').textContent=st.percent.toFixed(1)+'%';
             document.getElementById('year-progress').value=st.percent;
@@ -2185,7 +2383,7 @@
             if(st.before){
                 const r=getFinanceCountdown(st.start,now);
                 extra.textContent=`يبدأ العام بعد ${r.days} يوم • ${r.clock}`;
-            } else extra.textContent=st.after?'اكتمل عام 2027.':`اليوم ${st.elapsed+1} من العام`;
+            } else extra.textContent=st.after?`اكتمل عام ${YEAR}.`:`اليوم ${st.elapsed+1} من العام`;
             const today=saudiTodayStart(now);
             if(lastDashboardDay!==today){
                 lastDashboardDay=today;
@@ -2249,18 +2447,151 @@
             openNoteModal(d.getUTCMonth(),d.getUTCDate());
         }
         function buildBulkICS(items,now=new Date()){
-            const header=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abu Nawaf//Calendar 2027//AR','CALSCALE:GREGORIAN'].join('\r\n')+'\r\n';
+            const header=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abu Nawaf//Perpetual Calendar//AR','CALSCALE:GREGORIAN'].join('\r\n')+'\r\n';
             return header+items.map(e=>{
                 const str=buildICS(e,now);return str.slice(str.indexOf('BEGIN:VEVENT'),str.lastIndexOf('END:VCALENDAR'));
             }).join('')+'END:VCALENDAR\r\n';
         }
         function exportFullCalendar(){
-            downloadLocalFile('calendar-2027-all-public-events.ics',buildBulkICS(getSummaryTableEntries()),'text/calendar;charset=utf-8');
+            downloadLocalFile(`calendar-${YEAR}-all-public-events.ics`,buildBulkICS(getSummaryTableEntries()),'text/calendar;charset=utf-8');
         }
         function exportFilteredAgenda(){
             const entries=filteredAgenda();
             if(!entries.length){alert('لا توجد نتائج لتصديرها.');return;}
-            downloadLocalFile('calendar-2027-search-results.ics',buildBulkICS(entries),'text/calendar;charset=utf-8');
+            downloadLocalFile(`calendar-${YEAR}-search-results.ics`,buildBulkICS(entries),'text/calendar;charset=utf-8');
+        }
+
+
+        function recurringSpecialEntries(year) {
+            const fixed=(month,day,title,catLabel='مناسبة وطنية')=>({sM:month,sD:day,eM:month,eD:day,type:'official',cat:'official',catLabel,title});
+            const entries=[fixed(2,22,'يوم التأسيس السعودي'),fixed(9,23,'اليوم الوطني السعودي')];
+            const formatter=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric',day:'numeric'});
+            const names={'9-1':'بداية شهر رمضان','10-1':'عيد الفطر المبارك','12-9':'يوم عرفة','12-10':'عيد الأضحى المبارك'};
+            for(let t=Date.UTC(year,0,1,12);t<Date.UTC(year+1,0,1,12);t+=86400000){
+                const d=new Date(t),parts=Object.fromEntries(formatter.formatToParts(d).map(p=>[p.type,p.value]));
+                const name=names[Number(parts.month)+'-'+Number(parts.day)];
+                if(name)entries.push(fixed(d.getUTCMonth()+1,d.getUTCDate(),name+' (تقديري)','مناسبة هجرية (تقديرية)'));
+            }
+            return entries;
+        }
+
+        function customEventsKey(){return `calendar_${YEAR}_abu_nawaf_custom_events`;}
+        function normalizeCustomEvents(raw,strict=false){
+            if(!Array.isArray(raw)){if(strict)throw new Error('بنية المناسبات المضافة غير صحيحة.');return [];}
+            const result=[],ids=new Set();
+            for(const item of raw){
+                const a=parseCivilDate(item?.start),b=parseCivilDate(item?.end);
+                if(!item||typeof item.id!=='string'||!/^custom-[a-z0-9-]+$/.test(item.id)||ids.has(item.id)||
+                    typeof item.title!=='string'||!item.title.trim()||item.title.length>160||
+                    !['school','official'].includes(item.cat)||!a||!b||a.y!==YEAR||b.y!==YEAR||b.utc<a.utc){
+                    if(strict)throw new Error('توجد مناسبة مضافة غير صالحة أو خارج السنة.');continue;
+                }
+                ids.add(item.id);result.push({id:item.id,title:item.title.trim(),start:a.iso,end:b.iso,cat:item.cat});
+            }
+            return result;
+        }
+        function storeCustomEvents(next){
+            try{localStorage.setItem(customEventsKey(),JSON.stringify(next));customEvents=next;return true;}
+            catch(e){document.getElementById('custom-event-status').textContent='تعذر حفظ الموعد في المتصفح.';return false;}
+        }
+        function renderCustomEventList(){
+            const list=document.getElementById('custom-event-list');if(!list)return;
+            list.innerHTML=customEvents.length?[...customEvents].sort((a,b)=>a.start.localeCompare(b.start)).map(e=>
+                `<div class="custom-event-row"><div><strong>${escapeHTML(e.title)}</strong><div class="smart-sub">${e.start}${e.end!==e.start?' — '+e.end:''}</div></div>
+                    <div class="year-event-actions no-print"><button type="button" class="smart-button" onclick="editCustomEvent('${e.id}')">تعديل</button><button type="button" class="smart-button smart-danger" onclick="deleteCustomEvent('${e.id}')">حذف</button></div></div>`).join(''):'<p class="smart-sub">لا توجد مواعيد إضافية لهذه السنة.</p>';
+        }
+        function resetCustomForm(){
+            editingCustomId=null;
+            document.getElementById('custom-event-title').value='';
+            document.getElementById('custom-event-start').value='';
+            document.getElementById('custom-event-end').value='';
+            document.getElementById('custom-event-category').value='school';
+            document.getElementById('custom-event-save').textContent='+ إضافة الموعد';
+        }
+        function refreshYearSchedule(){
+            scheduleCache=null;lastDashboardDay=null;lastUpcomingDay=null;
+            renderCalendar();renderSummaryTable();renderCustomEventList();renderAgenda();renderNextEvent();
+            if(displayedTodayDate)updateTodayCard(displayedTodayDate,displayedTodayLabel);
+            updateFinanceCountdowns();
+        }
+        function saveCustomEvent(){
+            const title=document.getElementById('custom-event-title').value.trim(),start=document.getElementById('custom-event-start').value,end=document.getElementById('custom-event-end').value||start,cat=document.getElementById('custom-event-category').value;
+            const id=editingCustomId||'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+            try{
+                const e=normalizeCustomEvents([{id,title,start,end,cat}],true)[0];
+                if(!storeCustomEvents([...customEvents.filter(x=>x.id!==id),e]))return;
+                resetCustomForm();refreshYearSchedule();document.getElementById('custom-event-status').textContent='تم حفظ الموعد وإضافته إلى التقويم.';
+            }catch(e){document.getElementById('custom-event-status').textContent='أدخل عنوانًا وتاريخَي بداية ونهاية صالحين ضمن السنة المختارة.';}
+        }
+        function editCustomEvent(id){
+            const e=customEvents.find(x=>x.id===id);if(!e)return;
+            editingCustomId=id;
+            document.getElementById('custom-event-title').value=e.title;
+            document.getElementById('custom-event-start').value=e.start;
+            document.getElementById('custom-event-end').value=e.end;
+            document.getElementById('custom-event-category').value=e.cat;
+            document.getElementById('custom-event-save').textContent='حفظ التعديل';
+        }
+        function deleteCustomEvent(id){
+            if(!customEvents.some(e=>e.id===id)||!confirm('حذف هذا الموعد المضاف؟'))return;
+            if(!storeCustomEvents(customEvents.filter(e=>e.id!==id)))return;
+            resetCustomForm();refreshYearSchedule();document.getElementById('custom-event-status').textContent='تم حذف الموعد.';
+        }
+        function syncYearUI(){
+            document.title=`تقويم ${YEAR} الدائم | أبو نواف`;
+            const labels={'display-year':YEAR,'dashboard-year-label':`نبض عام ${YEAR}`,'summary-year-label':`الدليل الشامل لعام ${YEAR}`,'footer-year':YEAR,'converter-year-start-label':`بداية ${YEAR}`};
+            for(const [id,value] of Object.entries(labels))document.getElementById(id).textContent=value;
+            document.getElementById('year-picker').value=String(YEAR);
+            document.getElementById('year-mode-status').textContent=autoYearMode?'الوضع التلقائي • ينتقل للسنة الجديدة عند بدايتها بتوقيت السعودية':'عرض سنة مختارة • زر تلقائي للعودة إلى السنة الجارية';
+            const from=dateISO(YEAR,1,1),to=dateISO(YEAR,12,31);
+            for(const id of ['new-note-date','custom-event-start','custom-event-end']){
+                const field=document.getElementById(id);field.min=from;field.max=to;
+            }
+            const todayISO=new Date(Date.now()+10800000).toISOString().slice(0,10);
+            document.getElementById('new-note-date').value=todayISO.startsWith(String(YEAR)+'-')?todayISO:from;
+            document.getElementById('diff-start').value=from;document.getElementById('diff-end').value=to;
+            document.getElementById('annual-schedule-note').textContent=YEAR===2027
+                ?'تعرض هذه السنة المواعيد الواردة في النسخة الأصلية. الصرف والإجازات المتوقعة تخضع للإعلان الرسمي.'
+                :'يتم توليد المناسبات الوطنية والهجرية المتكررة تلقائيًا. التواريخ الهجرية تقديرية، ولا تُنشأ إجازات أو مواعيد دراسية غير معلنة؛ أضفها من الإدارة أعلاه.';
+        }
+        function activateCalendarYear(year,automatic=false){
+            if(!Number.isInteger(year)||year<1900||year>9998)return false;
+            autoYearMode=automatic;
+            if(year!==YEAR){
+                if(activeNoteDateKey)closeNoteModal();
+                YEAR=year;
+                const today=new Date(Date.now()+10800000);selectedMonthIndex=today.getUTCFullYear()===year?today.getUTCMonth():0;
+                NOTES_STORAGE_KEY=`calendar_${YEAR}_abu_nawaf_notes`;COMPLETION_STORAGE_KEY=`calendar_${YEAR}_abu_nawaf_completed`;
+                savedNotes={};completedNotes={};customEvents=[];
+                try{savedNotes=normalizeNotes(JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)||'{}'));}catch(e){}
+                try{completedNotes=normalizeCompletions(JSON.parse(localStorage.getItem(COMPLETION_STORAGE_KEY)||'{}'),savedNotes);}catch(e){}
+                try{customEvents=normalizeCustomEvents(JSON.parse(localStorage.getItem(customEventsKey())||'[]'));}catch(e){}
+                scheduleCache=null;lastDashboardDay=null;lastUpcomingDay=null;agendaLimit=6;
+                resetCustomForm();
+                document.getElementById('custom-event-status').textContent='';
+                noteStatus('');
+            }
+            syncYearUI();calculateDateDifference();renderCalendar();renderNotesList();renderCustomEventList();renderAgenda();renderSummaryTable();renderNextEvent();
+            if(automatic && displayedTodayLabel==='بطاقة اليوم الكاملة')resetTodayCard();
+            else if(displayedTodayDate)updateTodayCard(displayedTodayDate,displayedTodayLabel);
+            updateFinanceCountdowns();return true;
+        }
+        function selectCalendarYear(value){
+            const n=Number(value);
+            if(!activateCalendarYear(n,false)){document.getElementById('year-picker').value=String(YEAR);document.getElementById('year-mode-status').textContent='أدخل سنة من 1900 إلى 9998.';}
+        }
+        function changeCalendarYear(delta){selectCalendarYear(YEAR+delta);}
+        function followCurrentYear(){activateCalendarYear(automaticCalendarYear(),true);}
+
+        const LAYOUTS={royal:'الديوان الملكي',atlas:'الأطلس السنوي',timeline:'الخط الزمني',executive:'المركز التنفيذي'};
+        let calendarLayout='royal';
+        try{const stored=localStorage.getItem('abu_nawaf_calendar_layout');if(Object.hasOwn(LAYOUTS,stored))calendarLayout=stored;}catch(e){}
+        function setCalendarLayout(layout){
+            if(!Object.hasOwn(LAYOUTS,layout))layout='royal';
+            calendarLayout=layout;document.body.dataset.layout=layout;
+            document.getElementById('active-layout-name').textContent=LAYOUTS[layout];
+            document.querySelectorAll('[data-layout-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layoutChoice===layout)));
+            try{localStorage.setItem('abu_nawaf_calendar_layout',layout);}catch(e){}
         }
 
         function renderSummaryTable() {
@@ -2324,10 +2655,10 @@
             const entries = getSummaryTableEntries().filter(e =>
                 currentTableFilter === 'all' ? e.cat !== 'finance' : e.cat === currentTableFilter
             );
-            specialContainer.innerHTML = entries.map(item => `
+            specialContainer.innerHTML = entries.length ? entries.map(item => `
                 <article class="month-bundle-3d special-card-${item.type}">
                     <div class="bundle-heading">
-                        <h3 class="card-title-text">${item.title}</h3>
+                        <h3 class="card-title-text">${escapeHTML(item.title)}</h3>
                         <span class="special-card-badge">${item.catLabel}</span>
                     </div>
                     <div class="bundle-event" data-type="${item.type}">
@@ -2345,7 +2676,7 @@
                         </div>
                     </div>
                 </article>`
-            ).join('');
+            ).join('') : '<div class="notes-empty smart-sub">لا توجد مواعيد لهذه الفئة في السنة المختارة. يمكنك إضافتها من إدارة المواعيد السنوية.</div>';
             updateFinanceCountdowns();
         }
 
@@ -2413,17 +2744,17 @@
                     toggleTheme();
                 }
             } catch (e) {}
+            updateClockFormatControls();
+            setCalendarLayout(calendarLayout);
+            syncYearUI();
             populateMonthSelector();
             filterSeason('all');
             resetTodayCard();
             renderFinanceCards();
             renderSummaryTable();
-            const saudiToday=new Date(Date.now()+10800000).toISOString().slice(0,10);
-            document.getElementById('new-note-date').value=saudiToday.startsWith('2027-')?saudiToday:'2027-01-01';
-            document.getElementById('diff-start').value='2027-01-01';
-            document.getElementById('diff-end').value='2027-12-31';
             calculateDateDifference();
             renderNotesList();
+            renderCustomEventList();
             renderAgenda();
             renderNextEvent();
             updateFinanceCountdowns();
