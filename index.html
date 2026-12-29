@@ -885,7 +885,7 @@
         @media(max-width:480px){ .clock-format-switch button{font-size:10px;padding:4px 6px;} }
 
         .year-toolbar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:7px; margin:16px auto 12px; max-width:620px; }
-        .year-toolbar input[type=number] { width:106px; font-size:19px; font-weight:900; text-align:center; min-height:42px; }
+        .year-toolbar #year-picker { width:106px; font-size:19px; font-weight:900; text-align:center; min-height:42px; }
         .year-toolbar .smart-button { min-height:40px; }
         #year-mode-status { flex:1 1 100%; text-align:center; font-size:12px; }
         .layout-gallery { max-width:900px; margin:18px auto 0; text-align:right; }
@@ -1220,10 +1220,12 @@
 
             <div class="year-toolbar no-print" aria-label="اختيار السنة">
                 <button type="button" class="smart-button" onclick="changeCalendarYear(-1)" aria-label="السنة السابقة">‹ السابق</button>
-                <input id="year-picker" type="number" inputmode="numeric" min="1900" max="9998" step="1" aria-label="السنة" class="smart-input" onchange="selectCalendarYear(this.value)" onkeydown="if(event.key==='Enter')selectCalendarYear(this.value)">
+                <input id="year-picker" type="text" inputmode="numeric" maxlength="4" aria-label="السنة" class="smart-input" onkeydown="if(event.key==='Enter'){event.preventDefault();selectCalendarYear(this.value)}">
+                <button type="button" class="smart-button" onclick="selectCalendarYear(document.getElementById('year-picker').value)">عرض السنة</button>
                 <button type="button" class="smart-button" onclick="changeCalendarYear(1)" aria-label="السنة التالية">التالي ›</button>
                 <button type="button" class="smart-button smart-primary" onclick="followCurrentYear()">↻ تلقائي</button>
-                <div id="year-mode-status" class="smart-sub"></div>
+                <div id="year-mode-status" class="smart-sub" role="status"></div>
+                <div id="year-data-status" class="smart-sub" style="flex:1 1 100%;text-align:center;font-weight:800"></div>
             </div>
             <!-- تاريخ اليوم (اليوم - هجري أم القرى - ميلادي) بخط صغير ينبض ويختفي ويظهر مع العام -->
             <p id="header-today-date" class="header-today-pulse mt-2 text-xs sm:text-sm font-bold tracking-wide text-amber-200/90">
@@ -1296,7 +1298,7 @@
                 </div>
             </details>
             <section id="next-event-panel" class="smart-panel upcoming-panel">
-                <div class="smart-kicker">المناسبة القادمة</div>
+                <div id="upcoming-heading" class="smart-kicker">المناسبة القادمة</div>
                 <div id="next-event-content"><p class="smart-sub">جارٍ تحديد أقرب موعد...</p></div>
             </section>
 
@@ -1515,7 +1517,7 @@
                     <option value="all">كل الأنواع</option><option value="finance">الرواتب والدعم</option><option value="official">الإجازات الرسمية</option><option value="school">التقويم الدراسي</option><option value="note">مهامي الشخصية</option>
                 </select>
                 <select id="agenda-status" class="smart-input" aria-label="حالة الموعد" onchange="resetAgendaPage()">
-                    <option value="upcoming">القادمة والجارية</option><option value="all">كل المواعيد</option><option value="today">اليوم</option><option value="past">المنقضية</option><option value="completed">المهام المنجزة</option>
+                    <option value="all">كل المواعيد</option><option value="upcoming">القادمة والجارية</option><option value="today">اليوم</option><option value="past">المنقضية</option><option value="completed">المهام المنجزة</option>
                 </select>
             </div>
             <div id="agenda-list" class="agenda-list"></div>
@@ -1629,9 +1631,20 @@
 
         // أسماء أيام الأسبوع (تبدأ بالأحد)
         const weekDays = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
-        function automaticCalendarYear(now=Date.now()) {return Math.max(2027,new Date(now+10800000).getUTCFullYear());}
-        let YEAR = automaticCalendarYear();
-        let autoYearMode = true;
+        function automaticCalendarYear(now=Date.now()) {return new Date(now+10800000).getUTCFullYear();}
+        const YEAR_SELECTION_KEY='abu_nawaf_calendar_year_selection';
+        let YEAR = Math.max(2027,automaticCalendarYear());
+        let autoYearMode = YEAR===automaticCalendarYear();
+        try {
+            const selection=JSON.parse(localStorage.getItem(YEAR_SELECTION_KEY)||'null');
+            if(selection?.mode==='auto'){autoYearMode=true;YEAR=automaticCalendarYear();}
+            else if(selection?.mode==='manual'&&Number.isInteger(selection.year)&&selection.year>=1900&&selection.year<=9998){
+                autoYearMode=false;YEAR=selection.year;
+            }
+        } catch(e) {}
+        function persistYearSelection(){
+            try{localStorage.setItem(YEAR_SELECTION_KEY,JSON.stringify({mode:autoYearMode?'auto':'manual',year:YEAR}));}catch(e){}
+        }
         let NOTES_STORAGE_KEY = `calendar_${YEAR}_abu_nawaf_notes`;
 
         // دوال تحويل التاريخ إلى التقويم الهجري الرسمي (أم القرى)
@@ -2418,7 +2431,8 @@
             const list=document.getElementById('notes-list');
             if(!list)return;
             const all=noteEntries(), today=saudiTodayStart(Date.now()), done=all.filter(n=>n.done).length;
-            document.getElementById('notes-count').textContent=`${all.length} ملاحظة أو مهمة محفوظة`;
+            document.getElementById('notes-count').textContent=`${all.length} ملاحظة أو مهمة محفوظة لعام ${YEAR}`;
+            updateYearDataStatus();
             document.getElementById('task-progress-label').textContent=`إنجاز المهام: ${done} من ${all.length}`;
             document.getElementById('task-progress').value=all.length?Math.round(100*done/all.length):0;
             const notes=all.filter(n=>noteFilter==='done'?n.done:noteFilter==='pending'?!n.done:noteFilter==='overdue'?!n.done&&n.target<today:true);
@@ -2530,14 +2544,21 @@
         let lastUpcomingDay=null;
         function getNextEvent(now=Date.now()) {
             const today=saudiTodayStart(now);
-            const all=[...getSummaryTableEntries(),...noteEntries()].filter(e=>e.target>=today&&!e.done).sort((a,b)=>a.target-b.target);
-            return all.length?{item:all[0],sameDay:all.filter(e=>e.target===all[0].target).length-1}:null;
+            const entries=[...getSummaryTableEntries(),...noteEntries()].sort((a,b)=>a.target-b.target);
+            const upcoming=entries.filter(e=>e.endTarget>now&&!e.done);
+            if(upcoming.length){
+                const first=upcoming[0];
+                return {item:first,sameDay:upcoming.filter(e=>e.target===first.target).length-1,archived:false};
+            }
+            const last=entries[entries.length-1];
+            return last?{item:last,sameDay:entries.filter(e=>e.target===last.target).length-1,archived:true}:null;
         }
         function renderNextEvent(now=Date.now()) {
             const container=document.getElementById('next-event-content');
             if(!container)return;
             lastUpcomingDay=saudiTodayStart(now);
             const next=getNextEvent(now);
+            document.getElementById('upcoming-heading').textContent=next?.archived?'آخر موعد في أرشيف السنة':'المناسبة القادمة';
             if(!next){container.innerHTML=`<p class="smart-sub">لا توجد مواعيد قادمة في تقويم ${YEAR}.</p>`;return;}
             const item=next.item;
             container.innerHTML=`<div class="upcoming-copy">
@@ -2546,7 +2567,7 @@
                 ${next.sameDay ? `<div class="smart-sub">و${next.sameDay} موعد آخر في اليوم نفسه</div>` : ''}
                 ${item.shiftNotice ? `<div class="pay-warning">${item.shiftNotice}</div>` : ''}
             </div>
-            <div class="timer-stack">${countdownMarkup(item.target,item.endTarget,item.isRange)}${icsButton(item.id)}</div>`;
+            <div class="timer-stack">${item.done?'<div class="task-done">✓ تم الإنجاز</div>':countdownMarkup(item.target,item.endTarget,item.isRange)}${icsButton(item.id)}</div>`;
         }
         function refreshUpcomingIfNecessary(now) {
             if(lastUpcomingDay!==saudiTodayStart(now))renderNextEvent(now);
@@ -2600,13 +2621,16 @@
             const today=saudiTodayStart(now);
             if(lastDashboardDay!==today){
                 lastDashboardDay=today;
-                const entries=getSummaryTableEntries().filter(e=>e.target>=today);
+                const entries=getSummaryTableEntries();
                 const grid=document.getElementById('quick-finance-grid');
                 grid.innerHTML=[...FINANCE_TYPES,{type:"official",title:"الإجازة الرسمية القادمة"}].map(type=>{
-                    const e=entries.find(x=>x.type===type.type);
+                    const matches=entries.filter(x=>x.type===type.type);
+                    const upcoming=matches.find(x=>x.endTarget>now);
+                    const e=upcoming||matches[matches.length-1];
+                    const archived=Boolean(e&&!upcoming);
                     return `<div class="dashboard-mini" data-type="${type.type}">
-                        <div class="dashboard-mini-title">${type.title}</div>
-                        ${e?`<div class="smart-sub">${type.type==='official'?escapeHTML(e.title)+' • ':''}${e.gregDate}</div>${countdownMarkup(e.target,e.endTarget,e.isRange)}`: '<div class="smart-sub">لا موعد قادم</div>'}
+                        <div class="dashboard-mini-title">${type.type==='official'&&archived?'آخر إجازة في السنة':type.title}</div>
+                        ${e?`<div class="smart-sub">${archived?'آخر موعد • ':''}${type.type==='official'?escapeHTML(e.title)+' • ':''}${e.gregDate}</div>${countdownMarkup(e.target,e.endTarget,e.isRange)}`: '<div class="smart-sub">لا موعد قادم</div>'}
                     </div>`;
                 }).join('');
                 renderAgenda();renderNotesList();
@@ -2618,7 +2642,7 @@
                 .replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)))
                 .replace(/\s+/g,' ').trim();
         }
-        function agendaMatches(query='',cat='all',status='upcoming',now=Date.now()) {
+        function agendaMatches(query='',cat='all',status='all',now=Date.now()) {
             const today=saudiTodayStart(now), dayEnd=today+86400000, terms=normalizeArabicSearch(query).split(' ').filter(Boolean);
             return [...getSummaryTableEntries(),...noteEntries()].filter(e=>{
                 if(cat!=='all'&&e.cat!==cat)return false;
@@ -2633,7 +2657,7 @@
             }).sort((a,b)=>a.target-b.target);
         }
         function filteredAgenda() {
-            return agendaMatches(document.getElementById('agenda-query').value,document.getElementById('agenda-category').value||'all',document.getElementById('agenda-status').value||'upcoming');
+            return agendaMatches(document.getElementById('agenda-query').value,document.getElementById('agenda-category').value||'all',document.getElementById('agenda-status').value||'all');
         }
         function resetAgendaPage(){agendaLimit=6;renderAgenda();updateFinanceCountdowns();}
         function showMoreAgenda(){agendaLimit+=6;renderAgenda();updateFinanceCountdowns();}
@@ -2750,12 +2774,21 @@
             if(!storeCustomEvents(customEvents.filter(e=>e.id!==id)))return;
             resetCustomForm();refreshYearSchedule();document.getElementById('custom-event-status').textContent='تم حذف الموعد.';
         }
+        function updateYearDataStatus(){
+            const el=document.getElementById('year-data-status');
+            if(!el)return;
+            const entries=getSummaryTableEntries(),notes=noteEntries(),done=notes.filter(n=>n.done).length;
+            el.textContent=`عام ${YEAR} • ${entries.length} موعدًا ومناسبة • ${notes.length} مهمة وملاحظة (${done} منجزة)`;
+        }
         function syncYearUI(){
             document.title=`تقويم ${YEAR} الدائم | أبو نواف`;
             const labels={'display-year':YEAR,'dashboard-year-label':`نبض عام ${YEAR}`,'summary-year-label':`الدليل الشامل لعام ${YEAR}`,'footer-year':YEAR,'converter-year-start-label':`بداية ${YEAR}`};
             for(const [id,value] of Object.entries(labels))document.getElementById(id).textContent=value;
             document.getElementById('year-picker').value=String(YEAR);
-            document.getElementById('year-mode-status').textContent=autoYearMode?'الوضع التلقائي • ينتقل للسنة الجديدة عند بدايتها بتوقيت السعودية':'عرض سنة مختارة • زر تلقائي للعودة إلى السنة الجارية';
+            const current=automaticCalendarYear();
+            const mode=YEAR<current?'أرشيف سنة سابقة':YEAR>current?'تخطيط سنة قادمة':'السنة الجارية';
+            document.getElementById('year-mode-status').textContent=mode+' • '+(autoYearMode?'تلقائي: ينتقل للسنة الجديدة عند بدايتها بتوقيت السعودية':'عرض سنة مختارة محفوظة • تلقائي للعودة للسنة الجارية');
+            updateYearDataStatus();
             const from=dateISO(YEAR,1,1),to=dateISO(YEAR,12,31);
             for(const id of ['new-note-date','custom-event-start','custom-event-end']){
                 const field=document.getElementById(id);field.min=from;field.max=to;
@@ -2779,18 +2812,30 @@
                 try{savedNotes=normalizeNotes(JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)||'{}'));}catch(e){}
                 try{completedNotes=normalizeCompletions(JSON.parse(localStorage.getItem(COMPLETION_STORAGE_KEY)||'{}'),savedNotes);}catch(e){}
                 try{customEvents=normalizeCustomEvents(JSON.parse(localStorage.getItem(customEventsKey())||'[]'));}catch(e){}
-                scheduleCache=null;lastDashboardDay=null;lastUpcomingDay=null;agendaLimit=6;
+                scheduleCache=null;lastDashboardDay=null;lastUpcomingDay=null;
                 resetCustomForm();
                 document.getElementById('custom-event-status').textContent='';
                 noteStatus('');
             }
-            syncYearUI();calculateDateDifference();renderCalendar();renderNotesList();renderCustomEventList();renderAgenda();renderSummaryTable();renderNextEvent();
-            if(automatic && displayedTodayLabel==='بطاقة اليوم الكاملة')resetTodayCard();
-            else if(displayedTodayDate)updateTodayCard(displayedTodayDate,displayedTodayLabel);
+            // Reset inherited filters so no entries in the newly selected year are hidden.
+            persistYearSelection();
+            agendaLimit=Number.MAX_SAFE_INTEGER;
+            for(const [id,value] of [['agenda-query',''],['agenda-category','all'],['agenda-status','all']]){
+                document.getElementById(id).value=value;
+            }
+            currentView='all';currentSeasonFilter='all';currentTableFilter='all';noteFilter='all';
+            document.querySelectorAll('[data-note-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.noteFilter==='all')));
+            document.querySelectorAll('.table-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.tblFilter==='all'));
+            syncYearUI();calculateDateDifference();
+            filterSeason('all');switchView('all');
+            renderFinanceCards();renderNotesList();renderCustomEventList();renderAgenda();renderSummaryTable();renderNextEvent();
+            if(YEAR===automaticCalendarYear())resetTodayCard();
+            else updateTodayCard(new Date(YEAR,0,1,12),`بداية السنة المختارة ${YEAR}`);
             updateFinanceCountdowns();return true;
         }
         function selectCalendarYear(value){
-            const n=Number(value);
+            const normalized=normalizeArabicSearch(value);
+            const n=/^\d{4}$/.test(normalized)?Number(normalized):NaN;
             if(!activateCalendarYear(n,false)){document.getElementById('year-picker').value=String(YEAR);document.getElementById('year-mode-status').textContent='أدخل سنة من 1900 إلى 9998.';}
         }
         function changeCalendarYear(delta){selectCalendarYear(YEAR+delta);}
@@ -3003,9 +3048,13 @@
             updateClockFormatControls();
             setCalendarLayout(calendarLayout,true);
             syncYearUI();
+            persistYearSelection();
+            document.getElementById('agenda-status').value='all';
+            if(YEAR!==automaticCalendarYear())agendaLimit=Number.MAX_SAFE_INTEGER;
             populateMonthSelector();
             filterSeason('all');
-            resetTodayCard();
+            if(YEAR===automaticCalendarYear())resetTodayCard();
+            else updateTodayCard(new Date(YEAR,0,1,12),`بداية السنة المختارة ${YEAR}`);
             renderFinanceCards();
             renderSummaryTable();
             calculateDateDifference();
