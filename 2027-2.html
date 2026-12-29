@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقويم 2027 الفاخر | أبو نواف</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية فاخرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية */
+        :root {
+            --gold-light: #FDE68A;
+            --gold-mid: #D4AF37;
+            --gold-dark: #996515;
+            --bg-deep: #07090F;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-deep);
+            color: #F8FAFC;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, rgba(7, 9, 15, 1) 100%);
+            min-height: 100vh;
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+
+        /* الوضع النهاري اللؤلؤي الفاخر */
+        body.light-mode {
+            background-color: #FAF7F0;
+            color: #1E293B;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #FFFDF9 0%, #F4EFE6 100%);
+        }
+
+        body.light-mode .gold-text {
+            background: linear-gradient(135deg, #9A6B16 0%, #D4AF37 45%, #784F08 75%, #C59B27 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+        }
+
+        body.light-mode .luxury-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(252, 249, 242, 0.96));
+            border-color: var(--accent-border, rgba(180, 138, 30, 0.32));
+            box-shadow: 0 15px 35px -10px rgba(148, 125, 75, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        body.light-mode .luxury-card:hover {
+            box-shadow: 0 22px 45px -10px rgba(148, 125, 75, 0.25), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        body.light-mode .season-winter {
+            --accent-main: #0284c7;
+            --accent-border: rgba(2, 132, 199, 0.32);
+            --accent-glow: rgba(2, 132, 199, 0.12);
+            --accent-shadow: rgba(2, 132, 199, 0.18);
+            --accent-bg: rgba(2, 132, 199, 0.1);
+            --accent-text: #0369a1;
+        }
+        body.light-mode .season-spring {
+            --accent-main: #059669;
+            --accent-border: rgba(5, 150, 105, 0.32);
+            --accent-glow: rgba(5, 150, 105, 0.12);
+            --accent-shadow: rgba(5, 150, 105, 0.18);
+            --accent-bg: rgba(5, 150, 105, 0.1);
+            --accent-text: #047857;
+        }
+        body.light-mode .season-summer {
+            --accent-main: #d97706;
+            --accent-border: rgba(217, 119, 6, 0.34);
+            --accent-glow: rgba(217, 119, 6, 0.14);
+            --accent-shadow: rgba(217, 119, 6, 0.2);
+            --accent-bg: rgba(217, 119, 6, 0.1);
+            --accent-text: #b45309;
+        }
+        body.light-mode .season-autumn {
+            --accent-main: #e11d48;
+            --accent-border: rgba(225, 29, 72, 0.32);
+            --accent-glow: rgba(225, 29, 72, 0.12);
+            --accent-shadow: rgba(225, 29, 72, 0.18);
+            --accent-bg: rgba(225, 29, 72, 0.1);
+            --accent-text: #be123c;
+        }
+
+        body.light-mode .card-title-text { color: #0F172A; }
+        body.light-mode .card-border-b { border-color: rgba(15, 23, 42, 0.14); }
+        body.light-mode .weekday-normal { color: #334155 !important; }
+        body.light-mode .day-normal {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: rgba(15, 23, 42, 0.12) !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+        body.light-mode .subtitle-top { color: #92400e; }
+        body.light-mode .rights-badge {
+            background-color: rgba(212, 175, 55, 0.18);
+            border-color: rgba(146, 64, 14, 0.5);
+        }
+        body.light-mode .rights-text { color: #1E293B; }
+        body.light-mode .rights-name { color: #92400e; }
+        body.light-mode .footer-text { color: #334155; }
+        body.light-mode .footer-highlight { color: #92400e; }
+        body.light-mode .ctrl-secondary {
+            background-color: #FFFFFF;
+            border-color: rgba(146, 64, 14, 0.45);
+            color: #78350F;
+        }
+        body.light-mode .ctrl-secondary:hover { background-color: #FEF3C7; }
+        body.light-mode .season-pill-all {
+            background-color: #E2E8F0;
+            border-color: #94A3B8;
+            color: #0F172A;
+        }
+        body.light-mode .season-pill-winter { background-color: #E0F2FE; color: #075985; border-color: #38BDF8; }
+        body.light-mode .season-pill-spring { background-color: #D1FAE5; color: #065F46; border-color: #34D399; }
+        body.light-mode .season-pill-summer { background-color: #FEF3C7; color: #92400E; border-color: #FBBF24; }
+        body.light-mode .season-pill-autumn { background-color: #FFE4E6; color: #9F1239; border-color: #FB7185; }
+        body.light-mode .modal-backdrop { background: rgba(15, 23, 42, 0.55); }
+        body.light-mode #note-modal .luxury-card {
+            background: #FFFFFF;
+            border-color: rgba(180, 138, 30, 0.55);
+            color: #0F172A;
+        }
+        body.light-mode #note-input {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+            color: #0F172A;
+        }
+        body.light-mode #note-input::placeholder { color: #64748B; }
+        body.light-mode #month-selector {
+            background-color: #FFFFFF;
+            color: #78350F;
+            border-color: rgba(146, 64, 14, 0.45);
+        }
+
+        /* وضوح نصوص وأزرار نافذة الملاحظات في الوضعين */
+        .modal-close-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #F1F5F9;
+        }
+        .modal-close-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
+        body.light-mode .modal-close-btn {
+            background-color: #F1F5F9;
+            color: #334155;
+        }
+        body.light-mode .modal-close-btn:hover { background-color: #E2E8F0; }
+
+        .modal-cancel-btn {
+            border-color: rgba(255, 255, 255, 0.25);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #F1F5F9;
+        }
+        body.light-mode .modal-cancel-btn {
+            border-color: #CBD5E1;
+            background-color: #F1F5F9;
+            color: #1E293B;
+        }
+
+        /* شارات المواعيد داخل نافذة الملاحظات بتباين عالٍ */
+        .event-badge-salary { background-color: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6EE7B7; }
+        .event-badge-citizen { background-color: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7DD3FC; }
+        .event-badge-housing { background-color: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.5); color: #D8B4FE; }
+        .event-badge-official { background-color: rgba(244, 63, 94, 0.18); border-color: rgba(244, 63, 94, 0.5); color: #FDA4AF; }
+        .event-badge-school { background-color: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #FCD34D; }
+
+        body.light-mode .event-badge-salary { background-color: #ECFDF5; border-color: #10B981; color: #065F46; }
+        body.light-mode .event-badge-citizen { background-color: #F0F9FF; border-color: #0284C7; color: #075985; }
+        body.light-mode .event-badge-housing { background-color: #FAF5FF; border-color: #9333EA; color: #6B21A8; }
+        body.light-mode .event-badge-official { background-color: #FFF1F2; border-color: #E11D48; color: #9F1239; }
+        body.light-mode .event-badge-school { background-color: #FFFBEB; border-color: #D97706; color: #92400E; }
+
+        /* تنسيق الجدول التفصيلي الشامل أسفل التقويم */
+        .summary-table-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(7, 11, 22, 0.96));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        }
+        /* إطار البطاقة ثلاثية الأبعاد لكل شهر (يجمع حساب المواطن + الدعم السكني + الراتب) */
+        .month-bundle-3d {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.94));
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 1.25rem;
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .month-bundle-3d:hover {
+            transform: perspective(900px) rotateX(2deg) translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.8);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        body.light-mode .month-bundle-3d {
+            background: linear-gradient(145deg, #FFFFFF, #FCF9F2);
+            border: 1.5px solid rgba(180, 138, 30, 0.45);
+            box-shadow: 0 12px 26px -10px rgba(148, 125, 75, 0.22), inset 0 1px 0 #FFFFFF;
+        }
+        body.light-mode .month-bundle-3d:hover {
+            border-color: rgba(217, 119, 6, 0.75);
+            box-shadow: 0 18px 34px -10px rgba(180, 138, 30, 0.3);
+        }
+        .month-bundle-row {
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        body.light-mode .month-bundle-row {
+            border-top: 1px solid #E2E8F0;
+        }
+        body.light-mode .summary-table-card {
+            background: #FFFFFF;
+            border-color: rgba(180, 138, 30, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(148, 125, 75, 0.2);
+        }
+        .summary-table th {
+            background-color: rgba(212, 175, 55, 0.14);
+            color: #FDE68A;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        body.light-mode .summary-table th {
+            background-color: #FEF3C7;
+            color: #78350F;
+            border-bottom: 1px solid rgba(180, 138, 30, 0.35);
+        }
+        .summary-table td {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            color: #F1F5F9;
+        }
+        body.light-mode .summary-table td {
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+        .summary-table tbody tr:hover {
+            background-color: rgba(212, 175, 55, 0.08);
+        }
+        body.light-mode .summary-table tbody tr:hover {
+            background-color: #FFFBEB;
+        }
+        .table-filter-btn {
+            background-color: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #E2E8F0;
+        }
+        .table-filter-btn.active {
+            background: linear-gradient(90deg, #f59e0b, #fde047, #d97706);
+            color: #0F172A;
+            border-color: transparent;
+        }
+        body.light-mode .table-filter-btn {
+            background-color: #F1F5F9;
+            border-color: #CBD5E1;
+            color: #1E293B;
+        }
+        body.light-mode .table-filter-btn.active {
+            background: linear-gradient(90deg, #d97706, #f59e0b);
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+
+        /* تنسيق البطاقات المستقلة ثلاثية الأبعاد (الراتب - الدعم السكني - حساب المواطن) */
+        .finance-3d-card {
+            position: relative;
+            border-radius: 1.5rem;
+            padding: 1.25rem;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+            border-width: 2px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(7, 11, 22, 0.98));
+            box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .finance-3d-card:hover {
+            transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+        }
+        .finance-3d-salary { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(16, 185, 129, 0.3); }
+        .finance-3d-housing { border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 20px 40px -12px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(168, 85, 247, 0.3); }
+        .finance-3d-citizen { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 20px 40px -12px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(56, 189, 248, 0.3); }
+
+        body.light-mode .finance-3d-card {
+            background: #FFFFFF;
+            box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.12);
+        }
+        .finance-row-item {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        body.light-mode .finance-row-item {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+        }
+        .weekday-normal { color: #E2E8F0; }
+        /* ألوان الفصول الأربعة */
+        .season-winter {
+            --accent-main: #38bdf8;
+            --accent-border: rgba(56, 189, 248, 0.32);
+            --accent-glow: rgba(56, 189, 248, 0.18);
+            --accent-shadow: rgba(56, 189, 248, 0.22);
+            --accent-bg: rgba(56, 189, 248, 0.12);
+            --accent-text: #bae6fd;
+        }
+        .season-spring {
+            --accent-main: #34d399;
+            --accent-border: rgba(52, 211, 153, 0.32);
+            --accent-glow: rgba(52, 211, 153, 0.18);
+            --accent-shadow: rgba(52, 211, 153, 0.22);
+            --accent-bg: rgba(52, 211, 153, 0.12);
+            --accent-text: #a7f3d0;
+        }
+        .season-summer {
+            --accent-main: #fbbf24;
+            --accent-border: rgba(251, 191, 36, 0.34);
+            --accent-glow: rgba(251, 191, 36, 0.2);
+            --accent-shadow: rgba(251, 191, 36, 0.25);
+            --accent-bg: rgba(251, 191, 36, 0.12);
+            --accent-text: #fde68a;
+        }
+        .season-autumn {
+            --accent-main: #fb7185;
+            --accent-border: rgba(251, 113, 133, 0.32);
+            --accent-glow: rgba(251, 113, 133, 0.18);
+            --accent-shadow: rgba(251, 113, 133, 0.22);
+            --accent-bg: rgba(251, 113, 133, 0.12);
+            --accent-text: #fecdd3;
+        }
+
+        /* خلفية زخرفية هندسية خفيفة */
+        .geometric-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* خط فاصل ذهبي */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+        }
+
+        /* =========================================================
+           تأثيرات ثلاثية الأبعاد عالمية (3D World-Class Graphics)
+           ========================================================= */
+        #calendar-container {
+            perspective: 1600px;
+        }
+
+        .luxury-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(7, 11, 22, 0.96));
+            border: 1px solid var(--accent-border, rgba(212, 175, 55, 0.35));
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+        }
+
+        /* لمعة كاشفة ثلاثية الأبعاد تتبع الماوس */
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                var(--accent-glow, rgba(212, 175, 55, 0.22)),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .luxury-card:hover::before {
+            opacity: 1;
+        }
+        .luxury-card:hover {
+            border-color: var(--accent-main, rgba(212, 175, 55, 0.75));
+            box-shadow: 0 32px 65px -12px rgba(0, 0, 0, 0.82), 0 0 35px -5px var(--accent-shadow, rgba(212, 175, 55, 0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* بروز العناصر الداخلية داخل البطاقة ثلاثية الأبعاد */
+        .luxury-card > * {
+            position: relative;
+            z-index: 2;
+            transform: translateZ(18px);
+        }
+        .luxury-card .card-border-b {
+            transform: translateZ(26px);
+        }
+
+        /* بروز نحت ثلاثي الأبعاد لرقم 2027 */
+        .title-3d-2027 {
+            background: linear-gradient(180deg, #FFF7CC 0%, #FDE047 28%, #D4AF37 55%, #996515 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(120, 75, 10, 0.9))
+                    drop-shadow(0 4px 0 rgba(90, 55, 8, 0.85))
+                    drop-shadow(0 6px 0 rgba(60, 35, 5, 0.8))
+                    drop-shadow(0 18px 28px rgba(212, 175, 55, 0.35));
+            transform: perspective(600px) rotateX(6deg);
+            display: inline-block;
+            animation: pulse-fade-2027 3.8s ease-in-out infinite;
+        }
+        /* تأثير النبض والظهور والاختفاء المتزامن للعام وتاريخ اليوم */
+        @keyframes pulse-fade-2027 {
+            0%, 100% {
+                opacity: 1;
+                transform: perspective(600px) rotateX(6deg) scale(1);
+            }
+            50% {
+                opacity: 0.25;
+                transform: perspective(600px) rotateX(6deg) scale(0.97);
+            }
+        }
+        .header-today-pulse {
+            animation: pulse-fade-date 3.8s ease-in-out infinite;
+        }
+        body.light-mode .header-today-pulse {
+            color: #78350F !important;
+        }
+        body.light-mode #converter-greg-input {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            border-color: rgba(146, 64, 14, 0.45);
+        }
+        body.light-mode .today-note-alert {
+            background-color: #FEF3C7;
+            border-color: #D97706;
+            color: #78350F;
+        }
+        @keyframes pulse-fade-date {
+            0%, 100% {
+                opacity: 0.95;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 0.15;
+                transform: translateY(1px);
+            }
+        }
+        body.light-mode .title-3d-2027 {
+            background: linear-gradient(180deg, #D4AF37 0%, #B45309 50%, #78350F 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.85))
+                    drop-shadow(0 5px 0 rgba(180, 130, 30, 0.35))
+                    drop-shadow(0 14px 24px rgba(146, 64, 14, 0.25));
+        }
+
+        /* تأثير الخلايا داخل التقويم */
+        .day-cell {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .day-cell:not(.empty):hover {
+            background: var(--accent-bg, rgba(212, 175, 55, 0.22));
+            color: var(--accent-text, #FFF3B0);
+            transform: translateZ(24px) scale(1.12);
+            border-color: var(--accent-main, rgba(212, 175, 55, 0.8));
+            box-shadow: 0 12px 24px var(--accent-shadow, rgba(0, 0, 0, 0.45)), 0 0 14px var(--accent-glow, rgba(212, 175, 55, 0.35));
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .note-dot {
+            position: absolute;
+            bottom: 3px;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background-color: var(--accent-main, #fbbf24);
+            box-shadow: 0 0 8px var(--accent-main, #fbbf24);
+        }
+
+        /* نقاط المؤشرات الملونة للمواعيد المالية والرسمية والدراسية */
+        .event-dots-row {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            pointer-events: none;
+        }
+        .e-dot {
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 9999px;
+        }
+        .e-dot-salary { background-color: #10b981; box-shadow: 0 0 6px #10b981; }
+        .e-dot-citizen { background-color: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+        .e-dot-housing { background-color: #a855f7; box-shadow: 0 0 6px #a855f7; }
+        .e-dot-official { background-color: #f43f5e; box-shadow: 0 0 6px #f43f5e; }
+        .e-dot-school { background-color: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+        .e-dot-note { background-color: #fde047; box-shadow: 0 0 6px #fde047; }
+
+        /* تنسيق الرقم الهجري داخل خلية اليوم */
+        .hijri-day-num {
+            font-size: 10.5px;
+            line-height: 1;
+            font-weight: 700;
+            color: #FDE047;
+            opacity: 1;
+        }
+        body.light-mode .hijri-day-num {
+            color: #92400E;
+            opacity: 1;
+        }
+        .hijri-month-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #FDE68A;
+        }
+        body.light-mode .hijri-month-label {
+            color: #78350F;
+        }
+
+        .legend-bar {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #F8FAFC;
+        }
+        body.light-mode .legend-bar {
+            background: #FFFFFF;
+            border: 1px solid rgba(146, 64, 14, 0.45);
+            color: #0F172A;
+        }
+        .e-dot-salary { background-color: #10b981; box-shadow: 0 0 5px #10b981; }
+        .e-dot-citizen { background-color: #38bdf8; box-shadow: 0 0 5px #38bdf8; }
+        .e-dot-housing { background-color: #a855f7; box-shadow: 0 0 5px #a855f7; }
+        .e-dot-official { background-color: #f43f5e; box-shadow: 0 0 5px #f43f5e; }
+        .e-dot-school { background-color: #f59e0b; box-shadow: 0 0 5px #f59e0b; }
+        .e-dot-note { background-color: #fde047; box-shadow: 0 0 5px #fde047; }
+
+        .legend-bar {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        body.light-mode .legend-bar {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(180, 138, 30, 0.3);
+            color: #1E293B;
+        }
+
+        /* نافذة الملاحظات المنبثقة */
+        .modal-backdrop {
+            background: rgba(3, 6, 12, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* كانفاس الجزيئات المتحركة */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* تنسيق الطباعة */
+        @media print {
+            body {
+                background: #07090F !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .luxury-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid rgba(212, 175, 55, 0.45);
+            }
+        }
+
+        /* بطاقات الدليل المالي الشهري والعد التنازلي */
+        #monthly-finance-bundles {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        #monthly-finance-bundles.hidden { display: none !important; }
+        #monthly-finance-bundles .month-bundle-3d {
+            background: #101626;
+            border: 1px solid rgba(212, 175, 55, .28);
+            border-top: 5px solid var(--accent-main);
+            border-radius: 23px;
+            padding: 18px 20px 10px;
+            box-shadow: 0 12px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07);
+            min-width: 0;
+            break-inside: avoid;
+        }
+        #monthly-finance-bundles .month-bundle-3d:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-main);
+        }
+        .bundle-heading {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 8px; padding-bottom: 13px;
+            border-bottom: 1px solid rgba(212,175,55,.32);
+        }
+        .bundle-heading h3 { font-size: clamp(18px, 2.1vw, 25px); font-weight: 900; line-height: 1.4; margin: 0; }
+        .bundle-hijri-badge {
+            color: #f4c764; background: #443620; border: 1px solid #79602c;
+            border-radius: 100px; padding: 3px 11px; font-size: 12px; font-weight: 800;
+        }
+        .bundle-event {
+            display: grid; grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center; gap: 12px; padding: 14px 0;
+        }
+        .bundle-event + .bundle-event { border-top: 1px solid rgba(148,163,184,.16); }
+        .bundle-event-info { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+        .bundle-event-info .e-dot { width: 9px; height: 9px; margin-top: 8px; flex: 0 0 9px; }
+        .bundle-event-name { font-size: 16px; font-weight: 900; line-height: 1.5; }
+        .bundle-greg { color: #cbd5e1; font-size: 12px; line-height: 1.6; }
+        .bundle-hijri { color: #f4c764; font-size: 12px; font-weight: 800; line-height: 1.6; }
+        .bundle-countdown {
+            text-align: center; min-width: 114px; color: var(--event-accent);
+            border: 1px solid color-mix(in srgb, var(--event-accent) 35%, transparent);
+            background: color-mix(in srgb, var(--event-accent) 8%, transparent);
+            border-radius: 13px; padding: 7px 9px; font-variant-numeric: tabular-nums;
+        }
+        .bundle-event[data-type="citizen"] { --event-accent: #38bdf8; }
+        .bundle-event[data-type="housing"] { --event-accent: #c084fc; }
+        .bundle-event[data-type="salary"] { --event-accent: #34d399; }
+        .count-days { font-size: 15px; font-weight: 900; line-height: 1.5; white-space: nowrap; }
+        .count-clock { direction: ltr; font-size: 17px; font-family: 'Cairo', sans-serif; font-weight: 900; line-height: 1.35; white-space: nowrap; }
+        .count-unit { display: block; font-size: 9px; color: #a8b5c9; line-height: 1.3; }
+        .bundle-countdown[data-state="past"] { color: #94a3b8; border-color: #475569; background: rgba(148,163,184,.06); }
+        .bundle-countdown[data-state="today"] { color: #f4c764; border-color: #a47b31; background: #3c301d; }
+        .bundle-countdown:not([data-state="future"]) .count-clock,
+        .bundle-countdown:not([data-state="future"]) .count-unit { display: none; }
+        .bundle-caption { font-size: 12px; color: #a8b5c9; margin: 7px 0 18px; line-height: 1.8; }
+        body.light-mode #monthly-finance-bundles .month-bundle-3d { background: #fffdf8; }
+        body.light-mode .bundle-greg, body.light-mode .count-unit, body.light-mode .bundle-caption { color: #475569; }
+        body.light-mode .bundle-hijri { color: #93631c; }
+        body.light-mode .bundle-hijri-badge { color: #805414; background: #fef3d5; border-color: #d8bc74; }
+        body.light-mode .bundle-event[data-type="citizen"] { --event-accent: #0369a1; }
+        body.light-mode .bundle-event[data-type="housing"] { --event-accent: #7e22ce; }
+        body.light-mode .bundle-event[data-type="salary"] { --event-accent: #047857; }
+        body.light-mode .bundle-countdown[data-state="past"] { color: #475569; }
+        body.light-mode .bundle-countdown[data-state="today"] { color: #805414; background: #fef3d5; }
+        @media (max-width: 920px) {
+            #monthly-finance-bundles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        }
+        @media (max-width: 480px) {
+            #monthly-finance-bundles .month-bundle-3d { padding: 12px 11px 4px; border-radius: 18px; }
+            .bundle-event { gap: 6px; padding: 12px 0; }
+            .bundle-event-info { gap: 6px; }
+            .bundle-event-name { font-size: 13px; }
+            .bundle-greg, .bundle-hijri { font-size: 11px; }
+            .bundle-countdown { min-width: 91px; padding: 5px; }
+            .count-clock { font-size: 14px; }
+            .count-days { font-size: 13px; }
+            .count-unit { font-size: 8px; }
+            .bundle-hijri-badge { font-size: 10px; }
+            #financial-summary { padding: 12px; }
+        }
+        @media print {
+            #monthly-finance-bundles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            #monthly-finance-bundles .month-bundle-3d { box-shadow: none; padding: 10px; }
+            .bundle-event { padding: 8px 0; }
+        }
+
+
+        /* بطاقات المواعيد والإجازات في عمودين على جميع الشاشات */
+        #special-events-cards {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+        }
+        #special-events-section[hidden], #finance-caption[hidden] { display: none !important; }
+        #special-events-cards .month-bundle-3d {
+            background: #101626; border: 1px solid rgba(212,175,55,.28);
+            border-top: 5px solid var(--accent-main); border-radius: 23px;
+            padding: 18px 20px 10px; min-width: 0; break-inside: avoid;
+            box-shadow: 0 12px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07);
+            display: flex; flex-direction: column;
+        }
+        #special-events-cards .month-bundle-3d:hover { transform: translateY(-2px); border-color: var(--accent-main); }
+        .special-card-official { --accent-main: #fb7185; }
+        .special-card-school { --accent-main: #fbbf24; }
+        .bundle-event[data-type="official"] { --event-accent: #fb7185; }
+        .bundle-event[data-type="school"] { --event-accent: #fbbf24; }
+        .special-card-badge {
+            border-radius: 100px; padding: 3px 9px; border: 1px solid currentColor;
+            color: var(--accent-main); font-size: 11px; font-weight: 800; line-height: 1.6;
+        }
+        #special-events-cards .bundle-heading { align-items: flex-start; }
+        #special-events-cards .bundle-heading h3 { font-size: 17px; flex: 1 1 130px; overflow-wrap: anywhere; }
+        #special-events-cards .bundle-event { flex: 1; }
+        .bundle-countdown[data-state="ongoing"] { color: #f4c764; border-color: #a47b31; background: #3c301d; }
+        .bundle-countdown[data-state="ongoing"] .count-clock,
+        .bundle-countdown[data-state="ongoing"] .count-unit { display: block; }
+        body.light-mode #special-events-cards .month-bundle-3d { background: #fffdf8; }
+        body.light-mode .special-card-official, body.light-mode .bundle-event[data-type="official"] { --accent-main: #be123c; --event-accent: #be123c; }
+        body.light-mode .special-card-school, body.light-mode .bundle-event[data-type="school"] { --accent-main: #a16207; --event-accent: #a16207; }
+        body.light-mode .bundle-countdown[data-state="ongoing"] { color: #805414; background: #fef3d5; }
+        @media (max-width: 920px) {
+            #special-events-cards { gap: 14px; }
+            .bundle-event { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .bundle-countdown { min-width: 0; width: 100%; box-sizing: border-box; }
+            .bundle-heading { align-content: start; }
+            #monthly-finance-bundles .month-bundle-3d { display: flex; flex-direction: column; }
+            #monthly-finance-bundles .bundle-event { flex: 1; align-content: start; }
+        }
+        @media (max-width: 480px) {
+            #financial-summary { padding: 9px; margin-inline: -7px; }
+            #monthly-finance-bundles, #special-events-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            #monthly-finance-bundles .month-bundle-3d,
+            #special-events-cards .month-bundle-3d { padding: 9px 8px 3px; border-radius: 15px; border-top-width: 4px; }
+            .bundle-heading { padding-bottom: 8px; gap: 5px; min-height: 54px; }
+            .bundle-heading h3, #special-events-cards .bundle-heading h3 { font-size: 14px; line-height: 1.5; }
+            .bundle-heading h3 { flex: 1 1 100%; }
+            .bundle-hijri-badge, .special-card-badge { font-size: 10px; padding: 2px 7px; max-width: 100%; line-height: 1.5; }
+            .bundle-event { padding: 9px 0; gap: 6px; }
+            .bundle-event-info { gap: 4px; }
+            .bundle-event-info .e-dot { width: 6px; height: 6px; flex-basis: 6px; margin-top: 7px; }
+            .bundle-event-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+            .bundle-greg, .bundle-hijri { font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+            .bundle-countdown { padding: 5px 2px; border-radius: 9px; }
+            .count-days { font-size: 12px; white-space: normal; }
+            .count-clock { font-size: 15px; }
+            .count-unit { font-size: 9px; }
+            #special-events-cards .bundle-heading { min-height: auto; }
+        }
+        @media print {
+            #special-events-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            #special-events-cards .month-bundle-3d { box-shadow: none; padding: 10px; }
+        }
+
+
+        /* الأدوات الذكية: أقرب موعد، المهام، وحاسبة الفترات */
+        .smart-panel { border: 1px solid rgba(212,175,55,.4); background: linear-gradient(145deg,#172038,#0d1424); border-radius: 22px; padding: 20px; }
+        .upcoming-panel { margin: 24px auto 0; max-width: 860px; text-align: right; border-right: 4px solid #f4c764; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+        #next-event-content { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+        .upcoming-copy { flex: 1 1 200px; min-width: 0; }
+        .smart-title { font-size: 19px; font-weight: 900; line-height: 1.55; margin: 0; overflow-wrap: anywhere; }
+        .smart-kicker { font-size: 12px; font-weight: 800; color: #f4c764; margin-bottom: 4px; }
+        .smart-sub { color: #cbd5e1; font-size: 12px; line-height: 1.7; }
+        .upcoming-panel .bundle-countdown { --event-accent: #f4c764; min-width: 140px; width: auto; }
+        .pay-warning { font-size: 11px; font-weight: 700; line-height: 1.65; color: #f4c764; margin-top: 5px; border-right: 2px solid #f4c764; padding-right: 6px; }
+        .smart-button { border: 1px solid rgba(212,175,55,.48); background: rgba(212,175,55,.09); color: #f4c764; border-radius: 10px; padding: 8px 12px; font: inherit; font-weight: 800; font-size: 12px; cursor: pointer; }
+        .smart-button:hover { background: rgba(212,175,55,.19); }
+        .smart-primary { background: #f4c764; color: #172038; border-color: #f4c764; }
+        .smart-primary:hover { background: #ffe197; }
+        .smart-danger { color: #fda4af; border-color: rgba(251,113,133,.55); background: rgba(251,113,133,.08); }
+        .ics-button { display: block; margin: 6px auto 0; padding: 5px 7px; font-size: 10px; line-height: 1.4; max-width: 100%; }
+        .timer-stack { min-width: 0; }
+        .smart-input { width: 100%; min-width: 0; box-sizing: border-box; color: #f8fafc; background: #101626; border: 1px solid rgba(212,175,55,.4); border-radius: 10px; padding: 9px 10px; font-family: inherit; font-size: 13px; color-scheme: dark; }
+        .smart-fields { display: grid; gap: 10px; }
+        .smart-field label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; color: #cbd5e1; }
+        .diff-results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 12px; }
+        .diff-value { text-align: center; padding: 9px 3px; background: rgba(212,175,55,.08); border: 1px solid rgba(212,175,55,.2); border-radius: 11px; min-width: 0; }
+        .diff-value strong { font-size: 23px; font-weight: 900; display: block; color: #f4c764; line-height: 1.2; }
+        .diff-value span { font-size: 11px; font-weight: 800; display: block; }
+        .diff-value small { font-size: 9px; display: block; color: #cbd5e1; margin-top: 2px; }
+        .notes-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .notes-actions, .note-card-actions, .note-add { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+        .note-add .smart-input { width: auto; max-width: 100%; }
+        #notes-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+        .note-card { background: rgba(15,23,42,.75); border: 1px solid rgba(212,175,55,.25); border-top: 4px solid #f4c764; padding: 14px; border-radius: 15px; min-width: 0; }
+        .note-card .bundle-countdown { --event-accent: #f4c764; width: auto; }
+        .note-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 9px 0; font-size: 14px; font-weight: 700; line-height: 1.7; }
+        .note-card-actions { margin-top: 9px; }
+        .note-card-actions .smart-button { padding: 5px 8px; font-size: 11px; }
+        #notes-status { margin-top: 8px; font-size: 12px; line-height: 1.6; }
+        #notes-status[data-error="true"] { color: #fda4af; }
+        .notes-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed rgba(212,175,55,.3); border-radius: 12px; text-align: center; }
+        body.light-mode .smart-panel, body.light-mode .note-card { background: #fffdf8; }
+        body.light-mode .smart-input { background: white; color: #0f172a; color-scheme: light; }
+        body.light-mode .smart-sub, body.light-mode .smart-field label, body.light-mode .diff-value small { color: #475569; }
+        body.light-mode .smart-kicker, body.light-mode .pay-warning, body.light-mode .smart-button, body.light-mode .diff-value strong { color: #93631c; }
+        body.light-mode .smart-primary { color: #172038; }
+        body.light-mode .smart-danger, body.light-mode #notes-status[data-error="true"] { color: #be123c; }
+        body.light-mode .note-card .bundle-countdown, body.light-mode .upcoming-panel .bundle-countdown { --event-accent: #93631c; }
+        @media(max-width: 480px) {
+            .smart-panel { padding: 13px; }
+            .upcoming-panel .bundle-countdown { min-width: 100px; }
+            .smart-title { font-size: 16px; }
+            #notes-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+            .note-card { padding: 9px; }
+            .note-text { font-size: 12px; }
+            .note-card-actions .smart-button { font-size: 10px; padding: 5px; }
+            .ics-button { font-size: 9px; }
+        }
+        @media print { .smart-panel, .note-card { break-inside: avoid; } }
+
+    </style>
+</head>
+<body class="relative antialiased selection:bg-amber-500/30 selection:text-amber-200">
+    <!-- خلفية الجزيئات التفاعلية المتحركة -->
+    <canvas id="ambient-canvas"></canvas>
+    <!-- طبقة الزخرفة الخلفية -->
+    <div class="geometric-overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- الترويسة الفاخرة مع 2027 وحقوق أبو نواف تحتها مباشرة -->
+        <header class="text-center mb-10 sm:mb-14 relative">
+            <!-- زخرفة علوية SVG -->
+            <div class="flex justify-center mb-3 opacity-80">
+                <svg class="w-40 h-6 text-amber-400" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 12H78" stroke="url(#g1)" stroke-width="1"/>
+                    <path d="M122 12H200" stroke="url(#g2)" stroke-width="1"/>
+                    <path d="M100 2L108 12L100 22L92 12L100 2Z" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,0.2)"/>
+                    <circle cx="84" cy="12" r="2" fill="#FDE68A"/>
+                    <circle cx="116" cy="12" r="2" fill="#FDE68A"/>
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="12" x2="78" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#D4AF37" stop-opacity="0"/>
+                            <stop offset="1" stop-color="#FDE68A"/>
+                        </linearGradient>
+                        <linearGradient id="g2" x1="122" y1="12" x2="200" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FDE68A"/>
+                            <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <p class="subtitle-top text-amber-300/80 tracking-[0.25em] text-xs sm:text-sm font-semibold uppercase mb-1">
+                التقويم الميلادي السنوي الفاخر
+            </p>
+
+            <!-- رقم السنة 2027 -->
+            <h1 class="text-7xl sm:text-8xl md:text-9xl font-black tracking-tight title-3d-2027 leading-none">
+                2027
+            </h1>
+
+            <!-- تاريخ اليوم (اليوم - هجري أم القرى - ميلادي) بخط صغير ينبض ويختفي ويظهر مع العام -->
+            <p id="header-today-date" class="header-today-pulse mt-2 text-xs sm:text-sm font-bold tracking-wide text-amber-200/90">
+                --
+            </p>
+
+            <!-- حقوق أبو نواف أسفل 2027 مباشرة بشكل ملكي -->
+            <div class="rights-badge mt-3 sm:mt-4 inline-flex items-center justify-center gap-3 px-6 py-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 backdrop-blur-md shadow-[0_0_25px_rgba(212,175,55,0.18)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="rights-text text-base sm:text-lg font-bold tracking-wide text-amber-100" style="font-family: 'Amiri', serif;">
+                    جميع الحقوق محفوظة &copy; <span class="rights-name text-amber-300">أبو نواف</span>
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            </div>
+
+            <div class="gold-divider max-w-md mx-auto mt-6"></div>
+            <section id="next-event-panel" class="smart-panel upcoming-panel">
+                <div class="smart-kicker">المناسبة القادمة</div>
+                <div id="next-event-content"><p class="smart-sub">جارٍ تحديد أقرب موعد...</p></div>
+            </section>
+
+            <!-- أزرار التحكم التفاعلية (مخفية عند الطباعة) -->
+            <div class="no-print mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-theme-toggle" onclick="toggleTheme()" class="ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 active:scale-95 inline-flex items-center gap-2">
+                    <span id="theme-icon">☀️</span>
+                    <span id="theme-label">الوضع النهاري</span>
+                </button>
+                <button id="btn-all-months" onclick="switchView('all')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95">
+                    عرض السنة كاملة (12 شهر)
+                </button>
+                <button id="btn-single-month" onclick="switchView('single')" class="ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 active:scale-95">
+                    عرض شهري مكبّر
+                </button>
+                <button onclick="filterSummaryTable('all'); document.getElementById('financial-summary').scrollIntoView({behavior:'smooth'});" class="ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">المواعيد والعد التنازلي</button>
+                <button onclick="document.getElementById('my-notes-section').scrollIntoView({behavior:'smooth'});" class="ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">ملاحظاتي ومهامي</button>
+                <button onclick="window.print()" class="ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 border border-slate-600/60 bg-slate-900/70 text-slate-200 hover:border-amber-400/50 hover:text-amber-200 active:scale-95 inline-flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    طباعة / حفظ PDF
+                </button>
+            </div>
+
+            <!-- شريط تصفية الفصول الملونة -->
+            <div id="season-filters" class="no-print mt-5 flex flex-wrap items-center justify-center gap-2">
+                <button onclick="filterSeason('all')" data-season="all" class="season-pill season-pill-all px-4 py-1.5 rounded-full text-xs font-bold border border-white/20 bg-white/10 text-white transition hover:bg-white/20">الكل</button>
+                <button onclick="filterSeason('winter')" data-season="winter" class="season-pill season-pill-winter px-4 py-1.5 rounded-full text-xs font-bold border border-sky-400/40 bg-sky-500/10 text-sky-300 transition hover:bg-sky-500/25">❄ شتاء</button>
+                <button onclick="filterSeason('spring')" data-season="spring" class="season-pill season-pill-spring px-4 py-1.5 rounded-full text-xs font-bold border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 transition hover:bg-emerald-500/25">🌿 ربيع</button>
+                <button onclick="filterSeason('summer')" data-season="summer" class="season-pill season-pill-summer px-4 py-1.5 rounded-full text-xs font-bold border border-amber-400/40 bg-amber-500/10 text-amber-300 transition hover:bg-amber-500/25">☀ صيف</button>
+                <button onclick="filterSeason('autumn')" data-season="autumn" class="season-pill season-pill-autumn px-4 py-1.5 rounded-full text-xs font-bold border border-rose-400/40 bg-rose-500/10 text-rose-300 transition hover:bg-rose-500/25">🍂 خريف</button>
+            </div>
+
+            <!-- دليل الرموز والمواعيد المالية والرسمية والدراسية -->
+            <div class="legend-bar mt-5 max-w-5xl mx-auto px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-bold backdrop-blur-md shadow-lg">
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-salary" style="width:10px;height:10px;"></span> الراتب (27 كل شهر)</span>
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-citizen" style="width:10px;height:10px;"></span> حساب المواطن (10 كل شهر)</span>
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-housing" style="width:10px;height:10px;"></span> الدعم السكني (24 كل شهر)</span>
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-official" style="width:10px;height:10px;"></span> إجازة رسمية / حكومية</span>
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-school" style="width:10px;height:10px;"></span> التقويم الدراسي</span>
+                <span class="inline-flex items-center gap-2"><span class="e-dot e-dot-note" style="width:10px;height:10px;"></span> ملاحظة شخصية</span>
+            </div>
+        </header>
+
+        <!-- شريط التنقل للعرض الشهري المكبر -->
+        <div id="single-month-controls" class="hidden no-print mb-8 flex items-center justify-center gap-4">
+            <button onclick="changeMonth(-1)" class="ctrl-secondary p-3 rounded-xl border border-amber-400/30 bg-slate-900/80 text-amber-300 hover:bg-amber-500/20 transition active:scale-95" aria-label="الشهر السابق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <select id="month-selector" onchange="selectMonth(this.value)" class="px-5 py-2.5 rounded-xl bg-slate-900/90 border border-amber-400/40 text-amber-200 font-bold text-base focus:outline-none focus:ring-2 focus:ring-amber-400/50 cursor-pointer">
+                <!-- يتم تعبئتها عبر الجافاسكربت -->
+            </select>
+            <button onclick="changeMonth(1)" class="ctrl-secondary p-3 rounded-xl border border-amber-400/30 bg-slate-900/80 text-amber-300 hover:bg-amber-500/20 transition active:scale-95" aria-label="الشهر التالي">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+        </div>
+
+        <!-- حاوية عرض التقويم -->
+        <section id="today-and-converter-section" class="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- بطاقة اليوم الكاملة -->
+            <div class="lg:col-span-4 luxury-card rounded-3xl p-5 sm:p-6 border border-amber-400/40">
+                <div class="flex items-start justify-between gap-4 border-b border-white/10 card-border-b pb-4 mb-4">
+                    <div>
+                        <span id="today-card-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
+                            <span>📌</span>
+                            <span id="today-card-label">بطاقة اليوم الكاملة</span>
+                        </span>
+                        <h2 id="today-weekday" class="card-title-text text-2xl sm:text-3xl font-black text-white">--</h2>
+                    </div>
+                    <button onclick="resetTodayCard()" class="no-print ctrl-secondary px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">
+                        العودة لليوم
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div class="finance-row-item rounded-2xl p-3.5">
+                        <span class="block text-xs font-bold text-slate-400 mb-1">التاريخ الميلادي</span>
+                        <span id="today-greg-full" class="card-title-text text-base sm:text-lg font-black text-white">--</span>
+                    </div>
+                    <div class="finance-row-item rounded-2xl p-3.5">
+                        <span class="block text-xs font-bold text-slate-400 mb-1">التاريخ الهجري (أم القرى)</span>
+                        <span id="today-hijri-full" class="hijri-month-label text-base sm:text-lg font-black">--</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold subtitle-top text-amber-300 mb-2">المناسبات والمهام والتفاصيل:</h3>
+                    <div id="today-events-container" class="space-y-2">
+                        <!-- يتم تعبئتها تلقائياً عبر الجافاسكربت -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- محول التاريخ التفاعلي (ميلادي ⇄ هجري أم القرى) -->
+            <div class="lg:col-span-4 luxury-card rounded-3xl p-5 sm:p-6 border border-amber-400/40 flex flex-col justify-between">
+                <div>
+                    <div class="card-border-b border-b border-white/10 pb-3.5 mb-4">
+                        <span class="text-xs font-bold subtitle-top text-amber-300 block mb-0.5">أداة ذكية</span>
+                        <h3 class="card-title-text text-xl sm:text-2xl font-black text-white">🔄 تحويل التاريخ</h3>
+                        <p class="weekday-normal text-xs font-bold text-slate-300 mt-1">حوّل أي تاريخ ميلادي إلى هجري (أم القرى) واعرض تفاصيله كاملة</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label for="converter-greg-input" class="block text-xs font-bold weekday-normal text-slate-300 mb-1.5">اختر التاريخ الميلادي:</label>
+                            <input type="date" id="converter-greg-input" onchange="convertGregorianInput()" class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                        </div>
+
+                        <div class="finance-row-item rounded-2xl p-3.5 text-center">
+                            <span class="block text-[11px] font-bold text-slate-400 mb-1">الموافق بالهجري الرسمي (أم القرى)</span>
+                            <div id="converter-hijri-result" class="hijri-month-label text-lg font-black">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2 no-print">
+                    <button onclick="showConvertedInTodayCard()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 transition">
+                        عرض تفاصيله في بطاقة اليوم
+                    </button>
+                    <button onclick="setConverterTo2027Start()" class="ctrl-secondary px-3.5 py-2.5 rounded-xl text-xs font-bold border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 transition">
+                        بداية 2027
+                    </button>
+                </div>
+            </div>
+            <div class="lg:col-span-4 luxury-card rounded-3xl p-5 sm:p-6 border border-amber-400/40">
+                <h3 class="card-title-text text-xl sm:text-2xl font-black text-white">حساب الفرق بين تاريخين</h3>
+                <p class="smart-sub mb-3">اختر تاريخ البداية والنهاية لحساب المدة.</p>
+                <div class="smart-fields">
+                    <div class="smart-field"><label for="diff-start">من تاريخ</label><input class="smart-input" id="diff-start" type="date" onchange="calculateDateDifference()"></div>
+                    <div class="smart-field"><label for="diff-end">إلى تاريخ</label><input class="smart-input" id="diff-end" type="date" onchange="calculateDateDifference()"></div>
+                </div>
+                <div class="diff-results" aria-live="polite">
+                    <div class="diff-value"><strong id="diff-days">—</strong><span>يوم</span></div>
+                    <div class="diff-value"><strong id="diff-weeks">—</strong><span>أسبوع</span><small id="diff-week-extra"></small></div>
+                    <div class="diff-value"><strong id="diff-months">—</strong><span>شهر</span><small id="diff-month-extra"></small></div>
+                </div>
+                <p id="diff-message" class="smart-sub mt-2">الفرق بالأيام دون احتساب يوم البداية.</p>
+            </div>
+        </section>
+
+        <section id="my-notes-section" class="smart-panel mb-10">
+            <div class="notes-heading">
+                <div><h2 class="card-title-text text-xl sm:text-2xl font-black">قائمة ملاحظاتي ومهامي</h2><p id="notes-count" class="smart-sub">0 مهمة</p></div>
+                <div class="notes-actions no-print">
+                    <button type="button" class="smart-button" onclick="exportNotesBackup()">نسخ احتياطي JSON</button>
+                    <button type="button" class="smart-button" onclick="document.getElementById('notes-import-file').click()">استعادة من JSON</button>
+                    <input type="file" id="notes-import-file" accept=".json,application/json" hidden onchange="importNotesBackup(this)">
+                </div>
+            </div>
+            <div class="note-add no-print mt-3">
+                <label for="new-note-date" class="smart-sub">تاريخ المهمة</label>
+                <input type="date" id="new-note-date" min="2027-01-01" max="2027-12-31" class="smart-input">
+                <button type="button" onclick="openNewNote()" class="smart-button smart-primary">+ إضافة / تعديل مهمة</button>
+            </div>
+            <p id="notes-status" class="smart-sub" role="status"></p>
+            <div id="notes-list"></div>
+        </section>
+
+        <main id="calendar-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7 sm:gap-8">
+            <!-- يتم توليد جميع أشهر 2027 تلقائياً هنا -->
+        </main>
+
+        <!-- جدول تفصيلي شامل لجميع المواعيد المالية والإجازات والتقويم الدراسي 2027 -->
+        <section id="financial-summary" class="mt-14 summary-table-card rounded-3xl p-5 sm:p-8 backdrop-blur-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                <div>
+                    <span class="subtitle-top text-xs font-bold text-amber-300 tracking-widest block mb-1">الدليل الشامل لعام 2027</span>
+                    <h2 class="card-title-text text-2xl sm:text-3xl font-black text-white">
+                        مواعيد الرواتب والدعم والإجازات والتقويم الدراسي
+                    </h2>
+                </div>
+                <!-- أزرار تصفية الجدول -->
+                <div class="no-print flex flex-wrap gap-2">
+                    <button onclick="filterSummaryTable('all')" data-tbl-filter="all" class="table-filter-btn active px-4 py-1.5 rounded-full text-xs font-bold transition">الكل</button>
+                    <button onclick="filterSummaryTable('finance')" data-tbl-filter="finance" class="table-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition">💰 الرواتب والدعم</button>
+                    <button onclick="filterSummaryTable('official')" data-tbl-filter="official" class="table-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition">🇸🇦 الإجازات الرسمية</button>
+                    <button onclick="filterSummaryTable('school')" data-tbl-filter="school" class="table-filter-btn px-4 py-1.5 rounded-full text-xs font-bold transition">🎓 التقويم الدراسي</button>
+                </div>
+            </div>
+
+            <!-- عرض كل 3 (حساب المواطن + الدعم السكني + الراتب) في بطاقة مستقلة بإطار ثلاثي الأبعاد لكل شهر -->
+            <div id="finance-caption">
+                <h3 class="card-title-text text-xl sm:text-2xl font-black text-white">مواعيد حساب المواطن والدعم السكني والرواتب</h3>
+                <p class="bundle-caption">العد حتى بداية يوم الصرف المتوقع بتوقيت السعودية. إذا صادف الموعد الجمعة يُتوقع تقديمه للخميس، وإذا صادف السبت يُتوقع تأخيره للأحد؛ المواعيد تقديرية وتخضع للإعلان الرسمي والإجازات.</p>
+            </div>
+            <div id="monthly-finance-bundles" class="mb-8"></div>
+
+            <!-- بطاقات الإجازات والمناسبات الرسمية والتقويم الدراسي -->
+            <section id="special-events-section">
+                <h3 id="special-events-heading" class="card-title-text text-xl sm:text-2xl font-black text-white">الإجازات والمناسبات والتقويم الدراسي</h3>
+                <p class="bundle-caption">العد حتى بداية المناسبة، ثم حتى نهايتها إذا امتدت عدة أيام. المواعيد كما وردت في التقويم، وقد تتغير حسب الإعلان الرسمي.</p>
+                <div id="special-events-cards"></div>
+            </section>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-14 pt-6 border-t border-amber-500/15 text-center">
+            <p class="footer-text text-sm text-slate-400">
+                تصميم حصري وفاخر لعام <span class="footer-highlight text-amber-300 font-bold">2027</span> &mdash; 
+                حقوق التصميم محفوظة لـ <span class="footer-highlight text-amber-300 font-bold">أبو نواف</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- نافذة إضافة / عرض ملاحظة اليوم -->
+    <div id="note-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 no-print">
+        <div class="luxury-card w-full max-w-md rounded-3xl p-6 border border-amber-400/40">
+            <div class="card-border-b flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                <div>
+                    <span class="subtitle-top text-xs text-amber-300/80 font-bold block">ملاحظة وتذكير</span>
+                    <h3 id="modal-date-title" class="card-title-text text-xl font-black text-white"></h3>
+                </div>
+                <button onclick="closeNoteModal()" class="modal-close-btn p-2 rounded-xl transition" aria-label="إغلاق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- عرض المواعيد الرسمية والمالية والدراسية لهذا اليوم -->
+            <div id="modal-events-list" class="hidden mb-4 space-y-2"></div>
+            <textarea id="note-input" rows="4" placeholder="اكتب مناسبتك أو تذكيرك لهذا اليوم..." class="w-full rounded-2xl bg-slate-900/90 border border-white/15 p-3.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400/60 focus:ring-2 focus:ring-amber-400/20 resize-none"></textarea>
+            <div class="mt-4 flex items-center justify-between gap-3">
+                <button onclick="deleteNote()" class="px-4 py-2 rounded-xl text-xs font-bold border border-rose-500/50 bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 transition">حذف</button>
+                <div class="flex gap-2">
+                    <button onclick="closeNoteModal()" class="modal-cancel-btn px-4 py-2 rounded-xl text-xs font-bold border transition">إلغاء</button>
+                    <button onclick="saveNote()" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 hover:brightness-110 transition">حفظ الملاحظة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // أسماء الأشهر باللغتين العربية والإنجليزية مع ربط كل شهر بفصله ولونه
+        const monthsData = [
+            { ar: "يناير", en: "JANUARY", season: "winter", icon: "❄" },
+            { ar: "فبراير", en: "FEBRUARY", season: "winter", icon: "❄" },
+            { ar: "مارس", en: "MARCH", season: "spring", icon: "🌿" },
+            { ar: "أبريل", en: "APRIL", season: "spring", icon: "🌸" },
+            { ar: "مايو", en: "MAY", season: "spring", icon: "🌿" },
+            { ar: "يونيو", en: "JUNE", season: "summer", icon: "☀" },
+            { ar: "يوليو", en: "JULY", season: "summer", icon: "🔥" },
+            { ar: "أغسطس", en: "AUGUST", season: "summer", icon: "☀" },
+            { ar: "سبتمبر", en: "SEPTEMBER", season: "autumn", icon: "🍂" },
+            { ar: "أكتوبر", en: "OCTOBER", season: "autumn", icon: "🍁" },
+            { ar: "نوفمبر", en: "NOVEMBER", season: "autumn", icon: "🍂" },
+            { ar: "ديسمبر", en: "DECEMBER", season: "winter", icon: "❄" }
+        ];
+
+        // أسماء أيام الأسبوع (تبدأ بالأحد)
+        const weekDays = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+        const YEAR = 2027;
+        const NOTES_STORAGE_KEY = 'calendar_2027_abu_nawaf_notes';
+
+        // دوال تحويل التاريخ إلى التقويم الهجري الرسمي (أم القرى)
+        const hijriDayFormatter = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { day: 'numeric' });
+        const hijriMonthFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { month: 'long' });
+        const hijriYearFormatter = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { year: 'numeric' });
+        const hijriFullFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        function getHijriDay(date) {
+            return hijriDayFormatter.format(date);
+        }
+
+        function getHijriMonthRange(monthIndex, daysInMonth) {
+            const startDate = new Date(YEAR, monthIndex, 1);
+            const endDate = new Date(YEAR, monthIndex, daysInMonth);
+            const mStart = hijriMonthFormatter.format(startDate);
+            const mEnd = hijriMonthFormatter.format(endDate);
+            const yStart = hijriYearFormatter.format(startDate).replace(/[^\d]/g, '');
+            const yEnd = hijriYearFormatter.format(endDate).replace(/[^\d]/g, '');
+            if (mStart === mEnd) return `${mStart} ${yStart}هـ`;
+            if (yStart === yEnd) return `${mStart} / ${mEnd} ${yStart}هـ`;
+            return `${mStart} ${yStart} / ${mEnd} ${yEnd}هـ`;
+        }
+
+        const FINANCE_TYPES = [
+            { day: 10, type: 'citizen', catLabel: 'دعم شهري', title: 'حساب المواطن' },
+            { day: 24, type: 'housing', catLabel: 'دعم شهري', title: 'الدعم السكني' },
+            { day: 27, type: 'salary', catLabel: 'راتب شهري', title: 'موعد نزول الراتب' }
+        ];
+        function dateISO(y, month, day) {
+            return `${y}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        }
+        function getFinanceDate(y, month, day) {
+            const weekday = new Date(Date.UTC(y, month - 1, day)).getUTCDay();
+            const offset = weekday === 5 ? -1 : weekday === 6 ? 1 : 0;
+            const actualDay = day + offset;
+            const d = new Date(y, month - 1, actualDay, 12);
+            const target = Date.UTC(y, month - 1, actualDay) - 10800000;
+            const notice = offset === -1
+                ? `الموعد الأساسي ${day} ${monthsData[month-1].ar} (الجمعة)؛ متوقع تقديمه إلى الخميس ${actualDay}.`
+                : offset === 1
+                    ? `الموعد الأساسي ${day} ${monthsData[month-1].ar} (السبت)؛ متوقع تأخيره إلى الأحد ${actualDay}.` : '';
+            return { actualDay, target, endTarget: target + 86400000, isRange: false,
+                dayName: fullWeekDayFormatter.format(d), gregDate: `${actualDay} ${monthsData[month-1].ar} ${y}`,
+                hijriDate: hijriFullFormatter.format(d), shiftNotice: notice, date: d };
+        }
+
+        function financeEventsForDay(y, month, day) {
+            const events = [];
+            FINANCE_TYPES.forEach(item => {
+                const f = getFinanceDate(y, month, item.day);
+                if (day === f.actualDay) events.push({ type: item.type, label: item.title + (f.shiftNotice ? ' • موعد صرف متوقع. ' + f.shiftNotice : ` (${item.day} من كل شهر)`) });
+                else if (day === item.day && f.shiftNotice) events.push({ type: item.type, label: item.title + ' • ' + f.shiftNotice });
+            });
+            return events;
+        }
+
+        // دالة جلب جميع المواعيد (المالية المتكررة، الإجازات الرسمية، والتقويم الدراسي 2027)
+        function getDayEvents(monthIndex, day) {
+            const m = monthIndex + 1;
+            const events = financeEventsForDay(YEAR, m, day);
+
+            // الإجازات الرسمية والحكومية 2027 (المملكة العربية السعودية)
+            if (m === 2 && day === 22) events.push({ type: 'official', label: '🇸🇦 إجازة رسمية: يوم التأسيس السعودي' });
+            if (m === 3 && day >= 9 && day <= 12) events.push({ type: 'official', label: '🌙 إجازة عيد الفطر المبارك (متوقع)' });
+            if (m === 5 && day === 15) events.push({ type: 'official', label: '🕋 يوم عرفة (متوقع)' });
+            if (m === 5 && day >= 16 && day <= 18) events.push({ type: 'official', label: '🐑 إجازة عيد الأضحى المبارك (متوقع)' });
+            if (m === 9 && day === 23) events.push({ type: 'official', label: '🇸🇦 إجازة رسمية: اليوم الوطني السعودي' });
+
+            // التقويم الدراسي 1448 / 1449هـ (2027م)
+            if (m === 1 && day >= 8 && day <= 16) events.push({ type: 'school', label: '🎓 إجازة منتصف العام الدراسي' });
+            if (m === 1 && day === 17) events.push({ type: 'school', label: '📚 بداية الفصل الدراسي الثاني' });
+            if (m === 2 && day >= 19 && day <= 22) events.push({ type: 'school', label: '🎓 إجازة يوم التأسيس (المدارس)' });
+            if ((m === 2 && day >= 26) || (m === 3 && day <= 13)) events.push({ type: 'school', label: '🎓 إجازة عيد الفطر (المدارس)' });
+            if (m === 5 && day >= 7 && day <= 22) events.push({ type: 'school', label: '🎓 إجازة عيد الأضحى (المدارس)' });
+            if (m === 6 && day === 24) events.push({ type: 'school', label: '🏁 نهاية العام الدراسي وبداية الإجازة الصيفية' });
+            if (m === 8 && day === 22) events.push({ type: 'school', label: '📚 بداية العام الدراسي الجديد 1449هـ' });
+
+            return events;
+        }
+
+        let currentView = 'all';
+        let selectedMonthIndex = 0;
+        let currentSeasonFilter = 'all';
+        let activeNoteDateKey = null;
+        let savedNotes = {};
+
+        try {
+            savedNotes = normalizeNotes(JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || '{}'));
+        } catch (e) {
+            savedNotes = {};
+        }
+
+        // تعبئة قائمة اختيار الشهر
+        function populateMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            selector.innerHTML = monthsData.map((m, idx) => 
+                `<option value="${idx}">${String(idx + 1).padStart(2, '0')} - ${m.ar} (${m.en})</option>`
+            ).join('');
+        }
+
+        // إنشاء بطاقة شهر واحد بالتصميم ثلاثي الأبعاد
+        function createMonthCard(monthIndex, isSingle = false) {
+            const month = monthsData[monthIndex];
+            const firstDay = new Date(YEAR, monthIndex, 1).getDay(); // 0 = الأحد ... 6 = السبت
+            const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+
+            const card = document.createElement('section');
+            card.className = `luxury-card season-${month.season} rounded-3xl p-5 sm:p-6 flex flex-col ${isSingle ? 'w-full max-w-2xl' : 'w-full'}`;
+
+            // تأثير الإضاءة والانحناء ثلاثي الأبعاد مع حركة الماوس داخل البطاقة
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * (isSingle ? -5 : -9);
+                const rotateY = ((x - centerX) / centerX) * (isSingle ? 5 : 9);
+                card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px) scale3d(1.015, 1.015, 1.015)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) scale3d(1, 1, 1)';
+            });
+
+            // رأس البطاقة
+            const hijriRangeText = getHijriMonthRange(monthIndex, daysInMonth);
+            let headerHTML = `
+                <div class="card-border-b flex items-end justify-between border-b border-white/15 pb-4 mb-4">
+                    <div>
+                        <span class="text-xs sm:text-sm font-bold tracking-[0.18em] block mb-0.5" style="color: var(--accent-main);">
+                            ${month.icon} ${month.en}
+                        </span>
+                        <h2 class="card-title-text ${isSingle ? 'text-4xl sm:text-5xl' : 'text-3xl'} font-black text-white">
+                            ${month.ar}
+                        </h2>
+                        <span class="hijri-month-label block mt-1">
+                            🌙 ${hijriRangeText}
+                        </span>
+                    </div>
+                    <div class="${isSingle ? 'text-6xl sm:text-7xl' : 'text-5xl'} font-black opacity-95 leading-none select-none" style="color: var(--accent-text);">
+                        ${String(monthIndex + 1).padStart(2, '0')}
+                    </div>
+                </div>
+            `;
+
+            // صف أيام الأسبوع
+            let daysHeaderHTML = `<div class="grid grid-cols-7 gap-1.5 mb-2.5 text-center">`;
+            weekDays.forEach((day, idx) => {
+                // تمييز الجمعة (5) والسبت (6) كعطلة نهاية أسبوع
+                const isWeekend = idx === 5 || idx === 6;
+                daysHeaderHTML += `
+                    <div class="text-xs ${isSingle ? 'sm:text-base py-2.5' : 'py-1.5'} font-extrabold ${isWeekend ? '' : 'weekday-normal text-slate-300'}" style="${isWeekend ? 'color: var(--accent-main);' : ''}">
+                        ${day}
+                    </div>
+                `;
+            });
+            daysHeaderHTML += `</div>`;
+
+            // شبكة أيام الشهر
+            let gridHTML = `<div class="grid grid-cols-7 gap-2 text-center flex-1">`;
+
+            // خلايا فارغة قبل أول يوم في الشهر
+            for (let i = 0; i < firstDay; i++) {
+                gridHTML += `<div class="empty ${isSingle ? 'h-16 sm:h-20' : 'h-12'} rounded-xl"></div>`;
+            }
+
+            // أيام الشهر الفعلية
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = new Date(YEAR, monthIndex, day);
+                const hijriDay = getHijriDay(currentDate);
+                const dayOfWeek = (firstDay + day - 1) % 7;
+                const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
+                const dateKey = `${YEAR}-${monthIndex + 1}-${day}`;
+                const hasNote = Boolean(savedNotes[dateKey]);
+                const dayEvents = getDayEvents(monthIndex, day);
+                const types = [...new Set(dayEvents.map(e => e.type))];
+                const tooltipText = [
+                    `هجري (أم القرى): ${hijriFullFormatter.format(currentDate)}`,
+                    ...dayEvents.map(e => e.label),
+                    ...(hasNote ? ['ملاحظة: ' + savedNotes[dateKey]] : [])
+                ].join(' | ');
+
+                let dotsHTML = '';
+                if (types.length > 0 || hasNote) {
+                    dotsHTML = `<div class="event-dots-row">`;
+                    types.forEach(t => dotsHTML += `<span class="e-dot e-dot-${t}"></span>`);
+                    if (hasNote) dotsHTML += `<span class="e-dot e-dot-note"></span>`;
+                    dotsHTML += `</div>`;
+                }
+
+                gridHTML += `
+                    <div onclick="openNoteModal(${monthIndex}, ${day})"
+                        title="${escapeHTML(tooltipText)}"
+                        class="day-cell ${isSingle ? 'h-16 sm:h-20 text-lg sm:text-2xl pb-3' : 'h-12 text-base pb-2.5'} flex flex-col items-center justify-center rounded-xl font-extrabold border border-transparent
+                        ${isWeekend ? 'bg-white/5 text-white border-white/10' : 'day-normal text-white bg-slate-800/55'}"
+                        style="${isWeekend ? 'color: var(--accent-text); background-color: var(--accent-bg); border-color: var(--accent-border);' : ''}">
+                        <span class="leading-none">${day}</span>
+                        <span class="hijri-day-num mt-0.5">${hijriDay}</span>
+                        ${dotsHTML}
+                    </div>
+                `;
+            }
+
+            gridHTML += `</div>`;
+
+            // تذييل خفيف داخل البطاقة في العرض المكبر
+            let footerHTML = isSingle ? `
+                <div class="card-border-b footer-text mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                    <span>عدد الأيام: <strong style="color: var(--accent-text);">${daysInMonth}</strong> يوم</span>
+                    <span>تقويم 2027 &copy; <strong class="footer-highlight text-amber-300">أبو نواف</strong></span>
+                </div>
+            ` : '';
+
+            card.innerHTML = headerHTML + daysHeaderHTML + gridHTML + footerHTML;
+            return card;
+        }
+
+        // إعادة رسم التقويم حسب الوضع المختار
+        function renderCalendar() {
+            const container = document.getElementById('calendar-container');
+            const singleControls = document.getElementById('single-month-controls');
+            const seasonFilters = document.getElementById('season-filters');
+            container.innerHTML = '';
+
+            if (currentView === 'all') {
+                singleControls.classList.add('hidden');
+                seasonFilters.classList.remove('hidden');
+                container.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7 sm:gap-8';
+                for (let i = 0; i < 12; i++) {
+                    if (currentSeasonFilter === 'all' || monthsData[i].season === currentSeasonFilter) {
+                        container.appendChild(createMonthCard(i, false));
+                    }
+                }
+            } else {
+                singleControls.classList.remove('hidden');
+                seasonFilters.classList.add('hidden');
+                container.className = 'flex justify-center';
+                document.getElementById('month-selector').value = selectedMonthIndex;
+                container.appendChild(createMonthCard(selectedMonthIndex, true));
+            }
+        }
+
+        // تصفية العرض حسب الفصل
+        function filterSeason(season) {
+            currentSeasonFilter = season;
+            document.querySelectorAll('.season-pill').forEach(btn => {
+                if (btn.dataset.season === season) {
+                    btn.classList.add('ring-2', 'ring-white/60', 'scale-105');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-white/60', 'scale-105');
+                }
+            });
+            renderCalendar();
+        }
+
+        // فتح نافذة إضافة ملاحظة وعرض المواعيد الرسمية والمالية لهذا اليوم
+        function openNoteModal(monthIndex, day) {
+            activeNoteDateKey = `${YEAR}-${monthIndex + 1}-${day}`;
+            const month = monthsData[monthIndex];
+            const hijriFull = hijriFullFormatter.format(new Date(YEAR, monthIndex, day));
+            document.getElementById('modal-date-title').textContent = `${day} ${month.ar} ${YEAR}  |  ${hijriFull}`;
+            const eventsListEl = document.getElementById('modal-events-list');
+            const dayEvents = getDayEvents(monthIndex, day);
+            if (dayEvents.length > 0) {
+                const badgeStyles = {
+                    salary: 'event-badge-salary',
+                    citizen: 'event-badge-citizen',
+                    housing: 'event-badge-housing',
+                    official: 'event-badge-official',
+                    school: 'event-badge-school'
+                };
+                eventsListEl.innerHTML = dayEvents.map(ev =>
+                    `<div class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 ${badgeStyles[ev.type]}">
+                        <span class="e-dot e-dot-${ev.type}" style="width:8px;height:8px;"></span>
+                        <span style="flex:1;min-width:0">${ev.label}</span>
+                        ${exportButtonForDay(YEAR,monthIndex+1,day,ev.type)}
+                    </div>`
+                ).join('');
+                eventsListEl.classList.remove('hidden');
+            } else {
+                eventsListEl.innerHTML = '';
+                eventsListEl.classList.add('hidden');
+            }
+
+            document.getElementById('note-input').value = savedNotes[activeNoteDateKey] || '';
+            document.getElementById('note-modal').classList.remove('hidden');
+            document.getElementById('note-input').focus();
+        }
+
+        function closeNoteModal() {
+            document.getElementById('note-modal').classList.add('hidden');
+            activeNoteDateKey = null;
+        }
+
+        function saveNote() {
+            if (!activeNoteDateKey) return;
+            const text = document.getElementById('note-input').value.trim();
+            const next = {...savedNotes};
+            if (text) next[activeNoteDateKey] = text;
+            else delete next[activeNoteDateKey];
+            if (!persistNotes(next)) { alert('تعذر حفظ الملاحظة في المتصفح. حاول مرة أخرى.'); return; }
+            closeNoteModal();
+            refreshNotesAndCalendar();
+        }
+
+        function deleteNote() {
+            if (!activeNoteDateKey) return;
+            deleteNoteByKey(activeNoteDateKey, true);
+        }
+
+        // التبديل بين عرض السنة كاملة أو شهر واحد
+        function switchView(view) {
+            currentView = view;
+            const btnAll = document.getElementById('btn-all-months');
+            const btnSingle = document.getElementById('btn-single-month');
+
+            const activeClasses = "px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95";
+            const inactiveClasses = "ctrl-secondary px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 border border-amber-400/40 bg-slate-900/70 text-amber-200 hover:bg-amber-500/15 active:scale-95";
+
+            if (view === 'all') {
+                btnAll.className = activeClasses;
+                btnSingle.className = inactiveClasses;
+            } else {
+                btnSingle.className = activeClasses;
+                btnAll.className = inactiveClasses;
+            }
+            renderCalendar();
+        }
+
+        // التبديل بين الوضع الليلي والوضع النهاري
+        let isLightMode = false;
+        function toggleTheme() {
+            isLightMode = !isLightMode;
+            document.body.classList.toggle('light-mode', isLightMode);
+            document.getElementById('theme-icon').textContent = isLightMode ? '🌙' : '☀️';
+            document.getElementById('theme-label').textContent = isLightMode ? 'الوضع الليلي' : 'الوضع النهاري';
+            try {
+                localStorage.setItem('calendar_2027_theme', isLightMode ? 'light' : 'dark');
+            } catch (e) {}
+        }
+
+        // تغيير الشهر بالأسهم
+        function changeMonth(delta) {
+            selectedMonthIndex = (selectedMonthIndex + delta + 12) % 12;
+            renderCalendar();
+        }
+
+        // اختيار شهر من القائمة المنسدلة
+        function selectMonth(value) {
+            selectedMonthIndex = parseInt(value, 10);
+            renderCalendar();
+        }
+
+        // =========================================================
+        // بطاقة اليوم الكاملة + محول التاريخ (ميلادي ⇄ هجري أم القرى)
+        // =========================================================
+        let displayedTodayDate = null, displayedTodayLabel = 'بطاقة اليوم الكاملة';
+        function updateTodayCard(dateObj, customLabel = 'بطاقة اليوم الكاملة') {
+            displayedTodayDate = dateObj; displayedTodayLabel = customLabel;
+            const labelEl = document.getElementById('today-card-label');
+            const weekdayEl = document.getElementById('today-weekday');
+            const gregEl = document.getElementById('today-greg-full');
+            const hijriEl = document.getElementById('today-hijri-full');
+            const eventsContainer = document.getElementById('today-events-container');
+            if (!weekdayEl || !eventsContainer) return;
+
+            const y = dateObj.getFullYear();
+            const mIdx = dateObj.getMonth();
+            const d = dateObj.getDate();
+
+            labelEl.textContent = customLabel;
+            weekdayEl.textContent = fullWeekDayFormatter.format(dateObj);
+            gregEl.textContent = `${d} ${monthsData[mIdx].ar} ${y} م`;
+            hijriEl.textContent = `${hijriFullFormatter.format(dateObj)} هـ`;
+
+            // جلب المناسبات والمواعيد (المالية المتكررة، الإجازات، التقويم الدراسي)
+            const events = y === YEAR ? getDayEvents(mIdx, d) : financeEventsForDay(y, mIdx + 1, d);
+
+            // جلب الملاحظة الشخصية المحفوظة إن وجدت
+            const noteKey = `${y}-${mIdx + 1}-${d}`;
+            const savedNote = savedNotes[noteKey];
+
+            const badgeStyles = {
+                salary: 'event-badge-salary',
+                citizen: 'event-badge-citizen',
+                housing: 'event-badge-housing',
+                official: 'event-badge-official',
+                school: 'event-badge-school'
+            };
+
+            let html = '';
+            events.forEach(ev => {
+                html += `
+                    <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 ${badgeStyles[ev.type]}">
+                        <span class="e-dot e-dot-${ev.type}" style="width:9px;height:9px;flex-shrink:0;"></span>
+                        <span style="flex:1;min-width:0">${ev.label}</span>
+                        ${exportButtonForDay(y,mIdx+1,d,ev.type)}
+                    </div>
+                `;
+            });
+
+            if (savedNote) {
+                html += `
+                    <div class="today-note-alert px-3.5 py-2.5 rounded-xl border border-amber-400/50 bg-amber-500/15 text-amber-200 text-xs sm:text-sm font-bold flex items-start gap-2.5">
+                        <span class="e-dot e-dot-note mt-1.5" style="width:9px;height:9px;flex-shrink:0;"></span>
+                        <span style="flex:1;min-width:0;overflow-wrap:anywhere">ملاحظة ومهمة: ${escapeHTML(savedNote)}</span>
+                        ${icsButton('note-'+dateISO(y,mIdx+1,d))}
+                    </div>
+                `;
+            }
+
+            if (!html) {
+                html = `
+                    <div class="finance-row-item rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-slate-300 weekday-normal">
+                        لا توجد مناسبات رسمية أو مهام مسجلة في هذا اليوم. يمكنك الضغط على أي يوم في التقويم لإضافة مهمة.
+                    </div>
+                `;
+            }
+
+            eventsContainer.innerHTML = html;
+        }
+
+        function resetTodayCard() {
+            const civil = parseCivilDate(new Date(Date.now()+10800000).toISOString().slice(0,10));
+            const now = new Date(civil.y,civil.month-1,civil.day,12);
+            updateTodayCard(now, 'بطاقة اليوم الكاملة');
+            const headerDateEl = document.getElementById('header-today-date');
+            if (headerDateEl) {
+                const dayName = fullWeekDayFormatter.format(now);
+                const hijriText = hijriFullFormatter.format(now);
+                const gregText = `${now.getDate()} ${monthsData[now.getMonth()].ar} ${now.getFullYear()} م`;
+                headerDateEl.textContent = `${dayName} • ${hijriText} هـ • ${gregText}`;
+            }
+            const input = document.getElementById('converter-greg-input');
+            if (input) {
+                input.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                convertGregorianInput();
+            }
+        }
+
+        function convertGregorianInput() {
+            const input = document.getElementById('converter-greg-input');
+            const resultEl = document.getElementById('converter-hijri-result');
+            if (!input || !resultEl || !input.value) return;
+
+            const parts = input.value.split('-');
+            if (parts.length !== 3) return;
+            const dateObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+            resultEl.textContent = `${fullWeekDayFormatter.format(dateObj)}، ${hijriFullFormatter.format(dateObj)} هـ`;
+        }
+
+        function showConvertedInTodayCard() {
+            const input = document.getElementById('converter-greg-input');
+            if (!input || !input.value) return;
+            const parts = input.value.split('-');
+            const dateObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+            updateTodayCard(dateObj, 'تفاصيل التاريخ المختار');
+        }
+
+        function setConverterTo2027Start() {
+            const input = document.getElementById('converter-greg-input');
+            if (!input) return;
+            input.value = '2027-01-01';
+            convertGregorianInput();
+            showConvertedInTodayCard();
+        }
+        // توليد البطاقات الثلاث المستقلة ثلاثية الأبعاد (الراتب، الدعم السكني، حساب المواطن)
+        function renderFinanceCards() {
+            const container = document.getElementById('finance-cards-container');
+            if (!container) return;
+
+            const cardsConfig = [
+                {
+                    key: 'salary',
+                    day: 27,
+                    title: 'موعد نزول الراتب',
+                    subtitle: 'يوم 27 من كل شهر ميلادي',
+                    icon: '💰',
+                    cardClass: 'finance-3d-salary',
+                    badgeClass: 'event-badge-salary',
+                    dotClass: 'e-dot-salary'
+                },
+                {
+                    key: 'housing',
+                    day: 24,
+                    title: 'الدعم السكني',
+                    subtitle: 'يوم 24 من كل شهر ميلادي',
+                    icon: '🏠',
+                    cardClass: 'finance-3d-housing',
+                    badgeClass: 'event-badge-housing',
+                    dotClass: 'e-dot-housing'
+                },
+                {
+                    key: 'citizen',
+                    day: 10,
+                    title: 'حساب المواطن',
+                    subtitle: 'يوم 10 من كل شهر ميلادي',
+                    icon: '💳',
+                    cardClass: 'finance-3d-citizen',
+                    badgeClass: 'event-badge-citizen',
+                    dotClass: 'e-dot-citizen'
+                }
+            ];
+
+            container.innerHTML = cardsConfig.map(cfg => {
+                const rowsHTML = monthsData.map((m, idx) => {
+                    const d = new Date(YEAR, idx, cfg.day);
+                    const dayName = fullWeekDayFormatter.format(d);
+                    const hijri = hijriFullFormatter.format(d);
+                    return `
+                        <div class="finance-row-item flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="e-dot ${cfg.dotClass}" style="width:7px;height:7px;flex-shrink:0;"></span>
+                                <span class="card-title-text text-white truncate">${cfg.day} ${m.ar}</span>
+                                <span class="weekday-normal text-slate-300 text-[11px]">(${dayName})</span>
+                            </div>
+                            <span class="hijri-day-num text-[11px] whitespace-nowrap">${hijri}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="finance-3d-card ${cfg.cardClass} flex flex-col">
+                        <div class="card-border-b flex items-center justify-between border-b border-white/10 pb-3.5 mb-3.5">
+                            <div>
+                                <h3 class="card-title-text text-xl font-black text-white flex items-center gap-2">
+                                    <span>${cfg.icon}</span>
+                                    <span>${cfg.title}</span>
+                                </h3>
+                                <p class="weekday-normal text-xs font-bold text-slate-300 mt-0.5">${cfg.subtitle}</p>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-2xl border text-lg font-black ${cfg.badgeClass}">${cfg.day}</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${rowsHTML}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // توليد الجدول التفصيلي الشامل (الرواتب + الدعم + الإجازات + التقويم الدراسي)
+        let currentTableFilter = 'all';
+        const fullWeekDayFormatter = new Intl.DateTimeFormat('ar-SA', { weekday: 'long' });
+
+        let scheduleCache = null;
+        function getSummaryTableEntries() {
+            if (scheduleCache) return scheduleCache;
+            const entries = [];
+
+            // إضافة المواعيد المالية المتكررة لجميع أشهر 2027 (الراتب، حساب المواطن، الدعم السكني)
+            for (let m = 0; m < 12; m++) {
+                FINANCE_TYPES.forEach(item => {
+                    const f = getFinanceDate(YEAR, m + 1, item.day);
+                    entries.push({...item, ...f, sortKey: f.target, cat:'finance', startMonth:m+1,
+                        id: `finance-${m+1}-${item.type}`});
+                });
+            }
+
+            // إضافة الإجازات الرسمية والتقويم الدراسي 2027
+            const specialEntries = [
+                { sM: 1, sD: 8, eM: 1, eD: 16, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة منتصف العام الدراسي' },
+                { sM: 1, sD: 17, eM: 1, eD: 17, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'بداية الفصل الدراسي الثاني' },
+                { sM: 2, sD: 19, eM: 2, eD: 22, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة يوم التأسيس (المدارس)' },
+                { sM: 2, sD: 22, eM: 2, eD: 22, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'يوم التأسيس السعودي' },
+                { sM: 2, sD: 26, eM: 3, eD: 13, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة عيد الفطر (المدارس)' },
+                { sM: 3, sD: 9, eM: 3, eD: 12, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'إجازة عيد الفطر المبارك (متوقع)' },
+                { sM: 5, sD: 7, eM: 5, eD: 22, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'إجازة عيد الأضحى (المدارس)' },
+                { sM: 5, sD: 15, eM: 5, eD: 15, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'يوم عرفة (متوقع)' },
+                { sM: 5, sD: 16, eM: 5, eD: 18, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'إجازة عيد الأضحى المبارك (متوقع)' },
+                { sM: 6, sD: 24, eM: 6, eD: 24, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'نهاية العام الدراسي وبداية الإجازة الصيفية' },
+                { sM: 8, sD: 22, eM: 8, eD: 22, type: 'school', cat: 'school', catLabel: 'التقويم الدراسي', title: 'بداية العام الدراسي الجديد 1449هـ' },
+                { sM: 9, sD: 23, eM: 9, eD: 23, type: 'official', cat: 'official', catLabel: 'إجازة رسمية', title: 'اليوم الوطني السعودي' }
+            ];
+
+            specialEntries.forEach(item => {
+                const startD = new Date(YEAR, item.sM - 1, item.sD);
+                const endD = new Date(YEAR, item.eM - 1, item.eD);
+                const isRange = startD.getTime() !== endD.getTime();
+                entries.push({
+                    id: `special-${item.type}-${item.sM}-${item.sD}-${item.eM}-${item.eD}`,
+                    sortKey: saudiDayStart(item.sM, item.sD),
+                    target: saudiDayStart(item.sM, item.sD),
+                    endTarget: saudiDayStart(item.eM, item.eD) + 86400000,
+                    isRange,
+                    startMonth: item.sM,
+                    title: item.title,
+                    type: item.type,
+                    cat: item.cat,
+                    catLabel: item.catLabel,
+                    dayName: isRange ? `${fullWeekDayFormatter.format(startD)} - ${fullWeekDayFormatter.format(endD)}` : fullWeekDayFormatter.format(startD),
+                    gregDate: isRange
+                        ? `${item.sD} ${monthsData[item.sM - 1].ar} – ${item.eD} ${monthsData[item.eM - 1].ar} ${YEAR}`
+                        : `${item.sD} ${monthsData[item.sM - 1].ar} ${YEAR}`,
+                    hijriDate: isRange
+                        ? `${hijriFullFormatter.format(startD)} – ${hijriFullFormatter.format(endD)}`
+                        : hijriFullFormatter.format(startD)
+                });
+            });
+
+            return scheduleCache = entries.sort((a, b) => a.sortKey - b.sortKey);
+        }
+
+        function saudiDayStart(month, day) {
+            // السعودية UTC+3 طوال العام.
+            return Date.UTC(YEAR, month - 1, day) - 3 * 3600000;
+        }
+
+        function getFinanceCountdown(target, now = Date.now(), endTarget = target + 86400000, isRange = false) {
+            let state = 'future';
+            if (now >= target) {
+                if (now >= endTarget) return { state: 'past' };
+                if (!isRange) return { state: 'today' };
+                state = 'ongoing';
+            }
+            const seconds = Math.ceil(((state === 'ongoing' ? endTarget : target) - now) / 1000);
+            const pad = n => String(n).padStart(2, '0');
+            return {
+                state,
+                days: Math.floor(seconds / 86400),
+                clock: [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60].map(pad).join(':')
+            };
+        }
+
+        function countdownMarkup(target, endTarget = target + 86400000, isRange = false) {
+            return `<div class="bundle-countdown" data-target="${target}" data-end-target="${endTarget}" data-range="${isRange}" data-state="future">
+                <div class="count-days">--</div>
+                <div class="count-clock" dir="ltr">--:--:--</div>
+                <small class="count-unit">ساعة : دقيقة : ثانية</small>
+            </div>`;
+        }
+
+        function updateFinanceCountdowns() {
+            const now = Date.now();
+            refreshUpcomingIfNecessary(now);
+            document.querySelectorAll('.bundle-countdown[data-target]').forEach(el => {
+                const result = getFinanceCountdown(Number(el.dataset.target), now, Number(el.dataset.endTarget), el.dataset.range === 'true');
+                el.dataset.state = result.state;
+                el.querySelector('.count-days').textContent = result.state === 'future'
+                    ? `باقي ${result.days} يوم`
+                    : result.state === 'ongoing' ? `للنهاية ${result.days} يوم`
+                    : result.state === 'today' ? 'موعده اليوم' : 'انقضى الموعد';
+                el.querySelector('.count-clock').textContent = result.clock || '';
+            });
+        }
+
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        // Gregorian civil-date arithmetic; no DST or time-of-day rounding.
+        function parseCivilDate(value) {
+            if (typeof value !== 'string') return null;
+            const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
+            if (!m) return null;
+            const y=Number(m[1]), month=Number(m[2]), day=Number(m[3]);
+            if (y < 100 || y > 9999 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+            const utc=Date.UTC(y,month-1,day), d=new Date(utc);
+            if (d.getUTCFullYear()!==y || d.getUTCMonth()!==month-1 || d.getUTCDate()!==day) return null;
+            return {y,month,day,utc,iso:dateISO(y,month,day)};
+        }
+        function dateDifference(a,b) {
+            let x=parseCivilDate(a), y=parseCivilDate(b);
+            if (!x || !y) return null;
+            const reversed=x.utc>y.utc;
+            if (reversed) [x,y]=[y,x];
+            const days=(y.utc-x.utc)/86400000;
+            let months=(y.y-x.y)*12+y.month-x.month;
+            const atMonth=n=>{
+                const monthStart=new Date(Date.UTC(x.y,x.month-1+n,1));
+                const last=new Date(Date.UTC(monthStart.getUTCFullYear(),monthStart.getUTCMonth()+1,0)).getUTCDate();
+                return Date.UTC(monthStart.getUTCFullYear(),monthStart.getUTCMonth(),Math.min(x.day,last));
+            };
+            if (atMonth(months)>y.utc) months--;
+            return {days,weeks:Math.floor(days/7),weekDays:days%7,months,monthDays:(y.utc-atMonth(months))/86400000,reversed};
+        }
+        function calculateDateDifference() {
+            const r=dateDifference(document.getElementById('diff-start').value,document.getElementById('diff-end').value);
+            for (const [id, value] of Object.entries({
+                'diff-days': r?.days ?? '—','diff-weeks': r?.weeks ?? '—','diff-months': r?.months ?? '—',
+                'diff-week-extra':r ? `+ ${r.weekDays} يوم`:'','diff-month-extra':r ? `+ ${r.monthDays} يوم`:'',
+                'diff-message':r ? (r.reversed ? 'تم حساب الفرق المطلق؛ تاريخ النهاية يسبق البداية.' : 'الفرق دون احتساب يوم البداية؛ الأشهر تقويمية.'):'اختر تاريخين صحيحين.'
+            })) document.getElementById(id).textContent=value;
+        }
+
+        // Preserve the original note storage format and canonical date keys.
+        function normalizeNotes(source, strict=false) {
+            if (!source || typeof source!=='object' || Array.isArray(source)) {
+                if (strict) throw new Error('بنية الملاحظات غير صحيحة.');
+                return {};
+            }
+            const result={};
+            for (const [key,value] of Object.entries(source)) {
+                const d=parseCivilDate(key);
+                if (!d || d.y!==YEAR || typeof value!=='string') {
+                    if (strict) throw new Error('يوجد تاريخ أو نص غير صالح في الملف.');
+                    continue;
+                }
+                if (value.trim()) result[`${d.y}-${d.month}-${d.day}`]=value.trim();
+            }
+            return result;
+        }
+        function noteEntries() {
+            return Object.entries(savedNotes).flatMap(([key,text])=>{
+                const d=parseCivilDate(key);
+                if (!d || typeof text!=='string' || !text.trim()) return [];
+                const local=new Date(d.y,d.month-1,d.day,12), target=d.utc-10800000;
+                return [{id:'note-'+d.iso,key,title:text,cat:'note',catLabel:'مهمة شخصية',type:'note',
+                    target,endTarget:target+86400000,isRange:false,dayName:fullWeekDayFormatter.format(local),
+                    gregDate:`${d.day} ${monthsData[d.month-1].ar} ${d.y}`,hijriDate:hijriFullFormatter.format(local)}];
+            }).sort((a,b)=>a.target-b.target);
+        }
+        function noteStatus(msg,error=false) {
+            const el=document.getElementById('notes-status');
+            if(el){el.textContent=msg;el.dataset.error=String(error);}
+        }
+        function persistNotes(next) {
+            try {
+                localStorage.setItem(NOTES_STORAGE_KEY,JSON.stringify(next));
+                savedNotes=next; return true;
+            } catch(err){ noteStatus('تعذر الحفظ في هذا المتصفح؛ لم تتغير النسخة المحفوظة.',true); return false; }
+        }
+        function openNewNote() {
+            const d=parseCivilDate(document.getElementById('new-note-date').value);
+            if(!d || d.y!==YEAR) {noteStatus('اختر تاريخًا صحيحًا ضمن عام 2027.',true);return;}
+            openNoteModal(d.month-1,d.day);
+        }
+        function editNoteByKey(key) {
+            const d=parseCivilDate(key);
+            if(d && d.y===YEAR)openNoteModal(d.month-1,d.day);
+        }
+        function deleteNoteByKey(key, closeModal=false) {
+            if (!Object.hasOwn(savedNotes,key)) { if(closeModal)closeNoteModal(); return; }
+            if(!confirm('هل تريد حذف هذه الملاحظة نهائيًا؟'))return;
+            const next={...savedNotes};delete next[key];
+            if(!persistNotes(next))return;
+            if(closeModal)closeNoteModal();
+            noteStatus('تم حذف الملاحظة.');
+            refreshNotesAndCalendar();
+        }
+        function renderNotesList() {
+            const list=document.getElementById('notes-list');
+            if(!list)return;
+            const notes=noteEntries(), today=saudiTodayStart(Date.now());
+            document.getElementById('notes-count').textContent=`${notes.length} ملاحظة أو مهمة محفوظة`;
+            if(!notes.length){list.innerHTML='<div class="notes-empty smart-sub">لا توجد مهام بعد. اختر تاريخًا وأضف ملاحظتك.</div>';return;}
+            notes.sort((a,b)=>Number(a.target<today)-Number(b.target<today)||a.target-b.target);
+            list.innerHTML=notes.map(item=>`<article class="note-card">
+                <div class="card-title-text bundle-event-name">${item.dayName} • ${item.gregDate}</div>
+                <div class="bundle-hijri">${item.hijriDate}</div>
+                <div class="note-text">${escapeHTML(item.title)}</div>
+                ${countdownMarkup(item.target,item.endTarget)}
+                <div class="note-card-actions no-print">
+                    <button type="button" class="smart-button" onclick="editNoteByKey('${item.key}')">تعديل</button>
+                    <button type="button" class="smart-button smart-danger" onclick="deleteNoteByKey('${item.key}')">حذف</button>
+                    <button type="button" class="smart-button" onclick="exportEventICS('${item.id}')">تقويم الجوال</button>
+                </div>
+            </article>`).join('');
+        }
+        function refreshNotesAndCalendar() {
+            renderCalendar();
+            if(displayedTodayDate)updateTodayCard(displayedTodayDate,displayedTodayLabel);
+            renderNotesList(); renderNextEvent(); updateFinanceCountdowns();
+        }
+
+        // Backup/restore: validate first; do not silently replace conflicting dates.
+        function downloadLocalFile(filename,content,mime) {
+            const url=URL.createObjectURL(new Blob([content],{type:mime}));
+            const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+            setTimeout(()=>URL.revokeObjectURL(url),30000);
+        }
+        function exportNotesBackup() {
+            downloadLocalFile('notes-2027-backup.json',JSON.stringify({format:'abu-nawaf-calendar-notes',version:1,year:YEAR,notes:savedNotes},null,2),'application/json;charset=utf-8');
+            noteStatus('تم طلب تنزيل النسخة الاحتياطية.');
+        }
+        function parseNotesBackup(raw) {
+            const parsed=JSON.parse(raw);
+            if(parsed && Object.hasOwn(parsed,'format')){
+                if(parsed.format!=='abu-nawaf-calendar-notes'||parsed.version!==1||parsed.year!==YEAR)throw new Error('هذا الملف ليس نسخة ملاحظات متوافقة لعام 2027.');
+                return normalizeNotes(parsed.notes,true);
+            }
+            return normalizeNotes(parsed,true);
+        }
+        async function importNotesBackup(input) {
+            const file=input.files?.[0];input.value='';
+            if(!file)return;
+            try {
+                if(file.size>2*1024*1024)throw new Error('حجم الملف أكبر من 2 ميغابايت.');
+                const incoming=parseNotesBackup(await file.text());
+                const keys=Object.keys(incoming);
+                if(!keys.length){noteStatus('لا توجد ملاحظات قابلة للاستعادة في هذا الملف.');return;}
+                const conflicts=keys.filter(k=>Object.hasOwn(savedNotes,k)&&savedNotes[k]!==incoming[k]).length;
+                if(!confirm(`استعادة ${keys.length} ملاحظة ودمجها مع الحالية؟${conflicts ? ` سيتم استبدال ${conflicts} ملاحظة متعارضة بنسخة الملف.` : ''}`))return;
+                if(!persistNotes({...savedNotes,...incoming}))return;
+                refreshNotesAndCalendar(); noteStatus(`تم استعادة ${keys.length} ملاحظة بنجاح.`);
+            }catch(err){noteStatus('تعذرت الاستعادة: '+(err instanceof SyntaxError?'ملف JSON غير صالح.':err.message),true);}
+        }
+
+        // ICS all-day event with exclusive end date, escaped fields and UTF-8 line folding.
+        function icsEscape(value) {
+            return String(value).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+        }
+        function icsFold(line) {
+            const encoder=new TextEncoder();let part='',size=0,lines=[];
+            for(const ch of line){
+                const n=encoder.encode(ch).length;
+                if(size+n>75){lines.push(part);part=' ';size=1;}
+                part+=ch;size+=n;
+            }
+            lines.push(part);return lines.join('\r\n');
+        }
+        function saudiDateStamp(target) {
+            return new Date(target+10800000).toISOString().slice(0,10).replace(/-/g,'');
+        }
+        function buildICS(item, now=new Date()) {
+            const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+            const note=item.cat==='note', title=note?item.title.split(/\r?\n/)[0].slice(0,100):item.title;
+            const description=[note?item.title:item.catLabel, item.shiftNotice||'',item.cat==='finance'?'موعد تقديري وفق قاعدة نهاية الأسبوع؛ يُراجع الإعلان الرسمي.':''].filter(Boolean).join('\n');
+            const fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abu Nawaf//Calendar 2027//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+                `UID:${item.id}@abu-nawaf-calendar-2027`,`DTSTAMP:${stamp}`,
+                `DTSTART;VALUE=DATE:${saudiDateStamp(item.target)}`,`DTEND;VALUE=DATE:${saudiDateStamp(item.endTarget)}`,
+                'SUMMARY:'+icsEscape(title),'DESCRIPTION:'+icsEscape(description),'END:VEVENT','END:VCALENDAR'];
+            return fields.map(icsFold).join('\r\n')+'\r\n';
+        }
+        function exportButtonForDay(y, month, day, type) {
+            if (y !== YEAR) return '';
+            const target = saudiDayStart(month,day);
+            const match = getSummaryTableEntries().find(e => e.type === type &&
+                ((e.target <= target && target < e.endTarget) ||
+                    (e.cat === 'finance' && e.startMonth === month && e.day === day)));
+            return match ? icsButton(match.id) : '';
+        }
+        function icsButton(id) {return `<button type="button" class="smart-button ics-button no-print" onclick="exportEventICS('${id}')" title="تنزيل موعد بصيغة ICS">تقويم الجوال ↓</button>`;}
+        function exportEventICS(id) {
+            const item=[...getSummaryTableEntries(),...noteEntries()].find(e=>e.id===id);
+            if(!item)return;
+            downloadLocalFile(`calendar-2027-${id}.ics`,buildICS(item),'text/calendar;charset=utf-8');
+        }
+
+        // Upcoming starts today or in the future; ongoing multi-day periods already begun are not counted twice.
+        function saudiTodayStart(now) {return Math.floor((now+10800000)/86400000)*86400000-10800000;}
+        let lastUpcomingDay=null;
+        function getNextEvent(now=Date.now()) {
+            const today=saudiTodayStart(now);
+            const all=[...getSummaryTableEntries(),...noteEntries()].filter(e=>e.target>=today).sort((a,b)=>a.target-b.target);
+            return all.length?{item:all[0],sameDay:all.filter(e=>e.target===all[0].target).length-1}:null;
+        }
+        function renderNextEvent(now=Date.now()) {
+            const container=document.getElementById('next-event-content');
+            if(!container)return;
+            lastUpcomingDay=saudiTodayStart(now);
+            const next=getNextEvent(now);
+            if(!next){container.innerHTML='<p class="smart-sub">لا توجد مواعيد قادمة في تقويم 2027.</p>';return;}
+            const item=next.item;
+            container.innerHTML=`<div class="upcoming-copy">
+                <div class="smart-title card-title-text">${escapeHTML(item.cat==='note' && item.title.length>140 ? item.title.slice(0,140)+'…' : item.title)}</div>
+                <div class="smart-sub">${item.dayName} • ${item.gregDate} • ${item.hijriDate}</div>
+                ${next.sameDay ? `<div class="smart-sub">و${next.sameDay} موعد آخر في اليوم نفسه</div>` : ''}
+                ${item.shiftNotice ? `<div class="pay-warning">${item.shiftNotice}</div>` : ''}
+            </div>
+            <div class="timer-stack">${countdownMarkup(item.target,item.endTarget,item.isRange)}${icsButton(item.id)}</div>`;
+        }
+        function refreshUpcomingIfNecessary(now) {
+            if(lastUpcomingDay!==saudiTodayStart(now))renderNextEvent(now);
+        }
+
+        function renderSummaryTable() {
+            const bundlesContainer = document.getElementById('monthly-finance-bundles');
+            const specialSection = document.getElementById('special-events-section');
+            const specialContainer = document.getElementById('special-events-cards');
+            if (!specialContainer || !bundlesContainer) return;
+
+            // 1. رسم بطاقات الثلاثي (حساب المواطن + الدعم السكني + الراتب) لكل شهر بإطار ثلاثي الأبعاد
+            if (currentTableFilter === 'all' || currentTableFilter === 'finance') {
+                bundlesContainer.classList.remove('hidden');
+                bundlesContainer.innerHTML = monthsData.map((m, idx) => {
+                    const items = getSummaryTableEntries().filter(item => item.cat === 'finance' && item.startMonth === idx + 1).sort((a,b)=>a.day-b.day);
+                    const rowsHTML = items.map(item => `
+                        <div class="bundle-event" data-type="${item.type}">
+                            <div class="bundle-event-info">
+                                <span class="e-dot e-dot-${item.type}"></span>
+                                <div>
+                                    <div class="bundle-event-name card-title-text">${item.title}</div>
+                                    <div class="bundle-greg">${item.dayName} • ${item.gregDate}</div>
+                                    <div class="bundle-hijri">${item.hijriDate}</div>
+                                    ${item.shiftNotice ? `<div class="pay-warning">⚠ ${item.shiftNotice}</div>` : ''}
+                                </div>
+                            </div>
+                            <div class="timer-stack">
+                                ${countdownMarkup(item.target)}
+                                ${icsButton(item.id)}
+                            </div>
+                        </div>`).join('');
+                    const hijriMonths = [...new Set(items.map(item => hijriMonthFormatter.format(item.date)))].join(' / ');
+                    return `
+                        <article class="month-bundle-3d season-${m.season}">
+                            <div class="bundle-heading">
+                                <h3 class="card-title-text">${m.ar} ${YEAR}</h3>
+                                <span class="bundle-hijri-badge">${hijriMonths}</span>
+                            </div>
+                            ${rowsHTML}
+                        </article>`;
+                }).join('');
+                document.getElementById('finance-caption').hidden = false;
+                updateFinanceCountdowns();
+            } else {
+                bundlesContainer.classList.add('hidden');
+                bundlesContainer.innerHTML = '';
+                document.getElementById('finance-caption').hidden = true;
+            }
+
+            // 2. بطاقات مستقلة لكل مناسبة وإجازة، حسب الفئة والتاريخ
+            const showSpecial = currentTableFilter !== 'finance';
+            specialSection.hidden = !showSpecial;
+            if (!showSpecial) {
+                specialContainer.innerHTML = '';
+                return;
+            }
+            const headings = {
+                all: 'الإجازات والمناسبات والتقويم الدراسي',
+                official: 'الإجازات والمناسبات الرسمية',
+                school: 'مواعيد وإجازات التقويم الدراسي'
+            };
+            document.getElementById('special-events-heading').textContent = headings[currentTableFilter] || headings.all;
+            const entries = getSummaryTableEntries().filter(e =>
+                currentTableFilter === 'all' ? e.cat !== 'finance' : e.cat === currentTableFilter
+            );
+            specialContainer.innerHTML = entries.map(item => `
+                <article class="month-bundle-3d special-card-${item.type}">
+                    <div class="bundle-heading">
+                        <h3 class="card-title-text">${item.title}</h3>
+                        <span class="special-card-badge">${item.catLabel}</span>
+                    </div>
+                    <div class="bundle-event" data-type="${item.type}">
+                        <div class="bundle-event-info">
+                            <span class="e-dot e-dot-${item.type}"></span>
+                            <div>
+                                <div class="bundle-greg">${item.dayName}</div>
+                                <div class="bundle-event-name card-title-text">${item.gregDate}</div>
+                                <div class="bundle-hijri">${item.hijriDate}</div>
+                            </div>
+                        </div>
+                        <div class="timer-stack">
+                            ${countdownMarkup(item.target, item.endTarget, item.isRange)}
+                            ${icsButton(item.id)}
+                        </div>
+                    </div>
+                </article>`
+            ).join('');
+            updateFinanceCountdowns();
+        }
+
+        function filterSummaryTable(filter) {
+            currentTableFilter = filter;
+            document.querySelectorAll('.table-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tblFilter === filter);
+            });
+            renderSummaryTable();
+        }
+
+        // تشغيل خلفية الجزيئات الضوئية التفاعلية
+        function initAmbientParticles() {
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const colors = ['#FDE68A', '#38bdf8', '#34d399', '#fb7185', '#D4AF37'];
+            const particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.45 + 0.15
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        window.onload = function() {
+            try {
+                if (localStorage.getItem('calendar_2027_theme') === 'light') {
+                    toggleTheme();
+                }
+            } catch (e) {}
+            populateMonthSelector();
+            filterSeason('all');
+            resetTodayCard();
+            renderFinanceCards();
+            renderSummaryTable();
+            const saudiToday=new Date(Date.now()+10800000).toISOString().slice(0,10);
+            document.getElementById('new-note-date').value=saudiToday.startsWith('2027-')?saudiToday:'2027-01-01';
+            document.getElementById('diff-start').value='2027-01-01';
+            document.getElementById('diff-end').value='2027-12-31';
+            calculateDateDifference();
+            renderNotesList();
+            renderNextEvent();
+            updateFinanceCountdowns();
+            setInterval(updateFinanceCountdowns, 1000);
+            document.addEventListener("visibilitychange", updateFinanceCountdowns);
+            initAmbientParticles();
+        };
+    </script>
+</body>
+</html>
