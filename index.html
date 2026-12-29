@@ -884,10 +884,18 @@
         body.light-mode .clock-format-switch button[aria-pressed="true"] { color:#172038; }
         @media(max-width:480px){ .clock-format-switch button{font-size:10px;padding:4px 6px;} }
 
-        .year-toolbar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:7px; margin:16px auto 12px; max-width:620px; }
-        .year-toolbar #year-picker { width:106px; font-size:19px; font-weight:900; text-align:center; min-height:42px; }
-        .year-toolbar .smart-button { min-height:40px; }
-        #year-mode-status { flex:1 1 100%; text-align:center; font-size:12px; }
+        .year-toolbar { position:relative; z-index:8; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(64px,100px) minmax(0,1fr); align-items:stretch; gap:7px; margin:16px auto 12px; max-width:420px; width:100%; }
+        .year-toolbar #year-picker { width:100%; min-width:0; box-sizing:border-box; font-size:20px; font-weight:900; text-align:center; min-height:54px; }
+        .year-toolbar .smart-button { min-height:46px; touch-action:manipulation; position:relative; cursor:pointer; }
+        .year-nav-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1.15; min-width:0; padding:8px 4px; }
+        .year-nav-button strong { font-size:17px; font-variant-numeric:tabular-nums; }
+        .year-nav-button:disabled { opacity:.4; cursor:default; }
+        .year-nav-button:active:not(:disabled) { transform:scale(.97); }
+        .year-toolbar .year-secondary-row { grid-column:1/-1; display:flex; justify-content:center; gap:7px; }
+        .year-toolbar .year-secondary-row button { flex:1; }
+        #year-mode-status,#year-data-status { grid-column:1/-1; text-align:center; font-size:12px; }
+        #display-year { pointer-events:none; }
+        @media(max-width:360px){.year-toolbar{grid-template-columns:minmax(0,1fr) minmax(54px,76px) minmax(0,1fr)}.year-nav-button strong{font-size:16px}}
         .layout-gallery { max-width:900px; margin:18px auto 0; text-align:right; }
         .layout-gallery summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid rgba(212,175,55,.35); border-radius:14px; background:rgba(15,23,42,.65); }
         .layout-gallery summary::-webkit-details-marker { display:none; }
@@ -1219,11 +1227,13 @@
             </h1>
 
             <div class="year-toolbar no-print" aria-label="اختيار السنة">
-                <button type="button" class="smart-button" onclick="changeCalendarYear(-1)" aria-label="السنة السابقة">‹ السابق</button>
+                <button id="year-prev-btn" type="button" class="smart-button year-nav-button" onclick="changeCalendarYear(-1)" aria-label="السنة السابقة"><span>‹ السابق</span><strong id="year-prev-label">2026</strong></button>
                 <input id="year-picker" type="text" inputmode="numeric" maxlength="4" aria-label="السنة" class="smart-input" onkeydown="if(event.key==='Enter'){event.preventDefault();selectCalendarYear(this.value)}">
-                <button type="button" class="smart-button" onclick="selectCalendarYear(document.getElementById('year-picker').value)">عرض السنة</button>
-                <button type="button" class="smart-button" onclick="changeCalendarYear(1)" aria-label="السنة التالية">التالي ›</button>
-                <button type="button" class="smart-button smart-primary" onclick="followCurrentYear()">↻ تلقائي</button>
+                <button id="year-next-btn" type="button" class="smart-button year-nav-button" onclick="changeCalendarYear(1)" aria-label="السنة التالية"><span>التالي ›</span><strong id="year-next-label">2028</strong></button>
+                <div class="year-secondary-row">
+                    <button type="button" class="smart-button" onclick="selectCalendarYear(document.getElementById('year-picker').value)">عرض السنة</button>
+                    <button type="button" class="smart-button smart-primary" onclick="followCurrentYear()">↻ تلقائي</button>
+                </div>
                 <div id="year-mode-status" class="smart-sub" role="status"></div>
                 <div id="year-data-status" class="smart-sub" style="flex:1 1 100%;text-align:center;font-weight:800"></div>
             </div>
@@ -1677,7 +1687,12 @@
         function dateISO(y, month, day) {
             return `${y}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
         }
+        // Reuse each monthly payment calculation instead of repeating expensive
+        // Intl formatting for each calendar cell and every redraw.
+        const financeDateCache=new Map();
         function getFinanceDate(y, month, day) {
+            const cacheKey=y+'-'+month+'-'+day;
+            if(financeDateCache.has(cacheKey))return financeDateCache.get(cacheKey);
             const weekday = new Date(Date.UTC(y, month - 1, day)).getUTCDay();
             const offset = weekday === 5 ? -1 : weekday === 6 ? 1 : 0;
             const actualDay = day + offset;
@@ -1687,9 +1702,12 @@
                 ? `الموعد الأساسي ${day} ${monthsData[month-1].ar} (الجمعة)؛ متوقع تقديمه إلى الخميس ${actualDay}.`
                 : offset === 1
                     ? `الموعد الأساسي ${day} ${monthsData[month-1].ar} (السبت)؛ متوقع تأخيره إلى الأحد ${actualDay}.` : '';
-            return { actualDay, target, endTarget: target + 86400000, isRange: false,
+            const result={ actualDay, target, endTarget: target + 86400000, isRange: false,
                 dayName: fullWeekDayFormatter.format(d), gregDate: `${actualDay} ${monthsData[month-1].ar} ${y}`,
                 hijriDate: hijriFullFormatter.format(d), shiftNotice: notice, date: d };
+            if(financeDateCache.size>=288)financeDateCache.clear();
+            financeDateCache.set(cacheKey,result);
+            return result;
         }
 
         function financeEventsForDay(y, month, day) {
@@ -1888,7 +1906,7 @@
         }
 
         // تصفية العرض حسب الفصل
-        function filterSeason(season) {
+        function filterSeason(season,redraw=true) {
             currentSeasonFilter = season;
             document.querySelectorAll('.season-pill').forEach(btn => {
                 if (btn.dataset.season === season) {
@@ -1897,7 +1915,7 @@
                     btn.classList.remove('ring-2', 'ring-white/60', 'scale-105');
                 }
             });
-            renderCalendar();
+            if(redraw)renderCalendar();
         }
 
         // فتح نافذة إضافة ملاحظة وعرض المواعيد الرسمية والمالية لهذا اليوم
@@ -2785,6 +2803,10 @@
             const labels={'display-year':YEAR,'dashboard-year-label':`نبض عام ${YEAR}`,'summary-year-label':`الدليل الشامل لعام ${YEAR}`,'footer-year':YEAR,'converter-year-start-label':`بداية ${YEAR}`};
             for(const [id,value] of Object.entries(labels))document.getElementById(id).textContent=value;
             document.getElementById('year-picker').value=String(YEAR);
+            document.getElementById('year-prev-label').textContent=YEAR>1900?String(YEAR-1):'—';
+            document.getElementById('year-next-label').textContent=YEAR<9998?String(YEAR+1):'—';
+            document.getElementById('year-prev-btn').disabled=YEAR<=1900;
+            document.getElementById('year-next-btn').disabled=YEAR>=9998;
             const current=automaticCalendarYear();
             const mode=YEAR<current?'أرشيف سنة سابقة':YEAR>current?'تخطيط سنة قادمة':'السنة الجارية';
             document.getElementById('year-mode-status').textContent=mode+' • '+(autoYearMode?'تلقائي: ينتقل للسنة الجديدة عند بدايتها بتوقيت السعودية':'عرض سنة مختارة محفوظة • تلقائي للعودة للسنة الجارية');
@@ -2827,8 +2849,11 @@
             document.querySelectorAll('[data-note-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.noteFilter==='all')));
             document.querySelectorAll('.table-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.tblFilter==='all'));
             syncYearUI();calculateDateDifference();
-            filterSeason('all');switchView('all');
-            renderFinanceCards();renderNotesList();renderCustomEventList();renderAgenda();renderSummaryTable();renderNextEvent();
+            filterSeason('all',false);switchView('all');
+            renderFinanceCards();renderCustomEventList();renderSummaryTable(false);renderNextEvent();
+            // The dashboard refresh updates the notes and agenda once, after all
+            // new-year data is loaded.
+            lastDashboardDay=null;
             if(YEAR===automaticCalendarYear())resetTodayCard();
             else updateTodayCard(new Date(YEAR,0,1,12),`بداية السنة المختارة ${YEAR}`);
             updateFinanceCountdowns();return true;
@@ -2838,7 +2863,14 @@
             const n=/^\d{4}$/.test(normalized)?Number(normalized):NaN;
             if(!activateCalendarYear(n,false)){document.getElementById('year-picker').value=String(YEAR);document.getElementById('year-mode-status').textContent='أدخل سنة من 1900 إلى 9998.';}
         }
-        function changeCalendarYear(delta){selectCalendarYear(YEAR+delta);}
+        function changeCalendarYear(delta){
+            // Arrow buttons operate directly on the active numeric year, never on
+            // the editable input or an earlier value.
+            const step=Number(delta);
+            if(step!==-1&&step!==1)return;
+            const target=YEAR+step;
+            if(target>=1900&&target<=9998)activateCalendarYear(target,false);
+        }
         function followCurrentYear(){activateCalendarYear(automaticCalendarYear(),true);}
 
         const LAYOUTS={royal:'الديوان الملكي',atlas:'الأطلس السنوي',timeline:'الخط الزمني',executive:'المركز التنفيذي',editorial:'المجلة الفاخرة',planner:'المفكرة الورقية',tickets:'تذاكر المواعيد',focus:'التطبيق الذكي',index:'الفهرس المعماري',ledger:'السجل المالي',bento:'فسيفساء الزجاج',cinema:'السينمائي'};
@@ -2892,7 +2924,7 @@
             </article>`).join('');
         }
 
-        function renderSummaryTable() {
+        function renderSummaryTable(refreshCountdowns=true) {
             const bundlesContainer = document.getElementById('monthly-finance-bundles');
             const specialSection = document.getElementById('special-events-section');
             const specialContainer = document.getElementById('special-events-cards');
@@ -2933,7 +2965,6 @@
                         </article>`;
                 }).join('');
                 document.getElementById('finance-caption').hidden = false;
-                updateFinanceCountdowns();
             } else {
                 bundlesContainer.classList.add('hidden');
                 bundlesContainer.innerHTML = '';
@@ -2945,6 +2976,7 @@
             specialSection.hidden = !showSpecial;
             if (!showSpecial) {
                 specialContainer.innerHTML = '';
+                if(refreshCountdowns)updateFinanceCountdowns();
                 return;
             }
             const headings = {
@@ -2978,7 +3010,7 @@
                     </div>
                 </article>`
             ).join('') : '<div class="notes-empty smart-sub">لا توجد مواعيد لهذه الفئة في السنة المختارة. يمكنك إضافتها من إدارة المواعيد السنوية.</div>';
-            updateFinanceCountdowns();
+            if(refreshCountdowns)updateFinanceCountdowns();
         }
 
         function filterSummaryTable(filter) {
