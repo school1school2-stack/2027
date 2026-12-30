@@ -1108,13 +1108,27 @@
         body.light-mode[data-layout="tickets"]{--design-bg:#e1f3ee;--design-card:#fcfffc;--design-edge:#abc9c4;--design-active:#176c63;--design-muted:#44645e;--design-ink:#15342f;--design-shadow:0 9px 20px #326d621c}
         body.light-mode[data-layout="tickets"] .event-ticket[data-type="citizen"]{--event-accent:#0369a1}body.light-mode[data-layout="tickets"] .event-ticket[data-type="housing"]{--event-accent:#7e22ce}body.light-mode[data-layout="tickets"] .event-ticket[data-type="salary"]{--event-accent:#047857}
         body.light-mode[data-layout="tickets"] .ticket-stub::before,body.light-mode[data-layout="tickets"] .ticket-stub::after{background:#e1f3ee}
-        /* 8. Focus: true application tabs, one functional section at a time. */
+        /* 8. Smart app: persistent navigation and a continuous, accessible app layout. */
         body[data-layout="focus"]{--design-bg:#0c1527;--design-card:#182a40;--design-edge:#344e6b;--design-active:#82c9ff;--design-muted:#bacfe4;--design-shadow:0 8px 20px #0002}
         body[data-layout="focus"] #hero-brand{padding:10px 0}
         body[data-layout="focus"] .title-3d-2027{font-size:clamp(50px,8vw,90px);font-weight:900}
         body[data-layout="focus"] #page-header{margin-bottom:14px}
-        @media screen { [data-panel-hidden="true"]{display:none!important} }
+        /* Never hide a calendar section based on navigation state. */
         body[data-layout="focus"] #financial-summary{margin-top:0}
+        body[data-layout="focus"] #page-shell{display:flex;flex-direction:column;gap:14px;max-width:1240px}
+        body[data-layout="focus"] #page-shell>#page-header{order:-2}
+        body[data-layout="focus"] #page-shell>#calendar-overview{order:-1}
+        body[data-layout="focus"] #calendar-view-controls{order:1;margin-top:0;margin-bottom:0}
+        body[data-layout="focus"] #calendar-container{order:2}
+        body[data-layout="focus"] #financial-summary{order:3}
+        body[data-layout="focus"] #agenda-center{order:4}
+        body[data-layout="focus"] #today-and-converter-section{order:5}
+        body[data-layout="focus"] #page-footer{order:6}
+        body[data-layout="focus"] #calendar-container:not(.flex){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        body[data-layout="focus"] #layout-nav{border-bottom:2px solid var(--design-active);box-shadow:0 6px 24px #07111c55}
+        body[data-layout="focus"] #layout-nav button[aria-current="page"]{box-shadow:0 2px 8px #0002}
+        body[data-layout="focus"] #calendar-view-controls,body[data-layout="focus"] #financial-summary,body[data-layout="focus"] #agenda-center,body[data-layout="focus"] #today-and-converter-section{scroll-margin-top:125px}
+        @media(max-width:480px){body[data-layout="focus"] #calendar-container:not(.flex){grid-template-columns:minmax(0,1fr);gap:12px}}
         body[data-layout="focus"] :is(.month-bundle-3d,.luxury-card,.dashboard-card,.smart-panel){border-radius:14px!important}
         body.light-mode[data-layout="focus"]{--design-bg:#eaf3fd;--design-card:#f9fcff;--design-edge:#b7d0e7;--design-active:#195b90;--design-active-ink:white;--design-muted:#425f7c;--design-ink:#18324c;--design-shadow:0 8px 20px #37638a12}
         /* 9. Index: persistent desktop side rail and mobile section navigation. */
@@ -1185,6 +1199,68 @@
         @media print { #layout-nav,#calendar-view-controls{display:none!important}body[data-layout="index"] #page-shell,body[data-layout="bento"] #page-shell{display:block} }
 
 
+
+        /* Compact persistent design switcher and shared top overview. */
+        #layout-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+        #layout-nav .layout-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        .layout-current-name{font-size:11px;color:var(--design-active,#f4c764);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        body.light-mode .layout-current-name{color:var(--design-active,#91601e)}
+        #layout-picker-toggle[aria-expanded="true"]{background:var(--design-active,#e8bd61);color:var(--design-active-ink,#172238);border-color:var(--design-active,#e8bd61)}
+        #layout-picker-panel[hidden]{display:none!important}
+        #layout-picker-panel{position:absolute;top:calc(100% + 5px);inset-inline:0;max-width:min(100%,720px);margin-inline-start:auto;padding:9px;border:1px solid var(--design-edge,#59657d);border-radius:14px;box-shadow:0 16px 42px #0005;background:var(--design-card,#172238);color:var(--design-ink,#f8fafc);max-height:min(55vh,420px);overflow:auto;overscroll-behavior:contain;z-index:2}
+        body.light-mode #layout-picker-panel{background:var(--design-card,#fffdf6);color:var(--design-ink,#283649);border-color:var(--design-edge,#d7c7a2)}
+        .layout-picker-head{display:flex;align-items:center;justify-content:space-between;padding:0 3px 7px;font-size:13px}
+        #layout-nav .layout-picker-close{min-height:30px;width:34px;padding:2px;font-size:20px;line-height:1}
+        .layout-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+        #layout-nav .layout-compact-option{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:42px;padding:5px 6px;font-size:11px;white-space:normal;line-height:1.35;text-align:right;border:1px solid #94a3b844;background:#94a3b810}
+        #layout-nav .layout-compact-option[aria-pressed="true"]{background:var(--design-active,#f4c764);color:var(--design-active-ink,#10243a);border-color:var(--design-active,#f4c764)}
+        #layout-nav .layout-compact-option .layout-preview{width:32px;height:25px;min-width:32px;flex:0 0 32px;padding:2px;gap:1px;border-radius:4px;grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+        #layout-nav .layout-compact-option .layout-preview i{border-width:0;border-radius:1px}
+        #layout-nav .layout-compact-option span{min-width:0;overflow-wrap:anywhere}
+        body[data-layout] #page-shell>#page-header{order:-2}
+        body[data-layout] #page-shell>#calendar-overview{order:-1;grid-column:1/-1;width:100%;min-width:0}
+        #calendar-overview{display:flex;flex-direction:column;gap:18px;margin:0 0 22px}
+        body[data-layout] #calendar-overview>#my-notes-section{order:0;display:block!important;margin:0;width:100%;min-width:0;text-align:right}
+        body[data-layout] #calendar-overview>#dashboard-section{order:1;display:block!important;margin:0;width:100%;min-width:0;text-align:right}
+        body[data-layout] #calendar-overview .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+        body[data-layout] #calendar-overview .dashboard-next-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+        body[data-layout] #calendar-overview #notes-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+        @media(max-width:650px){#layout-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.layout-navigation button{min-height:38px;font-size:11px;gap:3px}.layout-navigation .nav-mark{font-size:13px}#layout-nav .layout-compact-option{font-size:10px;min-height:43px;gap:4px;padding:4px}#layout-nav .layout-compact-option .layout-preview{width:23px;min-width:23px;flex-basis:23px;height:22px}#calendar-overview{gap:12px}body[data-layout] #calendar-overview .dashboard-grid{gap:8px}body[data-layout] #calendar-overview .dashboard-next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:340px){#layout-nav .layout-navigation button{font-size:10px}#layout-picker-panel .layout-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media print{#layout-picker-panel{display:none!important}#calendar-overview{display:block!important}#calendar-overview>#my-notes-section{margin-bottom:14px!important}}
+
+
+        /* Today's date — always legible, even when animations are disabled. */
+        body[data-layout] .month-day-grid .day-cell.is-today{
+            background:linear-gradient(150deg,#fff0aa 0%,#f7cc63 60%,#e0a938 100%)!important;
+            color:#172438!important;
+            border:2px solid #fff4cc!important;
+            border-radius:12px!important;
+            box-shadow:0 0 0 1px #b4791b,0 0 12px #f5bc5370!important;
+            position:relative;z-index:3;overflow:visible!important;
+            font-weight:900;
+        }
+        body[data-layout] .month-day-grid .day-cell.is-today .hijri-day-num{color:#6c420d!important;font-weight:900}
+        .calendar-today-label{
+            position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+            white-space:nowrap;font-size:9px;line-height:1.2;font-weight:900;
+            padding:2px 4px;border-radius:999px;color:white!important;background:#163650;
+            border:1px solid #f7dc91;box-shadow:0 2px 5px #0003;z-index:5;pointer-events:none;
+        }
+        body[data-layout] .month-day-grid .day-cell.is-today::after{
+            content:'';position:absolute;inset:-4px;border:2px solid #efba50;border-radius:inherit;
+            pointer-events:none;transform-origin:center;animation:calendar-today-ripple 2.2s ease-out infinite;
+            z-index:2;
+        }
+        @keyframes calendar-today-ripple{0%{opacity:.95;transform:scale(.96)}80%,100%{opacity:0;transform:scale(1.14)}}
+        .calendar-current-month-label{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;color:var(--design-active,#f8d478);border:1px solid currentColor;padding:2px 7px;border-radius:999px;margin-top:5px;white-space:nowrap}
+        body.light-mode .calendar-current-month-label{color:var(--design-active,#906014)}
+        .calendar-go-today{min-height:42px;background:#e8bc571c;border-color:#d9a94d!important;font-weight:900}
+        body[data-premium-motion="off"] .day-cell.is-today::after{animation:none!important;opacity:.6;transform:none}
+        @media(prefers-reduced-motion:reduce){.day-cell.is-today::after{animation:none!important;opacity:.6;transform:none}}
+        @media(max-width:450px){.calendar-today-label{font-size:8px;padding:1px 3px}}
+        @media print{.day-cell.is-today::after{animation:none!important;opacity:0}.calendar-today-label{box-shadow:none}}
+
         /* Bundled enhancement islands: independent from the existing calendar engine. */
         [hidden].premium-glass-host,#btn-theme-toggle[hidden],#premium-sort-button[hidden],#premium-gauge[hidden]{display:none!important}
         .premium-glass-host{position:relative;width:172px;height:46px;display:inline-flex;isolation:isolate;overflow:visible;flex-shrink:0}
@@ -1239,13 +1315,31 @@
     <div class="geometric-overlay"></div>
 
         <nav id="layout-nav" class="layout-navigation no-print" aria-label="أقسام التقويم">
-            <div class="layout-nav-title">أقسام التقويم</div>
+            <div class="layout-nav-title"><span>أقسام التقويم</span><span id="active-layout-name" class="layout-current-name">الديوان الملكي</span></div>
             <button type="button" data-layout-panel="dashboard" aria-controls="page-header dashboard-section" onclick="navigateCalendarSection('dashboard')"><span class="nav-mark">◫</span><span>الرئيسية</span></button>
             <button type="button" data-layout-panel="calendar" aria-controls="calendar-view-controls calendar-container" onclick="navigateCalendarSection('calendar')"><span class="nav-mark">▦</span><span>التقويم</span></button>
             <button type="button" data-layout-panel="finance" aria-controls="financial-summary" onclick="navigateCalendarSection('finance')"><span class="nav-mark">◷</span><span>المواعيد</span></button>
             <button type="button" data-layout-panel="agenda" aria-controls="agenda-center" onclick="navigateCalendarSection('agenda')"><span class="nav-mark">⌕</span><span>البحث</span></button>
             <button type="button" data-layout-panel="notes" aria-controls="my-notes-section" onclick="navigateCalendarSection('notes')"><span class="nav-mark">✓</span><span>المهام</span></button>
             <button type="button" data-layout-panel="tools" aria-controls="today-and-converter-section" onclick="navigateCalendarSection('tools')"><span class="nav-mark">↔</span><span>الأدوات</span></button>
+            <button id="layout-picker-toggle" type="button" aria-controls="layout-picker-panel" aria-expanded="false" onclick="toggleLayoutPicker()"><span class="nav-mark">◈</span><span>التصاميم</span></button>
+            <div id="layout-picker-panel" class="layout-picker-panel" hidden>
+                <div class="layout-picker-head"><strong>اختر التصميم</strong><button type="button" class="layout-picker-close" aria-label="إغلاق التصاميم" onclick="closeLayoutPicker(true)">×</button></div>
+                <div class="layout-picker-grid">
+                    <button type="button" class="layout-compact-option" data-layout-choice="royal" aria-pressed="true" onclick="chooseCalendarLayout('royal')" title="بطاقات ذهبية فخمة"><div class="layout-preview preview-royal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>الديوان الملكي</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="atlas" aria-pressed="false" onclick="chooseCalendarLayout('atlas')" title="شبكة الأشهر في المقدمة"><div class="layout-preview preview-atlas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>الأطلس السنوي</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="timeline" aria-pressed="false" onclick="chooseCalendarLayout('timeline')" title="مسارات المواعيد والعدادات"><div class="layout-preview preview-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>الخط الزمني</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="executive" aria-pressed="false" onclick="chooseCalendarLayout('executive')" title="لوحة بحث ومهام متجاورة"><div class="layout-preview preview-executive" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>المركز التنفيذي</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="editorial" aria-pressed="false" onclick="chooseCalendarLayout('editorial')" title="غلاف تحريري وعناوين واسعة"><div class="layout-preview preview-editorial" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>المجلة الفاخرة</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="planner" aria-pressed="false" onclick="chooseCalendarLayout('planner')" title="دفتر أسبوعي بخطوط وحلقات"><div class="layout-preview preview-planner" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>المفكرة الورقية</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="tickets" aria-pressed="false" onclick="chooseCalendarLayout('tickets')" title="تذكرة مستقلة لكل موعد صرف"><div class="layout-preview preview-tickets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>تذاكر المواعيد</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="focus" aria-pressed="false" onclick="chooseCalendarLayout('focus')" title="واجهة تطبيق مستمرة وتنقل مباشر بين الأقسام"><div class="layout-preview preview-focus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>التطبيق الذكي</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="index" aria-pressed="false" onclick="chooseCalendarLayout('index')" title="قائمة جانبية ثابتة ومساحات منظمة"><div class="layout-preview preview-index" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>الفهرس المعماري</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="ledger" aria-pressed="false" onclick="chooseCalendarLayout('ledger')" title="مواعيد كل نوع صرف في سجل واحد"><div class="layout-preview preview-ledger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>السجل المالي</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="bento" aria-pressed="false" onclick="chooseCalendarLayout('bento')" title="لوحات متفاوتة ومساحات متداخلة"><div class="layout-preview preview-bento" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>فسيفساء الزجاج</span></button>
+                    <button type="button" class="layout-compact-option" data-layout-choice="cinema" aria-pressed="false" onclick="chooseCalendarLayout('cinema')" title="أرقام ضخمة وخطوط داكنة جريئة"><div class="layout-preview preview-cinema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>السينمائي</span></button>
+                </div>
+            </div>
         </nav>
 
     <!-- المحتوى الرئيسي -->
@@ -1310,60 +1404,6 @@
 
             <div class="gold-divider max-w-md mx-auto mt-6"></div>
             </div>
-            <details class="layout-gallery no-print">
-                <summary><strong class="card-title-text">معرض التصاميم الحصرية · 12 تصميمًا</strong><span id="active-layout-name" class="smart-sub">الديوان الملكي</span></summary>
-                <div class="layout-gallery-grid">
-                    <button type="button" class="layout-option" data-layout-choice="royal" aria-pressed="true" onclick="setCalendarLayout('royal')">
-                        <div class="layout-preview preview-royal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>الديوان الملكي</strong><small>بطاقات ذهبية فخمة</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="atlas" aria-pressed="false" onclick="setCalendarLayout('atlas')">
-                        <div class="layout-preview preview-atlas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>الأطلس السنوي</strong><small>شبكة الأشهر في المقدمة</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="timeline" aria-pressed="false" onclick="setCalendarLayout('timeline')">
-                        <div class="layout-preview preview-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>الخط الزمني</strong><small>مسارات المواعيد والعدادات</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="executive" aria-pressed="false" onclick="setCalendarLayout('executive')">
-                        <div class="layout-preview preview-executive" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                        <strong>المركز التنفيذي</strong><small>لوحة بحث ومهام متجاورة</small>
-                    </button>
-
-                    <button type="button" class="layout-option" data-layout-choice="editorial" aria-pressed="false" onclick="setCalendarLayout('editorial')">
-                        <div class="layout-preview preview-editorial" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>المجلة الفاخرة</strong><small>غلاف تحريري وعناوين واسعة</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="planner" aria-pressed="false" onclick="setCalendarLayout('planner')">
-                        <div class="layout-preview preview-planner" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>المفكرة الورقية</strong><small>دفتر أسبوعي بخطوط وحلقات</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="tickets" aria-pressed="false" onclick="setCalendarLayout('tickets')">
-                        <div class="layout-preview preview-tickets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>تذاكر المواعيد</strong><small>تذكرة مستقلة لكل موعد صرف</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="focus" aria-pressed="false" onclick="setCalendarLayout('focus')">
-                        <div class="layout-preview preview-focus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>التطبيق الذكي</strong><small>تبويبات وصفحة مركزة لكل قسم</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="index" aria-pressed="false" onclick="setCalendarLayout('index')">
-                        <div class="layout-preview preview-index" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>الفهرس المعماري</strong><small>قائمة جانبية ثابتة ومساحات منظمة</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="ledger" aria-pressed="false" onclick="setCalendarLayout('ledger')">
-                        <div class="layout-preview preview-ledger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>السجل المالي</strong><small>مواعيد كل نوع صرف في سجل واحد</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="bento" aria-pressed="false" onclick="setCalendarLayout('bento')">
-                        <div class="layout-preview preview-bento" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>فسيفساء الزجاج</strong><small>لوحات متفاوتة ومساحات متداخلة</small>
-                    </button>
-                    <button type="button" class="layout-option" data-layout-choice="cinema" aria-pressed="false" onclick="setCalendarLayout('cinema')">
-                        <div class="layout-preview preview-cinema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                        <strong>السينمائي</strong><small>أرقام ضخمة وخطوط داكنة جريئة</small>
-                    </button>
-                </div>
-            </details>
             <section id="next-event-panel" class="smart-panel upcoming-panel">
                 <div id="upcoming-heading" class="smart-kicker">المناسبة القادمة</div>
                 <div id="next-event-content"><p class="smart-sub">جارٍ تحديد أقرب موعد...</p></div>
@@ -1398,7 +1438,37 @@
             </div>
         </header>
 
-
+        <div id="calendar-overview" aria-label="المهام والوقت ونبض العام وأقرب المواعيد">
+        <section id="my-notes-section" class="smart-panel mb-10">
+            <div class="notes-heading">
+                <div><h2 class="card-title-text text-xl sm:text-2xl font-black">قائمة ملاحظاتي ومهامي</h2><p id="notes-count" class="smart-sub">0 مهمة</p></div>
+                <div class="notes-actions no-print">
+                    <button id="premium-sort-button" type="button" hidden class="smart-button" onclick="openCalendarNoteOrder()">⠿ ترتيب المهام</button>
+                    <button type="button" class="smart-button" onclick="exportNotesBackup()">نسخ بيانات السنة JSON</button>
+                    <button type="button" class="smart-button" onclick="document.getElementById('notes-import-file').click()">استعادة من JSON</button>
+                    <input type="file" id="notes-import-file" accept=".json,application/json" hidden onchange="importNotesBackup(this)">
+                </div>
+            </div>
+            <div class="note-add no-print mt-3">
+                <label for="new-note-date" class="smart-sub">تاريخ المهمة</label>
+                <input type="date" id="new-note-date" class="smart-input">
+                <button type="button" onclick="openNewNote()" class="smart-button smart-primary">+ إضافة / تعديل مهمة</button>
+            </div>
+            <div class="task-status">
+                <div class="task-progress">
+                    <span id="task-progress-label" class="smart-sub">إنجاز المهام: 0 من 0</span>
+                    <progress id="task-progress" class="dashboard-progress" max="100" value="0" aria-label="نسبة إنجاز المهام"></progress>
+                </div>
+                <div class="notes-actions no-print">
+                    <button type="button" class="smart-button" data-note-filter="all" aria-pressed="true" onclick="setNoteFilter('all')">الكل</button>
+                    <button type="button" class="smart-button" data-note-filter="pending" aria-pressed="false" onclick="setNoteFilter('pending')">قيد الإنجاز</button>
+                    <button type="button" class="smart-button" data-note-filter="overdue" aria-pressed="false" onclick="setNoteFilter('overdue')">متأخرة</button>
+                    <button type="button" class="smart-button" data-note-filter="done" aria-pressed="false" onclick="setNoteFilter('done')">منجزة</button>
+                </div>
+            </div>
+            <p id="notes-status" class="smart-sub" role="status"></p>
+            <div id="notes-list"></div>
+        </section>
         <section id="dashboard-section" aria-label="لوحة القيادة السنوية" class="mb-8">
             <div class="dashboard-grid">
                 <article class="dashboard-card">
@@ -1424,6 +1494,10 @@
                 <p class="smart-sub mt-2">المواعيد متوقعة وفق قاعدة نهاية الأسبوع؛ يُرجع إلى الإعلان الرسمي.</p>
             </section>
         </section>
+        </div>
+
+
+
 
         <!-- شريط التنقل للعرض الشهري المكبر -->
 
@@ -1510,36 +1584,7 @@
             </div>
         </section>
 
-        <section id="my-notes-section" class="smart-panel mb-10">
-            <div class="notes-heading">
-                <div><h2 class="card-title-text text-xl sm:text-2xl font-black">قائمة ملاحظاتي ومهامي</h2><p id="notes-count" class="smart-sub">0 مهمة</p></div>
-                <div class="notes-actions no-print">
-                    <button id="premium-sort-button" type="button" hidden class="smart-button" onclick="openCalendarNoteOrder()">⠿ ترتيب المهام</button>
-                    <button type="button" class="smart-button" onclick="exportNotesBackup()">نسخ بيانات السنة JSON</button>
-                    <button type="button" class="smart-button" onclick="document.getElementById('notes-import-file').click()">استعادة من JSON</button>
-                    <input type="file" id="notes-import-file" accept=".json,application/json" hidden onchange="importNotesBackup(this)">
-                </div>
-            </div>
-            <div class="note-add no-print mt-3">
-                <label for="new-note-date" class="smart-sub">تاريخ المهمة</label>
-                <input type="date" id="new-note-date" class="smart-input">
-                <button type="button" onclick="openNewNote()" class="smart-button smart-primary">+ إضافة / تعديل مهمة</button>
-            </div>
-            <div class="task-status">
-                <div class="task-progress">
-                    <span id="task-progress-label" class="smart-sub">إنجاز المهام: 0 من 0</span>
-                    <progress id="task-progress" class="dashboard-progress" max="100" value="0" aria-label="نسبة إنجاز المهام"></progress>
-                </div>
-                <div class="notes-actions no-print">
-                    <button type="button" class="smart-button" data-note-filter="all" aria-pressed="true" onclick="setNoteFilter('all')">الكل</button>
-                    <button type="button" class="smart-button" data-note-filter="pending" aria-pressed="false" onclick="setNoteFilter('pending')">قيد الإنجاز</button>
-                    <button type="button" class="smart-button" data-note-filter="overdue" aria-pressed="false" onclick="setNoteFilter('overdue')">متأخرة</button>
-                    <button type="button" class="smart-button" data-note-filter="done" aria-pressed="false" onclick="setNoteFilter('done')">منجزة</button>
-                </div>
-            </div>
-            <p id="notes-status" class="smart-sub" role="status"></p>
-            <div id="notes-list"></div>
-        </section>
+
 
         <section id="agenda-center" class="smart-panel mb-10">
             <div class="notes-heading">
@@ -1564,6 +1609,7 @@
 
         <section id="calendar-view-controls" class="no-print" aria-label="خيارات عرض التقويم">
             <div class="calendar-view-switch">
+                <button id="btn-go-today" type="button" class="smart-button calendar-go-today" onclick="goToCurrentDay()" title="انتقل إلى تاريخ اليوم بتوقيت السعودية"><span aria-hidden="true">◎</span> الذهاب إلى اليوم</button>
                 <button id="btn-all-months" onclick="switchView('all')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95">
                     عرض السنة كاملة (12 شهر)
                 </button>
@@ -1789,7 +1835,9 @@
         }
 
         let currentView = 'all';
-        let selectedMonthIndex = 0;
+        const initialSaudiDate=new Date(Date.now()+10800000);
+        let selectedMonthIndex=initialSaudiDate.getUTCFullYear()===YEAR?initialSaudiDate.getUTCMonth():0;
+        let lastCalendarMarkerDay=null;
         let currentSeasonFilter = 'all';
         let activeNoteDateKey = null;
         let savedNotes = {};
@@ -1820,9 +1868,14 @@
             const month = monthsData[monthIndex];
             const firstDay = new Date(YEAR, monthIndex, 1).getDay(); // 0 = الأحد ... 6 = السبت
             const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+            // Riyadh civil date, independent of the device's time zone.
+            const today=new Date(saudiTodayStart(Date.now())+10800000);
+            const isCurrentMonth=today.getUTCFullYear()===YEAR&&today.getUTCMonth()===monthIndex;
+            const todayDay=isCurrentMonth?today.getUTCDate():0;
 
             const card = document.createElement('section');
-            card.className = `calendar-month-card luxury-card season-${month.season} rounded-3xl p-5 sm:p-6 flex flex-col ${isSingle ? 'w-full max-w-2xl' : 'w-full'}`;
+            card.className = `calendar-month-card luxury-card season-${month.season} rounded-3xl p-5 sm:p-6 flex flex-col ${isSingle ? 'w-full max-w-2xl' : 'w-full'}${isCurrentMonth?' is-current-month':''}`;
+            card.dataset.calendarMonth=String(monthIndex+1);
 
             // تأثير الإضاءة والانحناء ثلاثي الأبعاد مع حركة الماوس داخل البطاقة
             card.addEventListener('mousemove', (e) => {
@@ -1858,6 +1911,7 @@
                         <span class="hijri-month-label block mt-1">
                             🌙 ${hijriRangeText}
                         </span>
+                        ${isCurrentMonth?'<span class="calendar-current-month-label"><span aria-hidden="true">●</span> الشهر الحالي</span>':''}
                     </div>
                     <div class="${isSingle ? 'text-6xl sm:text-7xl' : 'text-5xl'} font-black opacity-95 leading-none select-none" style="color: var(--accent-text);">
                         ${String(monthIndex + 1).padStart(2, '0')}
@@ -1893,10 +1947,12 @@
                 const dayOfWeek = (firstDay + day - 1) % 7;
                 const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
                 const dateKey = `${YEAR}-${monthIndex + 1}-${day}`;
+                const isToday=day===todayDay;
                 const hasNote = Boolean(savedNotes[dateKey]);
                 const dayEvents = getDayEvents(monthIndex, day);
                 const types = [...new Set(dayEvents.map(e => e.type))];
                 const tooltipText = [
+                    ...(isToday?['اليوم بتوقيت السعودية']:[]),
                     `هجري (أم القرى): ${hijriFullFormatter.format(currentDate)}`,
                     ...dayEvents.map(e => e.label),
                     ...(hasNote ? ['ملاحظة: ' + savedNotes[dateKey]] : [])
@@ -1912,10 +1968,12 @@
 
                 gridHTML += `
                     <div onclick="openNoteModal(${monthIndex}, ${day})"
+                        data-calendar-date="${dateKey}" ${isToday?'aria-current="date"':''}
                         title="${escapeHTML(tooltipText)}"
-                        class="day-cell ${isSingle ? 'h-16 sm:h-20 text-lg sm:text-2xl pb-3' : 'h-12 text-base pb-2.5'} flex flex-col items-center justify-center rounded-xl font-extrabold border border-transparent
+                        class="day-cell ${isToday?'is-today':''} ${isSingle ? 'h-16 sm:h-20 text-lg sm:text-2xl pb-3' : 'h-12 text-base pb-2.5'} flex flex-col items-center justify-center rounded-xl font-extrabold border border-transparent
                         ${isWeekend ? 'bg-white/5 text-white border-white/10' : 'day-normal text-white bg-slate-800/55'}"
                         style="${isWeekend ? 'color: var(--accent-text); background-color: var(--accent-bg); border-color: var(--accent-border);' : ''}">
+                        ${isToday?'<span class="calendar-today-label" aria-hidden="true">اليوم</span>':''}
                         <span class="leading-none">${day}</span>
                         <span class="hijri-day-num mt-0.5">${hijriDay}</span>
                         ${dotsHTML}
@@ -1939,6 +1997,7 @@
 
         // إعادة رسم التقويم حسب الوضع المختار
         function renderCalendar() {
+            lastCalendarMarkerDay=saudiTodayStart(Date.now());
             const container = document.getElementById('calendar-container');
             const singleControls = document.getElementById('single-month-controls');
             const seasonFilters = document.getElementById('season-filters');
@@ -2031,6 +2090,20 @@
         }
 
         // التبديل بين عرض السنة كاملة أو شهر واحد
+        function goToCurrentDay(){
+            const today=new Date(Date.now()+10800000),year=today.getUTCFullYear();
+            if(YEAR!==year)activateCalendarYear(year,autoYearMode);
+            selectedMonthIndex=today.getUTCMonth();
+            currentSeasonFilter='all';
+            filterSeason('all',false);
+            switchView('single');
+            navigateCalendarSection('calendar',false);
+            const cell=document.querySelector('#calendar-container .day-cell.is-today');
+            if(cell){
+                const instant=calendarLayout==='focus'||document.body.dataset.premiumMotion==='off'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                cell.scrollIntoView({block:'center',inline:'nearest',behavior:instant?'instant':'smooth'});
+            }else navigateCalendarSection('calendar');
+        }
         function switchView(view) {
             currentView = view;
             const btnAll = document.getElementById('btn-all-months');
@@ -2361,6 +2434,9 @@
         function updateFinanceCountdowns() {
             const now = Date.now();
             if(autoYearMode && !activeNoteDateKey && YEAR!==automaticCalendarYear(now)){activateCalendarYear(automaticCalendarYear(now),true);return;}
+            // Refresh the date marker at midnight in Riyadh, even while an older
+            // or later year is selected, without running a calendar redraw every second.
+            if(lastCalendarMarkerDay!==saudiTodayStart(now))renderCalendar();
             refreshUpcomingIfNecessary(now);
             renderDashboard(now);
             document.querySelectorAll('.bundle-countdown[data-target]').forEach(el => {
@@ -2974,12 +3050,13 @@
             if(!Object.hasOwn(PANEL_TARGETS,panel))panel='dashboard';
             currentLayoutPanel=panel;
             document.body.dataset.panel=panel;
-            // In the smart-app layout, set visibility explicitly in one place.
-            // All other layouts show every section and use the same nav as shortcuts.
-            for(const [name,ids] of Object.entries(PANEL_GROUPS)){
+            // Navigation indicates the selected destination only. Do not hide,
+            // remove, or reconstruct any section when changing destinations.
+            // Clean up legacy visibility state in case an older layout left it.
+            for(const ids of Object.values(PANEL_GROUPS)){
                 for(const id of ids){
                     const section=document.getElementById(id);
-                    if(section)section.dataset.panelHidden=String(calendarLayout==='focus'&&name!==panel);
+                    if(section)section.removeAttribute('data-panel-hidden');
                 }
             }
             document.querySelectorAll('[data-layout-panel]').forEach(el=>{
@@ -2989,25 +3066,59 @@
         }
         function navigateCalendarSection(panel,scroll=true){
             if(!Object.hasOwn(PANEL_TARGETS,panel))return;
+            closeLayoutPicker(false);
             updateLayoutPanel(panel);
             const target=document.getElementById(PANEL_TARGETS[panel]);
             if(scroll && target){
                 const nav=document.getElementById('layout-nav');
-                target.style.scrollMarginTop=(Number(nav?.offsetHeight||106)+12)+'px';
-                target.scrollIntoView({behavior:calendarLayout==='focus'?'auto':'smooth',block:'start'});
-                window.CalendarPremium?.animateSection(target);
+                const offset=Number(nav?.offsetHeight||106)+12;
+                target.style.scrollMarginTop=offset+'px';
+                if(calendarLayout==='focus'){
+                    // Explicit document coordinates avoid hidden-tab/reflow issues
+                    // and sticky-header overlap on mobile browsers.
+                    const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
+                    try{window.scrollTo({top,behavior:'instant'});}catch(e){window.scrollTo(0,top);}
+                }else{
+                    target.scrollIntoView({behavior:'smooth',block:'start'});
+                    window.CalendarPremium?.animateSection(target);
+                }
             }
         }
+        function closeLayoutPicker(restoreFocus=false){
+            const menu=document.getElementById('layout-picker-panel'),trigger=document.getElementById('layout-picker-toggle');
+            if(!menu||!trigger)return;
+            const wasOpen=!menu.hidden;
+            menu.hidden=true;trigger.setAttribute('aria-expanded','false');
+            if(restoreFocus&&wasOpen)trigger.focus({preventScroll:true});
+        }
+        function toggleLayoutPicker(){
+            const menu=document.getElementById('layout-picker-panel'),trigger=document.getElementById('layout-picker-toggle');
+            if(!menu||!trigger)return;
+            if(!menu.hidden){closeLayoutPicker(false);return;}
+            menu.hidden=false;trigger.setAttribute('aria-expanded','true');
+        }
+        function chooseCalendarLayout(layout){
+            closeLayoutPicker(false);
+            setCalendarLayout(layout);
+        }
+        document.addEventListener('click',e=>{
+            const menu=document.getElementById('layout-picker-panel');
+            if(menu&&!menu.hidden&&!e.target.closest('#layout-picker-panel,#layout-picker-toggle'))closeLayoutPicker(false);
+        });
+        document.addEventListener('keydown',e=>{
+            if(e.key==='Escape')closeLayoutPicker(true);
+        });
         function setCalendarLayout(layout, skipRender=false){
             if(!Object.hasOwn(LAYOUTS,layout))layout='royal';
-            const enteringFocus=layout==='focus'&&calendarLayout!=='focus';
             calendarLayout=layout;document.body.dataset.layout=layout;
-            if(enteringFocus)currentLayoutPanel='dashboard';
             document.getElementById('active-layout-name').textContent=LAYOUTS[layout];
             document.querySelectorAll('[data-layout-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layoutChoice===layout)));
             updateLayoutPanel(currentLayoutPanel);
             try{localStorage.setItem('abu_nawaf_calendar_layout',layout);}catch(e){}
-            if(!skipRender){renderCalendar();renderSummaryTable();window.CalendarPremium?.animateSection(document.getElementById('hero-brand'));}
+            if(!skipRender){
+                renderCalendar();renderSummaryTable();
+                if(layout!=='focus')window.CalendarPremium?.animateSection(document.getElementById('hero-brand'));
+            }
         }
 
         function ticketFinanceMarkup(items){
