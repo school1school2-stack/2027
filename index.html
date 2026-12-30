@@ -1261,6 +1261,59 @@
         @media(max-width:450px){.calendar-today-label{font-size:8px;padding:1px 3px}}
         @media print{.day-cell.is-today::after{animation:none!important;opacity:0}.calendar-today-label{box-shadow:none}}
 
+
+        /* Independent, compact palette options inside the design menu. */
+        .picker-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 8px}
+        #layout-nav .picker-view-tabs button{min-height:34px;font-size:11px;background:#94a3b816;border:1px solid #94a3b844}
+        #layout-nav .picker-view-tabs button[aria-pressed="true"]{color:var(--design-active-ink,#10243a);background:var(--design-active,#f4c764);border-color:var(--design-active,#f4c764)}
+        #picker-layouts-content[hidden],#picker-palettes-content[hidden],#palette-auto-detail[hidden]{display:none!important}
+        #layout-nav .palette-compact-option{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:42px;padding:5px 6px;font-size:11px;white-space:normal;text-align:right;line-height:1.35;border:1px solid #94a3b844;background:#94a3b810}
+        #layout-nav .palette-compact-option[aria-pressed="true"]{background:var(--design-active,#f4c764);color:var(--design-active-ink,#10243a);border-color:var(--design-active,#f4c764)}
+        .palette-swatch{display:block;position:relative;flex:0 0 29px;width:29px;height:24px;border-radius:5px;border:1px solid #94a3b877;background:var(--swatch-bg);overflow:hidden}
+        .palette-swatch:after{content:'';position:absolute;inset:auto 3px 3px;height:6px;background:var(--swatch-accent);border-radius:3px}
+        .palette-auto-detail{grid-column:1/-1;font-size:11px;line-height:1.6;padding:3px 5px;color:var(--design-muted,#d2d9e6)}
+        @media(max-width:650px){#layout-nav .palette-compact-option{min-height:38px;font-size:10px;padding:4px;gap:4px}.palette-swatch{width:23px;height:21px;flex-basis:23px}}
+        /* Each declaration supplies all color roles while retaining the selected design's geometry. */
+        body[data-layout][data-palette="pearl"]{--design-bg:radial-gradient(circle at 12% 10%,#fff 0,transparent 45%),linear-gradient(145deg,#edf1f4,#f9f6ef 55%,#d9e1e7);--design-card:#fffefa;--palette-alt:#edf1f5;--design-edge:#c6cfd5;--design-active:#526c82;--design-ink:#253746;--design-muted:#526373;--design-active-ink:#fff;--palette-nav:#f8fafb;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="royal-gold"]{--design-bg:radial-gradient(circle at 18% 8%,#433211,transparent 42%),linear-gradient(145deg,#090b0f,#16120d 65%,#251b0c);--design-card:#181713;--palette-alt:#242016;--design-edge:#554224;--design-active:#eac66f;--design-ink:#fff5dc;--design-muted:#d7c6a2;--design-active-ink:#211605;--palette-nav:#15130f;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="glass"]{--design-bg:radial-gradient(circle at 15% 10%,#356fa7 0,transparent 45%),radial-gradient(circle at 95% 75%,#595d9b 0,transparent 45%),linear-gradient(145deg,#101e36,#202744);--design-card:#263b56e8;--palette-alt:#334d68;--design-edge:#6c91af;--design-active:#b6e6fc;--design-ink:#f1f8ff;--design-muted:#cedff1;--design-active-ink:#17374c;--palette-nav:#223b55;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="galaxy"]{--design-bg:radial-gradient(circle at 24% 14%,#fff6 0 1px,transparent 2px),radial-gradient(circle at 74% 43%,#b2a5ff80 0 1px,transparent 2px),radial-gradient(ellipse at 20% 20%,#43317e,transparent 50%),linear-gradient(155deg,#070b24,#241843 65%,#173353);--design-card:#1c2244;--palette-alt:#2b3155;--design-edge:#594a89;--design-active:#c9b4ff;--design-ink:#f1edff;--design-muted:#c9c7e4;--design-active-ink:#241644;--palette-nav:#1c2140;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="emerald"]{--design-bg:radial-gradient(circle at 10% 15%,#155f49,transparent 45%),linear-gradient(145deg,#071f1a,#164335);--design-card:#123a30;--palette-alt:#1d4b3e;--design-edge:#437a65;--design-active:#8ee4b5;--design-ink:#f0fff5;--design-muted:#c0dfcf;--design-active-ink:#113b2a;--palette-nav:#10352c;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="sunset"]{--design-bg:radial-gradient(circle at 15% 0%,#9b4d5b,transparent 38%),linear-gradient(145deg,#331a39,#653447 45%,#a4573c);--design-card:#402b42;--palette-alt:#58384e;--design-edge:#a7636f;--design-active:#ffbf8b;--design-ink:#fff2ed;--design-muted:#f1d2c7;--design-active-ink:#422335;--palette-nav:#40283e;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="heritage"]{--design-bg:repeating-linear-gradient(45deg,#ba9b7120 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,#ba9b7118 0 1px,transparent 1px 24px),linear-gradient(140deg,#eee3cd,#f6efe0 55%,#ddc5a3);--design-card:#fff8e9;--palette-alt:#f0e2ca;--design-edge:#c6ad86;--design-active:#8a542e;--design-ink:#3c2b21;--design-muted:#71563f;--design-active-ink:#fff;--palette-nav:#f6e8cf;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="ice"]{--design-bg:radial-gradient(circle at 80% 12%,#fff,transparent 48%),linear-gradient(135deg,#d4eaf6,#f3fbff 55%,#c1dbe9);--design-card:#f8fdff;--palette-alt:#e2f1fa;--design-edge:#aacbdf;--design-active:#226d9f;--design-ink:#16374c;--design-muted:#45697d;--design-active-ink:#fff;--palette-nav:#eef8fe;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="pastel"]{--design-bg:radial-gradient(circle at 10% 0%,#fbdcde,transparent 45%),radial-gradient(circle at 90% 80%,#cbeee4,transparent 45%),linear-gradient(145deg,#eee4f9,#fbf5ef);--design-card:#fffafe;--palette-alt:#f1eaf7;--design-edge:#d6c4e4;--design-active:#75529a;--design-ink:#42374c;--design-muted:#6b5976;--design-active-ink:#fff;--palette-nav:#faf1fc;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="cinema-black"]{--design-bg:linear-gradient(140deg,#040404,#191b1c 70%,#080808);--design-card:#161718;--palette-alt:#222324;--design-edge:#454749;--design-active:#f0d078;--design-ink:#f5f5f5;--design-muted:#c5c5c5;--design-active-ink:#131313;--palette-nav:#121314;--design-shadow:0 9px 28px #0002}
+        body[data-layout][data-palette="comfort"]{--design-bg:linear-gradient(135deg,#dcdcc8,#f0efde 45%,#d9e5d5);--design-card:#f5f3e7;--palette-alt:#e7eadb;--design-edge:#b9c3ac;--design-active:#476b50;--design-ink:#344638;--design-muted:#5a6a57;--design-active-ink:#fff;--palette-nav:#eeefe0;--design-shadow:0 9px 28px #0002}
+
+        body[data-layout][data-palette-custom="true"]{background:var(--design-bg)!important;color:var(--design-ink)!important}
+        body[data-layout][data-palette-custom="true"] :is(.smart-panel,.dashboard-card,.luxury-card,.summary-table-card,.note-card,.agenda-item,.dashboard-mini,.month-bundle-3d,.ledger-group,.finance-3d-card,#calendar-view-controls,#note-modal .luxury-card,.premium-sort-dialog,.premium-sort-item){background:var(--design-card)!important;color:var(--design-ink);border-color:var(--design-edge)!important;box-shadow:var(--design-shadow)}
+        body[data-layout][data-palette-custom="true"] :is(#layout-nav,#layout-picker-panel,.layout-gallery summary){background:var(--palette-nav)!important;color:var(--design-ink);border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] :is(#hero-brand,#page-header){color:var(--design-ink)}
+        body[data-layout][data-palette-custom="true"]:is([data-layout="executive"],[data-layout="editorial"],[data-layout="tickets"],[data-layout="index"],[data-layout="bento"]) #hero-brand{background:var(--design-card)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"][data-layout="executive"] #page-header{background:var(--design-card)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] :is(.card-title-text,.title-3d-2027,.rights-text){color:var(--design-ink)!important;text-shadow:none}
+        body[data-layout][data-palette-custom="true"] :is(.title-3d-2027,.dashboard-clock,.dashboard-number,.smart-kicker,.subtitle-top,.rights-name,.footer-highlight,.layout-current-name,.hijri-month-label,.calendar-current-month-label){color:var(--design-active)!important;background-image:none;filter:none}
+        body[data-layout][data-palette-custom="true"] :is(.smart-sub,.bundle-caption,.dashboard-label,.bundle-greg,.count-unit,.footer-text,.weekday-normal,.layout-nav-title,#header-today-date){color:var(--design-muted)!important}
+        body[data-layout][data-palette-custom="true"] :is(.card-border-b,.bundle-heading,.ledger-row,.note-card-actions){border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] :is(.legend-bar,.rights-badge,.finance-row-item,.diff-value,.month-bundle-row,.notes-empty){background:var(--palette-alt)!important;color:var(--design-ink)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] :is(.smart-button,.ctrl-secondary,.table-filter-btn,.ics-button,#month-selector,#converter-greg-input,#note-input,.smart-input,.premium-theme-button){background:var(--palette-alt)!important;color:var(--design-ink)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] :is(.smart-primary,.table-filter-btn.active,.smart-button[aria-pressed="true"],.clock-format-switch button[aria-pressed="true"],#layout-nav button[aria-current="page"],#layout-nav button[aria-expanded="true"],#layout-nav button[aria-pressed="true"],#btn-all-months.bg-gradient-to-r,#btn-single-month.bg-gradient-to-r){background:var(--design-active)!important;color:var(--design-active-ink)!important;border-color:var(--design-active)!important}
+        body[data-layout][data-palette-custom="true"] .smart-danger{color:#c13c5e!important}
+        body[data-layout][data-palette-custom="true"]:not(.light-mode) .smart-danger{color:#ffb1c0!important}
+        body[data-layout][data-palette-custom="true"] .month-day-grid .day-cell:not(.is-today){color:var(--design-ink)!important;background:var(--design-card)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] .month-day-grid .day-cell:not(.day-normal):not(.is-today){background:var(--palette-alt)!important;color:var(--design-active)!important}
+        body[data-layout][data-palette-custom="true"] .day-cell:not(.is-today) .hijri-day-num{color:var(--design-muted)!important}
+        body[data-layout][data-palette-custom="true"] :is(.bundle-hijri,.pay-warning,.diff-value strong){color:var(--design-active)!important}
+        body[data-layout][data-palette-custom="true"] .bundle-hijri-badge{background:var(--palette-alt)!important;color:var(--design-active)!important;border-color:var(--design-edge)!important}
+        body[data-layout][data-palette-custom="true"] input::placeholder,body[data-layout][data-palette-custom="true"] textarea::placeholder{color:var(--design-muted)!important}
+        body[data-layout][data-palette-custom="true"] .calendar-go-today{border-color:var(--design-active)!important;color:var(--design-active)!important}
+        body[data-layout][data-palette="glass"] :is(.smart-panel,.dashboard-card,.calendar-month-card,.month-bundle-3d,.summary-table-card,.note-card){backdrop-filter:blur(13px) saturate(135%);box-shadow:inset 0 1px 0 #d7effc42,0 12px 32px #03081749}
+        body[data-layout][data-palette="galaxy"] .geometric-overlay{opacity:.22}
+        body[data-layout][data-palette="cinema-black"] .geometric-overlay{opacity:.09}
+        body[data-layout][data-palette="comfort"] #ambient-canvas{opacity:.18}
+        @media print{body[data-layout][data-palette-custom="true"]{background:#fff!important;color:#111!important}}
+
         /* Bundled enhancement islands: independent from the existing calendar engine. */
         [hidden].premium-glass-host,#btn-theme-toggle[hidden],#premium-sort-button[hidden],#premium-gauge[hidden]{display:none!important}
         .premium-glass-host{position:relative;width:172px;height:46px;display:inline-flex;isolation:isolate;overflow:visible;flex-shrink:0}
@@ -1324,8 +1377,12 @@
             <button type="button" data-layout-panel="tools" aria-controls="today-and-converter-section" onclick="navigateCalendarSection('tools')"><span class="nav-mark">↔</span><span>الأدوات</span></button>
             <button id="layout-picker-toggle" type="button" aria-controls="layout-picker-panel" aria-expanded="false" onclick="toggleLayoutPicker()"><span class="nav-mark">◈</span><span>التصاميم</span></button>
             <div id="layout-picker-panel" class="layout-picker-panel" hidden>
-                <div class="layout-picker-head"><strong>اختر التصميم</strong><button type="button" class="layout-picker-close" aria-label="إغلاق التصاميم" onclick="closeLayoutPicker(true)">×</button></div>
-                <div class="layout-picker-grid">
+                <div class="layout-picker-head"><strong>التصاميم والأوضاع</strong><button type="button" class="layout-picker-close" aria-label="إغلاق التصاميم" onclick="closeLayoutPicker(true)">×</button></div>
+                <div class="picker-view-tabs" role="group" aria-label="نوع التخصيص">
+                    <button id="picker-tab-layouts" type="button" aria-pressed="true" onclick="setPickerView('layouts')">▦ التصاميم</button>
+                    <button id="picker-tab-palettes" type="button" aria-pressed="false" onclick="setPickerView('palettes')">◈ الأوضاع اللونية</button>
+                </div>
+                <div id="picker-layouts-content" class="layout-picker-grid">
                     <button type="button" class="layout-compact-option" data-layout-choice="royal" aria-pressed="true" onclick="chooseCalendarLayout('royal')" title="بطاقات ذهبية فخمة"><div class="layout-preview preview-royal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>الديوان الملكي</span></button>
                     <button type="button" class="layout-compact-option" data-layout-choice="atlas" aria-pressed="false" onclick="chooseCalendarLayout('atlas')" title="شبكة الأشهر في المقدمة"><div class="layout-preview preview-atlas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>الأطلس السنوي</span></button>
                     <button type="button" class="layout-compact-option" data-layout-choice="timeline" aria-pressed="false" onclick="chooseCalendarLayout('timeline')" title="مسارات المواعيد والعدادات"><div class="layout-preview preview-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>الخط الزمني</span></button>
@@ -1338,6 +1395,23 @@
                     <button type="button" class="layout-compact-option" data-layout-choice="ledger" aria-pressed="false" onclick="chooseCalendarLayout('ledger')" title="مواعيد كل نوع صرف في سجل واحد"><div class="layout-preview preview-ledger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>السجل المالي</span></button>
                     <button type="button" class="layout-compact-option" data-layout-choice="bento" aria-pressed="false" onclick="chooseCalendarLayout('bento')" title="لوحات متفاوتة ومساحات متداخلة"><div class="layout-preview preview-bento" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>فسيفساء الزجاج</span></button>
                     <button type="button" class="layout-compact-option" data-layout-choice="cinema" aria-pressed="false" onclick="chooseCalendarLayout('cinema')" title="أرقام ضخمة وخطوط داكنة جريئة"><div class="layout-preview preview-cinema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>السينمائي</span></button>
+                </div>
+                <div id="picker-palettes-content" class="layout-picker-grid palette-picker-grid" hidden>
+                    <button type="button" class="palette-compact-option" data-palette-choice="night" aria-pressed="true" onclick="setCalendarPalette('night')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:#0b1528;--swatch-accent:#e5bf61"></span><span>الليلي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="day" aria-pressed="false" onclick="setCalendarPalette('day')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:#fff8e9;--swatch-accent:#aa7b30"></span><span>النهاري</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="pearl" aria-pressed="false" onclick="setCalendarPalette('pearl')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 12% 10%,#fff 0,transparent 45%),linear-gradient(145deg,#edf1f4,#f9f6ef 55%,#d9e1e7);--swatch-accent:#526c82"></span><span>اللؤلؤي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="royal-gold" aria-pressed="false" onclick="setCalendarPalette('royal-gold')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 18% 8%,#433211,transparent 42%),linear-gradient(145deg,#090b0f,#16120d 65%,#251b0c);--swatch-accent:#eac66f"></span><span>الملكي الذهبي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="glass" aria-pressed="false" onclick="setCalendarPalette('glass')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 15% 10%,#356fa7 0,transparent 45%),radial-gradient(circle at 95% 75%,#595d9b 0,transparent 45%),linear-gradient(145deg,#101e36,#202744);--swatch-accent:#b6e6fc"></span><span>الزجاجي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="galaxy" aria-pressed="false" onclick="setCalendarPalette('galaxy')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 24% 14%,#fff6 0 1px,transparent 2px),radial-gradient(circle at 74% 43%,#b2a5ff80 0 1px,transparent 2px),radial-gradient(ellipse at 20% 20%,#43317e,transparent 50%),linear-gradient(155deg,#070b24,#241843 65%,#173353);--swatch-accent:#c9b4ff"></span><span>المجرة</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="emerald" aria-pressed="false" onclick="setCalendarPalette('emerald')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 10% 15%,#155f49,transparent 45%),linear-gradient(145deg,#071f1a,#164335);--swatch-accent:#8ee4b5"></span><span>الزمردي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="sunset" aria-pressed="false" onclick="setCalendarPalette('sunset')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 15% 0%,#9b4d5b,transparent 38%),linear-gradient(145deg,#331a39,#653447 45%,#a4573c);--swatch-accent:#ffbf8b"></span><span>الغروب</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="heritage" aria-pressed="false" onclick="setCalendarPalette('heritage')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:repeating-linear-gradient(45deg,#ba9b7120 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,#ba9b7118 0 1px,transparent 1px 24px),linear-gradient(140deg,#eee3cd,#f6efe0 55%,#ddc5a3);--swatch-accent:#8a542e"></span><span>التراثي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="ice" aria-pressed="false" onclick="setCalendarPalette('ice')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 80% 12%,#fff,transparent 48%),linear-gradient(135deg,#d4eaf6,#f3fbff 55%,#c1dbe9);--swatch-accent:#226d9f"></span><span>الجليدي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="pastel" aria-pressed="false" onclick="setCalendarPalette('pastel')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:radial-gradient(circle at 10% 0%,#fbdcde,transparent 45%),radial-gradient(circle at 90% 80%,#cbeee4,transparent 45%),linear-gradient(145deg,#eee4f9,#fbf5ef);--swatch-accent:#75529a"></span><span>الباستيل</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="cinema-black" aria-pressed="false" onclick="setCalendarPalette('cinema-black')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:linear-gradient(140deg,#040404,#191b1c 70%,#080808);--swatch-accent:#f0d078"></span><span>السينمائي</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="comfort" aria-pressed="false" onclick="setCalendarPalette('comfort')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:linear-gradient(135deg,#dcdcc8,#f0efde 45%,#d9e5d5);--swatch-accent:#476b50"></span><span>المريح للعين</span></button>
+                    <button type="button" class="palette-compact-option" data-palette-choice="auto" aria-pressed="false" onclick="setCalendarPalette('auto')"><span class="palette-swatch" aria-hidden="true" style="--swatch-bg:linear-gradient(90deg,#f6e9d0 50%,#18263f 50%);--swatch-accent:#a9b4c7"></span><span>التلقائي</span></button>
+                    <p id="palette-auto-detail" class="palette-auto-detail" hidden>تلقائيًا: النهاري من 6 صباحًا إلى 6 مساءً بتوقيت السعودية، والليلي بقية اليوم.</p>
                 </div>
             </div>
         </nav>
@@ -2122,18 +2196,45 @@
             renderCalendar();
         }
 
-        // التبديل بين الوضع الليلي والوضع النهاري
-        let isLightMode = false;
-        function toggleTheme() {
-            isLightMode = !isLightMode;
-            document.body.classList.toggle('light-mode', isLightMode);
-            document.getElementById('theme-icon').textContent = isLightMode ? '🌙' : '☀️';
-            document.getElementById('theme-label').textContent = isLightMode ? 'الوضع الليلي' : 'الوضع النهاري';
-            try {
-                localStorage.setItem('calendar_2027_theme', isLightMode ? 'light' : 'dark');
-            } catch (e) {}
+        // Visual palette and structural layout are independent preferences.
+        const CALENDAR_PALETTES={"night":{"label":"الليلي","light":false},"day":{"label":"النهاري","light":true},"pearl":{"label":"اللؤلؤي","light":true},"royal-gold":{"label":"الملكي الذهبي","light":false},"glass":{"label":"الزجاجي","light":false},"galaxy":{"label":"المجرة","light":false},"emerald":{"label":"الزمردي","light":false},"sunset":{"label":"الغروب","light":false},"heritage":{"label":"التراثي","light":true},"ice":{"label":"الجليدي","light":true},"pastel":{"label":"الباستيل","light":true},"cinema-black":{"label":"السينمائي","light":false},"comfort":{"label":"المريح للعين","light":true},"auto":{"label":"التلقائي","light":false}};
+        const PALETTE_KEY='abu_nawaf_calendar_palette';
+        let calendarPalette='night',effectivePalette='night',isLightMode=false;
+        try{
+            const stored=localStorage.getItem(PALETTE_KEY);
+            if(Object.hasOwn(CALENDAR_PALETTES,stored))calendarPalette=stored;
+            else if(localStorage.getItem('calendar_2027_theme')==='light')calendarPalette='day';
+        }catch(e){}
+        function resolveCalendarPalette(mode,now=Date.now()){
+            if(mode!=='auto')return mode;
+            const hour=new Date(now+10800000).getUTCHours();
+            return hour>=6&&hour<18?'day':'night';
+        }
+        function applyCalendarPalette(now=Date.now(),force=false){
+            const resolved=resolveCalendarPalette(calendarPalette,now);
+            if(!force&&effectivePalette===resolved&&document.body.dataset.paletteMode===calendarPalette)return;
+            effectivePalette=resolved;isLightMode=CALENDAR_PALETTES[resolved].light;
+            document.body.classList.toggle('light-mode',isLightMode);
+            document.body.dataset.palette=resolved;
+            document.body.dataset.paletteMode=calendarPalette;
+            document.body.dataset.paletteCustom=String(resolved!=='day'&&resolved!=='night');
+            document.getElementById('theme-icon').textContent=isLightMode?'🌙':'☀️';
+            document.getElementById('theme-label').textContent=isLightMode?'الوضع الليلي':'الوضع النهاري';
+            document.querySelectorAll('[data-palette-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paletteChoice===calendarPalette)));
+            const detail=document.getElementById('palette-auto-detail');if(detail)detail.hidden=calendarPalette!=='auto';
             window.CalendarPremium?.themeChanged();
         }
+        function setCalendarPalette(mode){
+            if(!Object.hasOwn(CALENDAR_PALETTES,mode))return;
+            calendarPalette=mode;
+            applyCalendarPalette(Date.now(),true);
+            try{
+                localStorage.setItem(PALETTE_KEY,mode);
+                localStorage.setItem('calendar_2027_theme',isLightMode?'light':'dark');
+            }catch(e){}
+        }
+        function toggleTheme(){setCalendarPalette(isLightMode?'night':'day');}
+
 
         // تغيير الشهر بالأسهم
         function changeMonth(delta) {
@@ -2433,6 +2534,7 @@
 
         function updateFinanceCountdowns() {
             const now = Date.now();
+            if(calendarPalette==='auto')applyCalendarPalette(now);
             if(autoYearMode && !activeNoteDateKey && YEAR!==automaticCalendarYear(now)){activateCalendarYear(automaticCalendarYear(now),true);return;}
             // Refresh the date marker at midnight in Riyadh, even while an older
             // or later year is selected, without running a calendar redraw every second.
@@ -3091,10 +3193,18 @@
             menu.hidden=true;trigger.setAttribute('aria-expanded','false');
             if(restoreFocus&&wasOpen)trigger.focus({preventScroll:true});
         }
+        function setPickerView(view){
+            const palettes=view==='palettes';
+            document.getElementById('picker-layouts-content').hidden=palettes;
+            document.getElementById('picker-palettes-content').hidden=!palettes;
+            document.getElementById('picker-tab-layouts').setAttribute('aria-pressed',String(!palettes));
+            document.getElementById('picker-tab-palettes').setAttribute('aria-pressed',String(palettes));
+        }
         function toggleLayoutPicker(){
             const menu=document.getElementById('layout-picker-panel'),trigger=document.getElementById('layout-picker-toggle');
             if(!menu||!trigger)return;
             if(!menu.hidden){closeLayoutPicker(false);return;}
+            setPickerView('layouts');
             menu.hidden=false;trigger.setAttribute('aria-expanded','true');
         }
         function chooseCalendarLayout(layout){
@@ -3290,11 +3400,7 @@
 
         // تشغيل التطبيق عند تحميل الصفحة
         window.onload = function() {
-            try {
-                if (localStorage.getItem('calendar_2027_theme') === 'light') {
-                    toggleTheme();
-                }
-            } catch (e) {}
+            applyCalendarPalette(Date.now(),true);
             updateClockFormatControls();
             setCalendarLayout(calendarLayout,true);
             syncYearUI();
